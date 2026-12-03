@@ -307,6 +307,12 @@ timestamp: "{timestamp}"
             except Exception as hook_err:
                 print(f"[!] Cloud spreadsheet sync notice: {hook_err}")
 
+        # 5. Test Protocol Deliverable Routing
+        test_deliverable_status = None
+        test_email = os.environ.get("BURN1_TEST_EMAIL", "leonrdarden@gmail.com")
+        if payload.get("test_mode"):
+            _, test_deliverable_status = dispatch_resend_email(test_email, record)
+
         return jsonify({
             "status": "SUCCESS",
             "lifecycle_state": final_state,
@@ -314,7 +320,9 @@ timestamp: "{timestamp}"
             "vault_subdomain": vault_subdomain,
             "message": state_reason,
             "record_id": record["id"],
-            "timestamp": timestamp
+            "timestamp": timestamp,
+            "test_deliverable_email": test_email if payload.get("test_mode") else None,
+            "test_deliverable_status": test_deliverable_status
         }), 200
 
     except Exception as e:
