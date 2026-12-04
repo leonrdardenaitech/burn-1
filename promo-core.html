@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FASTLANE CORE // Burn-1 Field-to-Evidence Tactical HUD</title>
+  <style>
+    :root {
+      --bg-obsidian: #030712;
+      --bg-panel: rgba(8, 15, 30, 0.82);
+      --bg-panel-solid: #080f1e;
+      --cyan: #06b6d4;
+      --cyan-bright: #38bdf8;
+      --electric: #0ea5e9;
+      --cyan-dim: rgba(6, 182, 212, 0.16);
+      --cyan-border: rgba(56, 189, 248, 0.32);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      height: auto;
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Tactical Grid & Vignette */
+    .hud-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hud-vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 35%, rgba(3, 7, 18, 0.92) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 2.5D Chronometer-Inspired Parallax HUD Motif */
+    #parallax-stage {
+      position: fixed;
+      inset: 0;
+      perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    #chrono-gimbal {
+      position: relative;
+      width: min(82vw, 760px);
+      height: min(82vw, 760px);
+      transform-style: preserve-3d;
+      will-change: transform;
+      opacity: 0.4;
+    }
+
+    .chrono-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      will-change: transform;
+    }
+
+    .chrono-ring--outer {
+      border-style: dashed;
+      border-color: rgba(6, 182, 212, 0.22);
+      transform: translateZ(-60px);
+    }
+
+    .chrono-ring--mid {
+      inset: 12%;
+      border: 2px solid rgba(56, 189, 248, 0.15);
+      box-shadow: 0 0 60px rgba(6, 182, 212, 0.08), inset 0 0 40px rgba(6, 182, 212, 0.05);
+      transform: translateZ(-20px);
+    }
+
+    .chrono-ring--inner {
+      inset: 26%;
+      border: 1px dotted rgba(56, 189, 248, 0.3);
+      transform: translateZ(20px);
+    }
+
+    .chrono-core-glow {
+      position: absolute;
+      inset: 20%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, rgba(3, 7, 18, 0) 70%);
+      transform: translateZ(-90px);
+    }
+
+    /* App Shell — Centered Axis */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      height: auto;
+      padding: clamp(0.75rem, 2vw, 1.5rem) clamp(0.75rem, 3vw, 2rem);
+      gap: clamp(0.75rem, 1.8vh, 1.35rem);
+    }
+
+    /* Top HUD Header */
+    .hud-header {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--cyan-border);
+      padding-bottom: 0.85rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem 0.65rem;
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan-bright);
+      color: var(--cyan-bright);
+      font-family: var(--font-mono);
+      font-size: clamp(0.68rem, 0.95vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-size: clamp(1rem, 1.8vw, 1.45rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-title span {
+      color: var(--cyan-bright);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+    }
+
+    .hud-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: clamp(0.68rem, 0.9vw, 0.82rem);
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+    }
+
+    .status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--emerald);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse-dot 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* CTA Buttons */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: clamp(0.7rem, 0.9vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .cta-btn--primary {
+      background: linear-gradient(135deg, var(--cyan), var(--electric));
+      color: #030712;
+      border: 1px solid var(--cyan-bright);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.28);
+    }
+
+    .cta-btn--primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.48);
+    }
+
+    .cta-btn--secondary {
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--cyan-bright);
+      border: 1px solid var(--cyan-border);
+    }
+
+    .cta-btn--secondary:hover {
+      background: rgba(6, 182, 212, 0.22);
+      border-color: var(--cyan-bright);
+    }
+
+    .cta-btn--ghost {
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--text-primary);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .cta-btn--ghost:hover {
+      border-color: var(--cyan-bright);
+      color: var(--cyan-bright);
+    }
+
+    .cta-btn--compact {
+      padding: 0.42rem 0.75rem;
+      font-size: 0.72rem;
+    }
+
+    /* Main Chevron Deck Stage */
+    .deck-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.35rem, 1.4vw, 1.15rem);
+      min-height: 0;
+      min-width: 0;
+      width: 100%;
+    }
+
+    /* Sci-Fi Chevron Controls */
+    .chevron-btn {
+      position: relative;
+      z-index: 20;
+      flex-shrink: 0;
+      width: clamp(44px, 4.8vw, 64px);
+      height: clamp(76px, 12vh, 124px);
+      background: rgba(8, 15, 30, 0.78);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan-bright);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      backdrop-filter: blur(8px);
+      clip-path: polygon(14% 0, 100% 0, 86% 100%, 0% 100%);
+    }
+
+    .chevron-btn--right {
+      clip-path: polygon(0 0, 86% 0, 100% 100%, 14% 100%);
+    }
+
+    .chevron-btn:hover:not(:disabled) {
+      background: rgba(6, 182, 212, 0.22);
+      border-color: var(--cyan-bright);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      transform: scale(1.04);
+    }
+
+    .chevron-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .chevron-btn:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+    }
+
+    .chevron-btn svg {
+      width: clamp(20px, 2.2vw, 32px);
+      height: clamp(20px, 2.2vw, 32px);
+      stroke: currentColor;
+      stroke-width: 2.75;
+      fill: none;
+    }
+
+    /* Viewport & Sliding Track */
+    .deck-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      max-width: 1120px;
+      min-height: 500px;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--cyan-border);
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 0 40px rgba(6, 182, 212, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Corner HUD Brackets */
+    .deck-viewport::before,
+    .deck-viewport::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--cyan-bright);
+      border-style: solid;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .deck-viewport::before {
+      top: 0;
+      left: 0;
+      border-width: 3px 0 0 3px;
+    }
+
+    .deck-viewport::after {
+      bottom: 0;
+      right: 0;
+      border-width: 0 3px 3px 0;
+    }
+
+    .deck-track {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      flex: 1;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 0;
+      min-height: 440px;
+      padding: clamp(1.15rem, 3.2vw, 2.65rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: clamp(0.95rem, 2vh, 1.5rem);
+    }
+
+    .slide-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid var(--cyan);
+      color: var(--cyan-bright);
+      font-size: clamp(0.7rem, 1vw, 0.9rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .stage-latency {
+      font-size: clamp(0.7rem, 1vw, 0.9rem);
+      color: var(--emerald);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .slide-hero-copy {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Across-the-Room Typography */
+    .slide-headline {
+      font-size: clamp(1.65rem, 4.1vw, 3.75rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    .slide-headline .accent {
+      color: var(--cyan-bright);
+      text-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+    }
+
+    .slide-lead {
+      font-size: clamp(0.95rem, 1.45vw, 1.28rem);
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-width: 64ch;
+      margin: 0 auto;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Tactical Data Grid inside Slide */
+    .slide-grid {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    }
+
+    .hud-card {
+      background: rgba(3, 7, 18, 0.74);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 8px;
+      padding: clamp(0.9rem, 1.5vw, 1.3rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.4rem;
+    }
+
+    .hud-card-label {
+      font-family: var(--font-mono);
+      font-size: clamp(0.68rem, 0.88vw, 0.8rem);
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .hud-card-value {
+      font-size: clamp(1.35rem, 2.4vw, 2.2rem);
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .hud-card-sub {
+      font-size: clamp(0.82rem, 1vw, 0.95rem);
+      color: var(--text-secondary);
+    }
+
+    /* Shattered-Glass & Chronometer Visual Panels */
+    .visual-showcase {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .visual-frame {
+      position: relative;
+      background: rgba(3, 7, 18, 0.8);
+      border: 1px solid var(--cyan-border);
+      border-radius: 12px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .visual-frame img {
+      width: 100%;
+      max-width: 100%;
+      height: clamp(150px, 22vh, 215px);
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .visual-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      padding: 0 0.2rem;
+    }
+
+    .visual-link {
+      color: var(--cyan-bright);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .visual-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Kinetic Compliance Badges */
+    .badge-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kinetic-badge {
+      font-family: var(--font-mono);
+      font-size: clamp(0.7rem, 0.92vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 0.32rem 0.7rem;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(6, 182, 212, 0.08);
+      color: var(--cyan-bright);
+      text-transform: uppercase;
+      animation: badge-scan 3.2s ease-in-out infinite;
+    }
+
+    .kinetic-badge--warn {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--amber);
+    }
+
+    @keyframes badge-scan {
+      0%, 100% { box-shadow: 0 0 0 rgba(56, 189, 248, 0); }
+      50% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.25); }
+    }
+
+    /* Persistent Slide Action Bar inside Viewport */
+    .slide-action-bar {
+      width: 100%;
+      border-top: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(3, 7, 18, 0.84);
+      padding: 0.85rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+
+    .action-bar-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* Bottom Footer: Dots + Scanline Ticker + Legal Disclaimer */
+    .hud-footer {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .deck-controls-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .dot-btn {
+      width: 34px;
+      height: 8px;
+      border: none;
+      border-radius: 2px;
+      background: rgba(148, 163, 184, 0.28);
+      cursor: pointer;
+      transition: background 0.2s ease, width 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dot-btn.active {
+      width: 54px;
+      background: var(--cyan-bright);
+      box-shadow: 0 0 12px var(--cyan-bright);
+    }
+
+    .key-hint {
+      font-family: var(--font-mono);
+      font-size: clamp(0.68rem, 0.9vw, 0.8rem);
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* Scanline Compliance Ticker */
+    .ticker-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      border-top: 1px solid rgba(56, 189, 248, 0.25);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(6, 182, 212, 0.06);
+      padding: 0.45rem 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 2.5rem;
+      font-family: var(--font-mono);
+      font-size: clamp(0.7rem, 0.92vw, 0.84rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--cyan-bright);
+      text-transform: uppercase;
+      animation: ticker-scroll 28s linear infinite;
+      will-change: transform;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      white-space: nowrap;
+    }
+
+    .ticker-sep {
+      color: var(--text-muted);
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Footer CTA + Legal & Underwriting Disclaimer */
+    .footer-meta-bar {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      text-align: center;
+      padding-top: 0.25rem;
+    }
+
+    .legal-disclaimer {
+      max-width: 960px;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .legal-disclaimer a {
+      color: var(--cyan-bright);
+      text-decoration: underline;
+    }
+
+    .legal-disclaimer a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 900px) {
+      .hud-header {
+        justify-content: center;
+        text-align: center;
+      }
+      .brand-block,
+      .header-right {
+        justify-content: center;
+      }
+      .slide-action-bar {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hud-telemetry { display: none; }
+      .chevron-btn {
+        width: 32px;
+        height: 62px;
+      }
+      .chevron-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+      .key-hint { display: none; }
+      .deck-controls-bar {
+        justify-content: center;
+      }
+      .slide-meta {
+        justify-content: center;
+      }
+      .dot-btn {
+        width: 24px;
+      }
+      .dot-btn.active {
+        width: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-grid"></div>
+  <div class="hud-vignette"></div>
+
+  <!-- 2.5D Chronometer-Inspired Parallax HUD -->
+  <div id="parallax-stage" aria-hidden="true">
+    <div id="chrono-gimbal">
+      <div class="chrono-core-glow"></div>
+      <div class="chrono-ring chrono-ring--outer" id="ring-outer"></div>
+      <div class="chrono-ring chrono-ring--mid" id="ring-mid"></div>
+      <div class="chrono-ring chrono-ring--inner" id="ring-inner"></div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top HUD Bar -->
+    <header class="hud-header">
+      <div class="brand-block">
+        <span class="brand-badge">FASTLANE // CORE</span>
+        <h1 class="brand-title">FIELD-TO-EVIDENCE <span>HUD</span></h1>
+      </div>
+
+      <div class="header-right">
+        <div class="hud-telemetry">
+          <span class="status-live"><span class="status-dot"></span>INGESTION READY</span>
+          <span id="stage-counter">STAGE 01 / 05</span>
+        </div>
+        <div class="cta-row">
+          <a class="cta-btn cta-btn--primary cta-btn--compact" href="https://www.burn-1.com/cinematic-onboarding">Start Core Onboarding</a>
+          <a class="cta-btn cta-btn--secondary cta-btn--compact" href="https://sites.google.com/view/sample-burn-1-com/home" target="_blank" rel="noopener">View Demo Evidence Binder</a>
+          <a class="cta-btn cta-btn--ghost cta-btn--compact" href="https://www.burn-1.com/signup?return_to=cinematic-onboarding.html">Client Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Chevron Sliding Deck -->
+    <main class="deck-stage">
+      <button type="button" class="chevron-btn chevron-btn--left" id="prev-btn" onclick="prevSlide()" aria-label="Previous workflow stage">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+
+      <div class="deck-viewport" id="deck-viewport">
+        <div class="deck-track" id="deck-track">
+
+          <!-- STAGE 1 -->
+          <section class="slide" aria-label="Stage 1: Zero-Friction Data Dump">
+            <div class="slide-meta">
+              <span class="stage-pill">STAGE 01 // ZERO-FRICTION DATA DUMP</span>
+              <span class="stage-latency">TARGET FIELD CAPTURE: &lt; 30 SEC</span>
+            </div>
+            <div class="slide-hero-copy">
+              <h2 class="slide-headline">DROP RAW CHAOS.<br><span class="accent">ZERO FORMATTING.</span></h2>
+              <p class="slide-lead">IT and risk leaders offload raw logs, screenshots, PCAPs, configs, and incident notes straight from mobile or workstation—breaking the 3–6 week evidence bottleneck without templates.</p>
+            </div>
+            <div class="visual-showcase">
+              <div class="visual-frame">
+                <img src="/assets/promo/shattering-clock-hero.jpg" alt="Shattered glass chronometer illustrating manual audit deadlines collapsing under FastLane speed">
+                <div class="visual-caption">
+                  <span>SHATTERING LEGACY TIMELINES</span>
+                  <a class="visual-link" href="/assets/promo/clock-pixel-art.html">Open Pixel Chronometer HUD &rarr;</a>
+                </div>
+              </div>
+              <div class="visual-frame">
+                <img src="/assets/promo/mirrors-clock-hero.jpg" alt="Reflective chronometer optics illustrating verifiable posture telemetry">
+                <div class="visual-caption">
+                  <span>MIRROR-STATE POSTURE TELEMETRY</span>
+                  <a class="visual-link" href="/assets/promo/clock-pixel-art.html">Inspect Time-Collapse Art &rarr;</a>
+                </div>
+              </div>
+            </div>
+            <div class="slide-grid">
+              <div class="hud-card">
+                <span class="hud-card-label">INGESTION SURFACE</span>
+                <span class="hud-card-value">ANY FORMAT</span>
+                <span class="hud-card-sub">Logs, JSON, PDF, CLI dumps, mobile photos</span>
+              </div>
+              <div class="hud-card">
+                <span class="hud-card-label">OPERATOR FRICTION</span>
+                <span class="hud-card-value">0 STEPS</span>
+                <span class="hud-card-sub">Eliminates manual evidence collection</span>
+              </div>
+            </div>
+            <div class="badge-row">
+              <span class="kinetic-badge">MOBILE FIELD READY</span>
+              <span class="kinetic-badge kinetic-badge--warn">SHADOW AI DETECTION</span>
+              <span class="kinetic-badge">RAW TELEMETRY</span>
+            </div>
+          </section>
+
+          <!-- STAGE 2 -->
+          <section class="slide" aria-label="Stage 2: Rapid Normalization & Triage">
+            <div class="slide-meta">
+              <span class="stage-pill">STAGE 02 // RAPID NORMALIZATION</span>
+              <span class="stage-latency">TARGET AUTO-TRIAGE: ~45 SEC</span>
+            </div>
+            <div class="slide-hero-copy">
+              <h2 class="slide-headline">NOISE STRIPPED.<br><span class="accent">CONTROLS MAPPED.</span></h2>
+              <p class="slide-lead">Automated parsers extract entities, flag unauthorized shadow AI exposure, and map raw operational artifacts directly to active compliance frameworks in seconds.</p>
+            </div>
+            <div class="slide-grid">
+              <div class="hud-card">
+                <span class="hud-card-label">FRAMEWORKS MAPPED</span>
+                <span class="hud-card-value">SOC 2 / NIST</span>
+                <span class="hud-card-sub">Plus HIPAA, CMMC &amp; GRC control families</span>
+              </div>
+              <div class="hud-card">
+                <span class="hud-card-label">SIGNAL-TO-NOISE TARGET</span>
+                <span class="hud-card-value">99.4%</span>
+                <span class="hud-card-sub">Automated deduplication &amp; artifact tagging</span>
+              </div>
+            </div>
+            <div class="badge-row">
+              <span class="kinetic-badge">SOC 2</span>
+              <span class="kinetic-badge">HIPAA</span>
+              <span class="kinetic-badge">CMMC</span>
+              <span class="kinetic-badge">NIST 800-53</span>
+              <span class="kinetic-badge">GRC</span>
+            </div>
+          </section>
+
+          <!-- STAGE 3 -->
+          <section class="slide" aria-label="Stage 3: Live Posture & SLA Correlation">
+            <div class="slide-meta">
+              <span class="stage-pill">STAGE 03 // POSTURE CORRELATION</span>
+              <span class="stage-latency">TARGET RISK SCORING: ~60 SEC</span>
+            </div>
+            <div class="slide-hero-copy">
+              <h2 class="slide-headline">EXPOSURE QUANTIFIED.<br><span class="accent">SLA TARGETS VERIFIED*</span></h2>
+              <p class="slide-lead">Correlates field findings against E&amp;O liability boundaries, internal SLA targets, and MTTR baselines so IT and risk teams close gaps before renewal windows.</p>
+            </div>
+            <div class="slide-grid">
+              <div class="hud-card">
+                <span class="hud-card-label">MTTR TARGET DELTA</span>
+                <span class="hud-card-value">-78%</span>
+                <span class="hud-card-sub">Rapid root-cause &amp; posture delta visibility</span>
+              </div>
+              <div class="hud-card">
+                <span class="hud-card-label">LIABILITY SHIELD</span>
+                <span class="hud-card-value">E&amp;O READY</span>
+                <span class="hud-card-sub">Defensible audit trail per engagement</span>
+              </div>
+            </div>
+            <div class="badge-row">
+              <span class="kinetic-badge">E&amp;O PROTECTION</span>
+              <span class="kinetic-badge">SLA TELEMETRY*</span>
+              <span class="kinetic-badge">MTTR TELEMETRY</span>
+            </div>
+          </section>
+
+          <!-- STAGE 4 -->
+          <section class="slide" aria-label="Stage 4: Cryptographic Sealing">
+            <div class="slide-meta">
+              <span class="stage-pill">STAGE 04 // CRYPTOGRAPHIC SEALING</span>
+              <span class="stage-latency">TARGET SEALED BUNDLE: ~15 SEC</span>
+            </div>
+            <div class="slide-hero-copy">
+              <h2 class="slide-headline">TAMPER-EVIDENT.<br><span class="accent">AUDITOR SEALED.</span></h2>
+              <p class="slide-lead">Every normalized artifact is hashed, timestamped, and bound into a verifiable posture evidence binder—eliminating post-assessment spreadsheet rework.</p>
+            </div>
+            <div class="slide-grid">
+              <div class="hud-card">
+                <span class="hud-card-label">INTEGRITY PROOF</span>
+                <span class="hud-card-value">SHA-256</span>
+                <span class="hud-card-sub">Immutable chain-of-custody ledger</span>
+              </div>
+              <div class="hud-card">
+                <span class="hud-card-label">EXPORT TARGETS</span>
+                <span class="hud-card-value">1-CLICK</span>
+                <span class="hud-card-sub">GRC vault, auditor portal, executive brief</span>
+              </div>
+            </div>
+            <div class="badge-row">
+              <span class="kinetic-badge">CHAIN OF CUSTODY</span>
+              <span class="kinetic-badge">ZERO REWORK</span>
+              <span class="kinetic-badge">GRC SEALED</span>
+            </div>
+          </section>
+
+          <!-- STAGE 5 -->
+          <section class="slide" aria-label="Stage 5: Minutes, Not Weeks">
+            <div class="slide-meta">
+              <span class="stage-pill">STAGE 05 // MISSION COMPLETE</span>
+              <span class="stage-latency">TARGET ELAPSED: &lt; 4 MIN</span>
+            </div>
+            <div class="slide-hero-copy">
+              <h2 class="slide-headline">MINUTES.<br><span class="accent">NOT WEEKS.</span></h2>
+              <p class="slide-lead">Replace 3–6 weeks of manual evidence chasing, fragmented spreadsheets, and follow-up loops with a sealed, verifiable evidence binder ready for executive and underwriter review.</p>
+            </div>
+            <div class="visual-showcase">
+              <div class="visual-frame">
+                <img src="/assets/promo/mirrors-clock-hero.jpg" alt="Burn-1 Core mirror chronometer signaling fastlane evidence readiness">
+                <div class="visual-caption">
+                  <span>DIRECT CORE // EVIDENCE BINDER READY</span>
+                  <a class="visual-link" href="/assets/promo/clock-pixel-art.html">Interactive Pixel Clock &rarr;</a>
+                </div>
+              </div>
+            </div>
+            <div class="slide-grid">
+              <div class="hud-card">
+                <span class="hud-card-label">LEGACY WORKFLOW</span>
+                <span class="hud-card-value">3–6 WEEKS</span>
+                <span class="hud-card-sub">Manual evidence collection &amp; spreadsheet chaos</span>
+              </div>
+              <div class="hud-card">
+                <span class="hud-card-label">FASTLANE TARGET</span>
+                <span class="hud-card-value">&lt; 4 MIN</span>
+                <span class="hud-card-sub">Sealed posture evidence from raw field dump</span>
+              </div>
+            </div>
+            <div class="badge-row">
+              <span class="kinetic-badge">E&amp;O</span>
+              <span class="kinetic-badge">GRC</span>
+              <span class="kinetic-badge">SOC 2</span>
+              <span class="kinetic-badge">HIPAA</span>
+              <span class="kinetic-badge">CMMC</span>
+              <span class="kinetic-badge">NIST</span>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Slide Action Bar -->
+        <div class="slide-action-bar">
+          <span class="action-bar-label">DIRECT CORE DEPLOYMENT // FASTLANE WORKFLOW</span>
+          <div class="cta-row">
+            <a class="cta-btn cta-btn--primary" href="https://www.burn-1.com/cinematic-onboarding">Start Core Onboarding</a>
+            <a class="cta-btn cta-btn--secondary" href="https://sites.google.com/view/sample-burn-1-com/home" target="_blank" rel="noopener">View Demo Evidence Binder</a>
+            <a class="cta-btn cta-btn--ghost" href="https://www.burn-1.com/signup?return_to=cinematic-onboarding.html">Client Sign In</a>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="chevron-btn chevron-btn--right" id="next-btn" onclick="nextSlide()" aria-label="Next workflow stage">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </main>
+
+    <!-- Bottom Controls, Scanline Ticker & Legal Footer -->
+    <footer class="hud-footer">
+      <div class="deck-controls-bar">
+        <div class="slide-dots" id="slide-dots" role="tablist" aria-label="Workflow stages">
+          <button type="button" class="dot-btn active" data-index="0" onclick="goToSlide(0)" aria-label="Stage 1"></button>
+          <button type="button" class="dot-btn" data-index="1" onclick="goToSlide(1)" aria-label="Stage 2"></button>
+          <button type="button" class="dot-btn" data-index="2" onclick="goToSlide(2)" aria-label="Stage 3"></button>
+          <button type="button" class="dot-btn" data-index="3" onclick="goToSlide(3)" aria-label="Stage 4"></button>
+          <button type="button" class="dot-btn" data-index="4" onclick="goToSlide(4)" aria-label="Stage 5"></button>
+        </div>
+        <div class="key-hint">USE &lt; / &gt; CHEVRONS OR ARROW KEYS</div>
+      </div>
+
+      <div class="ticker-wrap" aria-hidden="true">
+        <div class="ticker-track">
+          <span class="ticker-item">E&amp;O <span class="ticker-sep">//</span> GRC <span class="ticker-sep">//</span> SOC 2 <span class="ticker-sep">//</span> HIPAA <span class="ticker-sep">//</span> CMMC <span class="ticker-sep">//</span> NIST <span class="ticker-sep">//</span> SLA <span class="ticker-sep">//</span> MTTR <span class="ticker-sep">//</span> SHADOW AI <span class="ticker-sep">//</span> MANUAL EVIDENCE COLLECTION ELIMINATED</span>
+          <span class="ticker-item">E&amp;O <span class="ticker-sep">//</span> GRC <span class="ticker-sep">//</span> SOC 2 <span class="ticker-sep">//</span> HIPAA <span class="ticker-sep">//</span> CMMC <span class="ticker-sep">//</span> NIST <span class="ticker-sep">//</span> SLA <span class="ticker-sep">//</span> MTTR <span class="ticker-sep">//</span> SHADOW AI <span class="ticker-sep">//</span> MANUAL EVIDENCE COLLECTION ELIMINATED</span>
+        </div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <div class="cta-row">
+          <a class="cta-btn cta-btn--primary cta-btn--compact" href="https://www.burn-1.com/cinematic-onboarding">Start Core Onboarding</a>
+          <a class="cta-btn cta-btn--secondary cta-btn--compact" href="https://sites.google.com/view/sample-burn-1-com/home" target="_blank" rel="noopener">View Demo Evidence Binder</a>
+          <a class="cta-btn cta-btn--ghost cta-btn--compact" href="https://www.burn-1.com/signup?return_to=cinematic-onboarding.html">Client Sign In</a>
+          <a class="cta-btn cta-btn--ghost cta-btn--compact" href="/assets/promo/clock-pixel-art.html">Clock Pixel Art</a>
+        </div>
+        <p class="legal-disclaimer">
+          <strong>Legal &amp; Underwriting Disclaimer:</strong> Burn-1 Systems provides technical posture documentation and cryptographic evidence packaging; Burn-1 Systems is <strong>not</strong> an insurance carrier, broker, or law firm, and nothing on this page constitutes legal, compliance, or insurance advice. No guarantee of carrier discounts, underwriting acceptance, or policy pricing is made or implied—final coverage determinations remain solely with licensed carriers and underwriters. *Displayed SLA metrics, capture intervals, MTTR deltas, and sub-4-minute turnaround figures are illustrative operational targets only based on standardized FastLane ingestion workflows and do not create contractual SLA guarantees or credits absent a signed Master Service Agreement (MSA). Review full terms at
+          <a href="https://www.burn-1.com/terms.html">https://www.burn-1.com/terms.html</a>.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      // Chevron Sliding Deck Controller
+      const track = document.getElementById('deck-track');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const dots = Array.from(document.querySelectorAll('.dot-btn'));
+      const stageCounter = document.getElementById('stage-counter');
+      const totalSlides = dots.length;
+      let currentIndex = 0;
+
+      function updateDeck(index) {
+        currentIndex = Math.max(0, Math.min(index, totalSlides - 1));
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === totalSlides - 1;
+        stageCounter.textContent = `STAGE 0${currentIndex + 1} / 0${totalSlides}`;
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+      }
+
+      window.prevSlide = () => updateDeck(currentIndex - 1);
+      window.nextSlide = () => updateDeck(currentIndex + 1);
+      window.goToSlide = (index) => updateDeck(Number(index));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') updateDeck(currentIndex + 1);
+        if (e.key === 'ArrowLeft') updateDeck(currentIndex - 1);
+      });
+
+      // Touch swipe support for mobile field operators
+      let touchStartX = 0;
+      const viewport = document.getElementById('deck-viewport');
+      viewport.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        const delta = e.changedTouches[0].screenX - touchStartX;
+        if (delta < -45) updateDeck(currentIndex + 1);
+        if (delta > 45) updateDeck(currentIndex - 1);
+      }, { passive: true });
+
+      updateDeck(0);
+
+      // 60fps 2.5D Chronometer-Inspired Parallax Gimbal
+      const gimbal = document.getElementById('chrono-gimbal');
+      const ringOuter = document.getElementById('ring-outer');
+      const ringMid = document.getElementById('ring-mid');
+      const ringInner = document.getElementById('ring-inner');
+
+      let targetX = 0, targetY = 0, curX = 0, curY = 0, angle = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        targetX = (e.clientX / window.innerWidth - 0.5) * 14;
+        targetY = (e.clientY / window.innerHeight - 0.5) * -14;
+      }, { passive: true });
+
+      function animateHUD() {
+        curX += (targetX - curX) * 0.08;
+        curY += (targetY - curY) * 0.08;
+        angle = (angle + 0.12) % 360;
+
+        gimbal.style.transform = `rotateX(${curY.toFixed(2)}deg) rotateY(${curX.toFixed(2)}deg)`;
+        ringOuter.style.transform = `translateZ(-60px) rotate(${angle.toFixed(2)}deg)`;
+        ringMid.style.transform = `translateZ(-20px) rotate(${(-angle * 1.4).toFixed(2)}deg)`;
+        ringInner.style.transform = `translateZ(20px) rotate(${(angle * 2.1).toFixed(2)}deg)`;
+
+        requestAnimationFrame(animateHUD);
+      }
+
+      requestAnimationFrame(animateHUD);
+    })();
+  </script>
+</body>
+</html>

@@ -386,6 +386,22 @@
             "destination": "/cinematic-onboarding.html"
         },
         {
+            "source": "/signup",
+            "destination": "/signup.html"
+        },
+        {
+            "source": "/promo-msp",
+            "destination": "/promo-msp.html"
+        },
+        {
+            "source": "/promo-core",
+            "destination": "/promo-core.html"
+        },
+        {
+            "source": "/promo-times2",
+            "destination": "/promo-times2.html"
+        },
+        {
             "source": "/healthcare",
             "destination": "/healthcare.html"
         },

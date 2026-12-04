@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIMES2 // BURN-1 — AI E&amp;O Risk Receipt &amp; Shadow-AI Governance</title>
+  <style>
+    :root {
+      --void: #030712;
+      --void-panel: rgba(10, 15, 28, 0.78);
+      --void-border: rgba(249, 115, 22, 0.24);
+      --crimson: #dc2626;
+      --ember: #ea580c;
+      --flame: #f97316;
+      --amber: #fbbf24;
+      --spark: #fef08a;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --font-display: "Arial Black", "Impact", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--void);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient tactical grid + scanline overlay */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(249, 115, 22, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(249, 115, 22, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-scanlines {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #ember-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Top Compliance Scanline Ticker */
+    .ticker-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(3, 7, 18, 0.92);
+      border-bottom: 1px solid rgba(249, 115, 22, 0.35);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      align-items: center;
+      animation: tickerScroll 28s linear infinite;
+      font-family: var(--font-mono);
+      font-size: clamp(0.8rem, 1.1vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--muted);
+    }
+
+    .ticker-item strong {
+      color: var(--amber);
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+    }
+
+    .ticker-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--flame);
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Main Layout */
+    .shell {
+      position: relative;
+      z-index: 10;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 3vw, 3.5rem) clamp(1.25rem, 3vw, 3rem) 4rem;
+    }
+
+    /* Header Bar */
+    .hud-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--flame);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--spark);
+      background: radial-gradient(circle, rgba(234, 88, 12, 0.35), rgba(3, 7, 18, 0.9));
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.35);
+    }
+
+    .brand-text {
+      font-family: var(--font-mono);
+      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brand-text span { color: var(--flame); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(220, 38, 38, 0.5);
+      background: rgba(220, 38, 38, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #fca5a5;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 12px var(--crimson);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    /* Hero + 2.5D Chronometer HUD */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+      margin-bottom: clamp(3rem, 6vw, 5rem);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--flame);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.2vw, 5.8rem);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.85);
+    }
+
+    h1 .accent {
+      background: linear-gradient(90deg, var(--spark), var(--flame), var(--crimson));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 24px rgba(249, 115, 22, 0.35));
+    }
+
+    .hero-sub {
+      font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+      line-height: 1.45;
+      color: #cbd5e1;
+      max-width: 62ch;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+
+    /* Kinetic Compliance Badges */
+    .badge-rack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .k-badge {
+      font-family: var(--font-mono);
+      font-size: clamp(0.78rem, 1vw, 0.92rem);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.55rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--amber);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .k-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--spark);
+      box-shadow: 0 0 18px rgba(249, 115, 22, 0.4);
+    }
+
+    /* High-Converting CTA Cluster */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cta-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.15rem 2rem;
+      border-radius: 10px;
+      border: 2px solid var(--amber);
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--ember) 55%, var(--flame) 100%);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 32px rgba(234, 88, 12, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      overflow: hidden;
+    }
+
+    .cta-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(254, 240, 138, 0.35) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 48px rgba(249, 115, 22, 0.85), 0 0 16px rgba(254, 240, 138, 0.5);
+    }
+
+    .cta-btn:hover::after { transform: translateX(120%); }
+
+    .cta-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.35rem;
+      border-radius: 9px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--spark);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .cta-btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--spark);
+      background: rgba(234, 88, 12, 0.22);
+      box-shadow: 0 0 22px rgba(249, 115, 22, 0.35);
+    }
+
+    .cta-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.15rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(3, 7, 18, 0.72);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+
+    .cta-btn-ghost:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: rgba(15, 23, 42, 0.92);
+    }
+
+    .cta-meta {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .cta-meta strong { color: var(--ink); }
+
+    /* 2.5D Parallax Chronometer HUD Motif */
+    .chrono-stage {
+      position: relative;
+      width: min(480px, 86vw);
+      height: min(480px, 86vw);
+      margin: 0 auto;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    #chrono-deck {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .chrono-void {
+      position: absolute;
+      inset: -36px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.22) 0%, rgba(220, 38, 38, 0.09) 45%, rgba(3, 7, 18, 0.95) 72%);
+      transform: translateZ(-70px);
+      pointer-events: none;
+    }
+
+    .chrono-dial {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(249, 115, 22, 0.45);
+      background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.82), rgba(3, 7, 18, 0.96));
+      box-shadow: 0 0 55px rgba(0, 0, 0, 0.92), inset 0 0 42px rgba(249, 115, 22, 0.16);
+      transform: translateZ(-20px);
+      overflow: hidden;
+    }
+
+    .chrono-dial::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(3, 7, 18, 0.55) 0%, rgba(3, 7, 18, 0.25) 45%, rgba(3, 7, 18, 0.85) 95%);
+      pointer-events: none;
+    }
+
+    .chrono-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.58;
+      mix-blend-mode: screen;
+      filter: contrast(1.12) saturate(1.15) sepia(0.24) hue-rotate(-14deg);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.96) 40%, rgba(0, 0, 0, 0.62) 68%, transparent 97%);
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.96) 40%, rgba(0, 0, 0, 0.62) 68%, transparent 97%);
+      pointer-events: none;
+    }
+
+    .chrono-ring {
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      border: 1px dashed rgba(251, 191, 36, 0.35);
+      transform: translateZ(10px);
+      animation: spinSlow 40s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: translateZ(10px) rotate(0deg); }
+      to { transform: translateZ(10px) rotate(360deg); }
+    }
+
+    .chrono-fracture {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .chrono-hand {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform-origin: 50% 100%;
+      border-radius: 4px;
+    }
+
+    #hud-hour {
+      width: 6px;
+      height: 28%;
+      margin-left: -3px;
+      background: linear-gradient(to top, #475569, #e2e8f0);
+      transform: translateZ(20px) rotate(35deg);
+    }
+
+    #hud-minute {
+      width: 4px;
+      height: 40%;
+      margin-left: -2px;
+      background: linear-gradient(to top, var(--ember), var(--spark));
+      box-shadow: 0 0 18px var(--flame);
+      transform: translateZ(35px) rotate(120deg);
+    }
+
+    .chrono-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateZ(48px);
+      text-align: center;
+      pointer-events: none;
+      padding: 0.75rem 1.2rem;
+      border-radius: 12px;
+      background: radial-gradient(circle, rgba(3, 7, 18, 0.78), rgba(3, 7, 18, 0.35));
+    }
+
+    .chrono-core .val {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      color: var(--spark);
+      text-shadow: 0 0 24px var(--flame), 0 4px 18px rgba(0, 0, 0, 0.95);
+      line-height: 1;
+    }
+
+    .chrono-core .lbl {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-top: 0.35rem;
+    }
+
+    /* Section Titles */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.4vw, 3rem);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .section-head p {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--amber);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Illustrative Benchmark Tag */
+    .benchmark-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--spark);
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 4px;
+      padding: 0.22rem 0.55rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Oversized Risk Telemetry */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: clamp(3rem, 6vw, 5rem);
+    }
+
+    @media (max-width: 960px) {
+      .telemetry-grid { grid-template-columns: 1fr; }
+    }
+
+    .telemetry-card {
+      position: relative;
+      background: var(--void-panel);
+      border: 1px solid var(--void-border);
+      border-top: 3px solid var(--crimson);
+      border-radius: 12px;
+      padding: clamp(1.5rem, 2.5vw, 2.25rem);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .t-code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--flame);
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    .t-stat {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 4.5vw, 4rem);
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+      text-shadow: 0 0 20px rgba(220, 38, 38, 0.35);
+    }
+
+    .t-title {
+      font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+      color: var(--amber);
+    }
+
+    .t-desc {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 1.25rem;
+    }
+
+    .t-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .t-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--crimson), var(--flame), var(--amber));
+      box-shadow: 0 0 12px var(--flame);
+    }
+
+    /* Value Breakdown: Cryptographic Verification vs Competitors */
+    .value-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .value-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--void-panel);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: clamp(1.5rem, 2.5vw, 2.25rem);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      align-items: center;
+      font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+    }
+
+    .compare-row.head {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .compare-row .times2 {
+      font-weight: 800;
+      color: var(--spark);
+    }
+
+    .compare-row .legacy {
+      color: #94a3b8;
+    }
+
+    .savings-stack {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .saving-box {
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.14), rgba(3, 7, 18, 0.85));
+    }
+
+    .saving-box .num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.2vw, 2.8rem);
+      color: var(--amber);
+      line-height: 1.05;
+    }
+
+    .saving-box .cap {
+      font-size: 0.98rem;
+      color: #e2e8f0;
+      margin-top: 0.35rem;
+    }
+
+    /* Verification Visual Card */
+    .mirror-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(249, 115, 22, 0.38);
+      background: rgba(3, 7, 18, 0.92);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .mirror-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .mirror-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.08) saturate(1.1);
+      transition: transform 0.5s ease;
+    }
+
+    .mirror-card:hover .mirror-media img {
+      transform: scale(1.04);
+    }
+
+    .mirror-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(3, 7, 18, 0.95) 0%, rgba(3, 7, 18, 0.35) 55%, rgba(3, 7, 18, 0.2) 100%);
+      pointer-events: none;
+    }
+
+    .mirror-caption {
+      padding: 1rem 1.25rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .mirror-caption-text {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .mirror-caption-text strong {
+      display: block;
+      color: var(--amber);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .pixel-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--spark);
+      text-decoration: none;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(234, 88, 12, 0.2);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .pixel-link:hover {
+      background: rgba(249, 115, 22, 0.35);
+      border-color: var(--spark);
+    }
+
+    /* Footer + Explicit CTA Bar + Legal Disclaimer */
+    .hud-footer {
+      margin-top: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(249, 115, 22, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .footer-cta-panel {
+      background: var(--void-panel);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 12px;
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .footer-cta-copy h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-cta-copy p {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .footer-cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .legal-disclaimer {
+      background: rgba(10, 15, 28, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: #94a3b8;
+    }
+
+    .legal-disclaimer strong {
+      color: #e2e8f0;
+    }
+
+    .legal-disclaimer a {
+      color: var(--amber);
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    .footer-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-meta-bar a {
+      color: var(--amber);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-scanlines"></div>
+  <canvas id="ember-canvas"></canvas>
+
+  <!-- Animated Compliance & Governance Scanline Ticker -->
+  <div class="ticker-wrap" aria-label="Compliance and Governance Telemetry">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>AI E&amp;O LIABILITY</strong> // ERRORS &amp; OMISSIONS READINESS</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>SHADOW AI</strong> // UNSANCTIONED LLM DETECTION</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>SOC 2 TYPE II</strong> // CONTINUOUS EVIDENCE SEALING</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>NIST AI RMF</strong> // MAP · MEASURE · MANAGE</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>HALLUCINATION LIABILITY</strong> // CRYPTOGRAPHIC PROVENANCE</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>DATA LEAKAGE</strong> // ZERO-TRUST PROMPT EGRESS</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>GRC AUTOMATION</strong> // 94% FASTER PREP [ILLUSTRATIVE BENCHMARK]</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>AI E&amp;O LIABILITY</strong> // ERRORS &amp; OMISSIONS READINESS</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>SHADOW AI</strong> // UNSANCTIONED LLM DETECTION</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>SOC 2 TYPE II</strong> // CONTINUOUS EVIDENCE SEALING</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>NIST AI RMF</strong> // MAP · MEASURE · MANAGE</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>HALLUCINATION LIABILITY</strong> // CRYPTOGRAPHIC PROVENANCE</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>DATA LEAKAGE</strong> // ZERO-TRUST PROMPT EGRESS</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><strong>GRC AUTOMATION</strong> // 94% FASTER PREP [ILLUSTRATIVE BENCHMARK]</span>
+    </div>
+  </div>
+
+  <main class="shell">
+    <header class="hud-header">
+      <div class="brand-lockup">
+        <div class="brand-mark">X2</div>
+        <div class="brand-text">TIMES2.<span>BURN-1</span>.COM // AI E&amp;O COMMAND</div>
+      </div>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        POSTURE: CRYPTOGRAPHICALLY VERIFIED
+      </div>
+    </header>
+
+    <!-- Hero + 2.5D Chronometer HUD -->
+    <section class="hero-grid">
+      <div>
+        <div class="eyebrow">Agencies · Tech Firms · High-Exposure AI Adopters</div>
+        <h1>SEAL YOUR <span class="accent">AI E&amp;O</span> EXPOSURE BEFORE AUDIT.</h1>
+        <p class="hero-sub">
+          Shadow AI, unverified model outputs, and prompt-level data leakage turn client deliverables into
+          unverified Errors &amp; Omissions exposure. TIMES2 generates a verifiable AI Risk Receipt and
+          cryptographic evidence binder that demonstrates governance at machine speed.
+        </p>
+
+        <div class="badge-rack">
+          <span class="k-badge">AI E&amp;O</span>
+          <span class="k-badge">GRC</span>
+          <span class="k-badge">SOC 2</span>
+          <span class="k-badge">NIST AI RMF</span>
+          <span class="k-badge">SHADOW AI</span>
+          <span class="k-badge">HALLUCINATION LIABILITY</span>
+          <span class="k-badge">DATA LEAKAGE</span>
+          <span class="k-badge">UNVERIFIED POSTURE</span>
+        </div>
+
+        <div class="cta-stack">
+          <div class="cta-row">
+            <a class="cta-btn" href="https://times2.burn-1.com" target="_blank" rel="noopener noreferrer" id="primary-cta">
+              Deploy TIMES2 Audit &rarr;
+            </a>
+            <a class="cta-btn-secondary" href="https://sites.google.com/view/sample-burn-1-com/home" target="_blank" rel="noopener noreferrer">
+              Inspect Sample TIMES2 Risk Receipt
+            </a>
+          </div>
+          <div class="cta-row">
+            <a class="cta-btn-ghost" href="https://www.burn-1.com/signup?return_to=times2.html" target="_blank" rel="noopener noreferrer">
+              Client Sign In
+            </a>
+            <a class="cta-btn-ghost" href="https://www.burn-1.com" target="_blank" rel="noopener noreferrer">
+              Visit Burn-1.com
+            </a>
+            <div class="cta-meta">
+              <strong>times2.burn-1.com</strong><br />
+              Illustrative Target: Telemetry Receipt in &lt; 15 Minutes (Formal binder up to 5 business days)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.5D Parallax Chronometer-Inspired HUD -->
+      <div class="chrono-stage" id="chrono-stage" aria-hidden="true">
+        <div id="chrono-deck">
+          <div class="chrono-void"></div>
+          <div class="chrono-dial">
+            <img class="chrono-backdrop" src="/assets/promo/shattering-clock-hero.jpg" alt="Shattering Chronometer AI Governance Backdrop" loading="eager" />
+            <svg class="chrono-fracture" viewBox="0 0 400 400">
+              <path d="M200,200 L315,75 L345,92 M200,200 L82,312 L55,280 M200,200 L340,260 M200,200 L95,88"
+                    stroke="#f97316" stroke-width="1.5" fill="none" />
+              <circle cx="200" cy="200" r="145" stroke="rgba(251,191,36,0.22)" stroke-width="1" fill="none" />
+            </svg>
+          </div>
+          <div class="chrono-ring"></div>
+          <div class="chrono-hand" id="hud-hour"></div>
+          <div class="chrono-hand" id="hud-minute"></div>
+          <div class="chrono-core">
+            <div class="val" id="hud-score">99.8%*</div>
+            <div class="lbl">ILLUSTRATIVE TARGET POSTURE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Oversized Risk Telemetry -->
+    <section aria-labelledby="telemetry-title">
+      <div class="section-head">
+        <h2 id="telemetry-title">AI E&amp;O EXPOSURE &amp; READINESS BENCHMARKS</h2>
+        <p>ILLUSTRATIVE INDUSTRY EXPOSURE &amp; READINESS BENCHMARKS</p>
+      </div>
+
+      <div class="telemetry-grid">
+        <article class="telemetry-card">
+          <div class="t-code">RISK-01 // HALLUCINATION LIABILITY</div>
+          <span class="benchmark-tag">[Illustrative Benchmark]</span>
+          <div class="t-stat" data-target="68" data-suffix="%">68%</div>
+          <div class="t-title">Unverified AI Output Exposure</div>
+          <p class="t-desc">
+            Illustrative industry readiness benchmark modeling the share of agency and technical deliverables
+            at risk of E&amp;O contract-dispute friction when LLM-generated code, copy, or summaries ship
+            without provenance verification.
+          </p>
+          <div class="t-bar"><div class="t-fill" style="width: 68%;"></div></div>
+        </article>
+
+        <article class="telemetry-card">
+          <div class="t-code">RISK-02 // DATA LEAKAGE</div>
+          <span class="benchmark-tag">[Illustrative Benchmark]</span>
+          <div class="t-stat" data-target="74" data-suffix="%">74%</div>
+          <div class="t-title">Shadow-AI Prompt Egress</div>
+          <p class="t-desc">
+            Illustrative industry exposure benchmark reflecting unmonitored employee prompt activity involving
+            client IP, PII, or credentials in unsanctioned AI tools—creating avoidable confidentiality and
+            underwriting-questionnaire exposure.
+          </p>
+          <div class="t-bar"><div class="t-fill" style="width: 74%;"></div></div>
+        </article>
+
+        <article class="telemetry-card">
+          <div class="t-code">RISK-03 // UNVERIFIED POSTURE</div>
+          <span class="benchmark-tag">[Illustrative Benchmark]</span>
+          <div class="t-stat">$4.2M</div>
+          <div class="t-title">Modeled Unverified E&amp;O Scenario</div>
+          <p class="t-desc">
+            Illustrative mid-market severity &amp; readiness benchmark (including modeled up to 2.4x renewal-rate
+            friction in stress scenarios) illustrating why firms assemble verifiable NIST AI RMF &amp; SOC 2
+            evidence artifacts prior to underwriting review.
+          </p>
+          <div class="t-bar"><div class="t-fill" style="width: 86%;"></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Value Breakdown: Cryptographic Verification + Time/Cost Savings -->
+    <section aria-labelledby="value-title">
+      <div class="section-head">
+        <h2 id="value-title">AUTOMATED CRYPTOGRAPHIC VERIFICATION</h2>
+        <p>TIMES2 VS. LEGACY GRC &amp; MANUAL CONSULTANTS</p>
+      </div>
+
+      <div class="value-grid">
+        <div class="panel">
+          <div>
+            <div class="compare-row head">
+              <span>CAPABILITY</span>
+              <span>TIMES2.BURN-1</span>
+              <span>COMPETITORS</span>
+            </div>
+            <div class="compare-row">
+              <span>Evidence Verification</span>
+              <span class="times2">Cryptographic Seal (Real-Time)</span>
+              <span class="legacy">Manual Screenshots / CSVs</span>
+            </div>
+            <div class="compare-row">
+              <span>Shadow-AI Discovery</span>
+              <span class="times2">Continuous Telemetry</span>
+              <span class="legacy">Quarterly Surveys</span>
+            </div>
+            <div class="compare-row">
+              <span>Audit Binder Prep</span>
+              <span class="times2">Target: &lt; 15 Minutes* <span style="display:block;font-size:0.78em;font-weight:500;color:#cbd5e1;">(Illustrative telemetry receipt; formal binder up to 5 business days)</span></span>
+              <span class="legacy">6–12 Weeks</span>
+            </div>
+            <div class="compare-row" style="border-bottom: none;">
+              <span>Underwriting Documentation</span>
+              <span class="times2">Immutable Hash Ledger</span>
+              <span class="legacy">Self-Attestation Only</span>
+            </div>
+          </div>
+
+          <div class="mirror-card">
+            <div class="mirror-media">
+              <img src="/assets/promo/mirrors-clock-hero.jpg" alt="Mirrors Forming Clock Face — Cryptographic Verification Mosaic" loading="lazy" />
+              <div class="mirror-overlay"></div>
+            </div>
+            <div class="mirror-caption">
+              <div class="mirror-caption-text">
+                <strong>MIRROR-STATE VERIFICATION ARTIFACT</strong>
+                Every control check reflects an immutable SHA-256 receipt inside the TIMES2 Evidence Binder.
+              </div>
+              <a class="pixel-link" href="/assets/promo/clock-pixel-art.html" target="_blank" rel="noopener noreferrer">
+                Inspect Pixel-Grid Render &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="savings-stack">
+          <div class="saving-box">
+            <span class="benchmark-tag">[Illustrative Benchmark]</span>
+            <div class="num">94% FASTER</div>
+            <div class="cap">Illustrative operational benchmark for SOC 2 &amp; NIST AI RMF audit preparation cycles vs. manual spreadsheet collection</div>
+          </div>
+          <div class="saving-box">
+            <span class="benchmark-tag">[Illustrative Benchmark]</span>
+            <div class="num">$180K+ SAVED</div>
+            <div class="cap">Illustrative modeled annual readiness benchmark vs. external manual GRC retainers and unmitigated audit remediation</div>
+          </div>
+          <div class="saving-box">
+            <span class="benchmark-tag">[Verification Deliverable]</span>
+            <div class="num">RISK RECEIPT</div>
+            <div class="cap">
+              Exportable cryptographic summary built for client procurement, CISO sign-off, and broker/underwriter questionnaires.
+              <div style="margin-top: 0.75rem;">
+                <a class="pixel-link" href="https://sites.google.com/view/sample-burn-1-com/home" target="_blank" rel="noopener noreferrer">
+                  Inspect Sample TIMES2 Risk Receipt &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hud-footer">
+      <div class="footer-cta-panel">
+        <div class="footer-cta-copy">
+          <h3>READY TO GENERATE YOUR TIMES2 AI RISK RECEIPT?</h3>
+          <p>Launch automated shadow-AI &amp; E&amp;O governance verification or inspect a live sample binder.</p>
+        </div>
+        <div class="footer-cta-buttons">
+          <a class="cta-btn" href="https://times2.burn-1.com" target="_blank" rel="noopener noreferrer">
+            Deploy TIMES2 Audit &rarr;
+          </a>
+          <a class="cta-btn-secondary" href="https://sites.google.com/view/sample-burn-1-com/home" target="_blank" rel="noopener noreferrer">
+            Inspect Sample TIMES2 Risk Receipt
+          </a>
+          <a class="cta-btn-ghost" href="https://www.burn-1.com/signup?return_to=times2.html" target="_blank" rel="noopener noreferrer">
+            Client Sign In
+          </a>
+          <a class="cta-btn-ghost" href="https://www.burn-1.com" target="_blank" rel="noopener noreferrer">
+            Visit Burn-1.com
+          </a>
+        </div>
+      </div>
+
+      <div class="legal-disclaimer" role="note" aria-label="Legal and Non-Insurance-Advice Disclaimer">
+        <strong>Legal &amp; Non-Insurance-Advice Disclaimer:</strong> Burn-1 Systems and the TIMES2 platform
+        (<a href="https://times2.burn-1.com" target="_blank" rel="noopener noreferrer">times2.burn-1.com</a>)
+        provide automated technical governance telemetry, audit-readiness workflows, and cryptographic evidence packaging
+        ("TIMES2 AI Risk Receipt"). Burn-1 Systems is <strong>not</strong> an insurance carrier, insurance broker, MGA,
+        underwriter, CPA firm, or law firm, and nothing on this page constitutes legal advice, compliance certification,
+        underwriting representation, or a guarantee of Errors &amp; Omissions (E&amp;O) or cyber insurance coverage,
+        claim payment, or premium pricing. All percentages, dollar figures, and multipliers tagged
+        <strong>[Illustrative Benchmark]</strong> or marked as illustrative targets (including 99.8%*, &lt; 15 Minutes*
+        automated telemetry receipt target, 68%, 74%, $4.2M, 2.4x, 94%, and $180K+) represent
+        illustrative industry exposure and operational readiness scenarios for planning purposes only and are not
+        empirical actuarial claims, contractual SLA guarantees absent a signed Master Service Agreement (MSA), or
+        guaranteed financial outcomes. Standard formal evidence binder delivery follows Burn-1 Systems' standard
+        business turnaround of up to 5 business days. Coverage availability, exclusions, and pricing are
+        determined solely by your executed policy terms and licensed insurance professionals; consult qualified legal
+        counsel and a licensed insurance advisor before making coverage or compliance decisions. Use of Burn-1 Systems
+        services is governed by our
+        <a href="https://www.burn-1.com/terms.html" target="_blank" rel="noopener noreferrer">Master Service Agreement &amp; Legal Terms (burn-1.com/terms.html)</a>.
+      </div>
+
+      <div class="footer-meta-bar">
+        <span>BURN-1 SYSTEMS // TIMES2 CRYPTOGRAPHIC GOVERNANCE ENGINE</span>
+        <span>
+          <a href="https://times2.burn-1.com" target="_blank" rel="noopener noreferrer">times2.burn-1.com</a>
+          &nbsp;|&nbsp;
+          <a href="https://www.burn-1.com" target="_blank" rel="noopener noreferrer">www.burn-1.com</a>
+          &nbsp;|&nbsp;
+          <a href="https://www.burn-1.com/terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Legal</a>
+          &nbsp;|&nbsp;
+          <a href="/assets/promo/clock-pixel-art.html" target="_blank" rel="noopener noreferrer">Pixel-Grid Visual</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      // 1. 60fps 2.5D Parallax Chronometer HUD
+      const stage = document.getElementById('chrono-stage');
+      const deck = document.getElementById('chrono-deck');
+      const hourHand = document.getElementById('hud-hour');
+      const minuteHand = document.getElementById('hud-minute');
+
+      let targetRx = 0, targetRy = 0, curRx = 0, curRy = 0;
+
+      window.addEventListener('pointermove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / (window.innerWidth * 0.5)));
+        const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / (window.innerHeight * 0.5)));
+        targetRy = dx * 14;
+        targetRx = -dy * 14;
+      }, { passive: true });
+
+      // 2. 60fps Ember Particle Canvas
+      const canvas = document.getElementById('ember-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+
+      const embers = Array.from({ length: 36 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1 + Math.random() * 2.2,
+        vy: 0.35 + Math.random() * 0.85,
+        vx: (Math.random() - 0.5) * 0.4,
+        alpha: 0.25 + Math.random() * 0.6
+      }));
+
+      let start = performance.now();
+      function tick(now) {
+        const elapsed = (now - start) / 1000;
+
+        // Smooth 2.5D gimbal interpolation
+        curRx += (targetRx - curRx) * 0.08;
+        curRy += (targetRy - curRy) * 0.08;
+        deck.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+
+        // Revolving tactical hands
+        hourHand.style.transform = `translateZ(20px) rotate(${(35 + elapsed * 4) % 360}deg)`;
+        minuteHand.style.transform = `translateZ(35px) rotate(${(120 + elapsed * 24) % 360}deg)`;
+
+        // Render embers
+        ctx.clearRect(0, 0, w, h);
+        for (const p of embers) {
+          p.y -= p.vy;
+          p.x += p.vx;
+          if (p.y < -10) {
+            p.y = h + 10;
+            p.x = Math.random() * w;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(249, 115, 22, ${p.alpha})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

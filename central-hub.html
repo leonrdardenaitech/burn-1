@@ -653,6 +653,14 @@
           <p class="text-xs font-mono text-slate-600 mt-1">
             Create your Direct Customer, MSP Wholesale, or Broker Pre-Underwriting account.
           </p>
+          <div class="mt-4 flex flex-wrap justify-center gap-2">
+            <a href="signup.html?return_to=central-hub.html" class="px-4 py-2 rounded-lg bg-[#14452F] text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition">
+              Sign Up / Log In via Magic Link &rarr;
+            </a>
+            <button type="button" onclick="window.Burn1Auth && window.Burn1Auth.openPopup('central-hub.html')" class="px-4 py-2 rounded-lg border border-[#14452F] text-[#14452F] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#14452F]/10 transition cursor-pointer">
+              Open Quick Popup
+            </button>
+          </div>
         </div>
 
         <form id="central-hub-signup-form" class="space-y-4" autocomplete="off">

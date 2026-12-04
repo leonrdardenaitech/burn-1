@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burn-1 Systems · Sign Up &amp; Magic Link Access</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b0912;
+      --card-bg: rgba(255, 255, 255, 0.035);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --gold: #f0c987;
+      --emerald: #34d399;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 75% 25%, rgba(124, 58, 237, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 20% 20%, rgba(240, 201, 135, 0.10) 0%, transparent 40%),
+        linear-gradient(160deg, #151022 0%, #0b0912 65%, #07060b 100%);
+    }
+    .top-bar {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .top-bar strong { color: var(--gold); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+    .nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.5rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #fff; font-weight: 700; }
+    .brand-badge {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--gold); color: #151022;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.9rem;
+    }
+    .glow-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.8rem 1.4rem; border-radius: 10px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #f5d69c 0%, #e4b468 100%);
+      color: #140f1d; font-weight: 800; font-size: 0.92rem; text-decoration: none;
+      box-shadow: 0 0 28px rgba(240, 201, 135, 0.35), 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .glow-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 38px rgba(240, 201, 135, 0.55), 0 12px 24px rgba(0, 0, 0, 0.55);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .trust-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.9rem; border-radius: 999px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--card-border);
+      font-size: 0.78rem; color: #cbd5e1; margin-bottom: 1.25rem;
+    }
+    .trust-pill span { color: var(--gold); }
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; }
+    h1 .gold { color: var(--gold); }
+    .subhead { margin-top: 1rem; font-size: 1.02rem; line-height: 1.6; color: #cbd5e1; max-width: 52ch; }
+    .checks { list-style: none; margin: 1.4rem 0 1.8rem; display: grid; gap: 0.65rem; }
+    .checks li { display: flex; align-items: center; gap: 0.65rem; font-size: 0.92rem; color: #e2e8f0; }
+    .checks li::before {
+      content: "✓"; width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 0.72rem; font-weight: 800;
+      background: rgba(52, 211, 153, 0.18); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .signup-box {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 14px; padding: 1.25rem; backdrop-filter: blur(12px);
+      display: grid; gap: 0.75rem; max-width: 480px;
+    }
+    .signup-row { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    .signup-row input {
+      flex: 1 1 220px; padding: 0.8rem 1rem; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(7, 6, 11, 0.75);
+      color: #fff; font-size: 0.94rem; font-family: inherit;
+    }
+    .signup-row input:focus { outline: none; border-color: var(--gold); }
+    .alt-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; font-size: 0.8rem; color: var(--text-muted); }
+    .alt-btn {
+      background: transparent; border: 1px solid rgba(255,255,255,0.16); color: #cbd5e1;
+      padding: 0.4rem 0.75rem; border-radius: 8px; cursor: pointer; font-size: 0.78rem;
+      text-decoration: none;
+    }
+    .alt-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .status-msg { font-size: 0.84rem; color: var(--emerald); display: none; }
+
+    .showcase-card {
+      position: relative; border-radius: 20px; padding: 2rem;
+      background: linear-gradient(180deg, rgba(46, 30, 74, 0.55) 0%, rgba(15, 12, 24, 0.88) 100%);
+      border: 1px solid rgba(240, 201, 135, 0.25);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      min-height: 400px; justify-content: space-between;
+    }
+    .card-kicker {
+      display: inline-block; padding: 0.3rem 0.75rem; border-radius: 6px;
+      background: rgba(240, 201, 135, 0.16); border: 1px solid rgba(240, 201, 135, 0.4);
+      color: var(--gold); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+    }
+    .logo-stage {
+      margin: 1.5rem 0; width: 220px; height: 220px;
+      display: grid; place-items: center;
+      background: radial-gradient(circle, rgba(240, 201, 135, 0.14) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .logo-stage img {
+      max-width: 190px; max-height: 190px; object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.65));
+    }
+    .stat-chips { display: flex; gap: 0.65rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .stat-chip {
+      flex: 1 1 110px; padding: 0.65rem 0.75rem; border-radius: 10px;
+      background: rgba(7, 6, 11, 0.72); border: 1px solid rgba(255,255,255,0.1);
+      text-align: left;
+    }
+    .stat-chip strong { display: block; font-size: 0.92rem; color: var(--gold); }
+    .stat-chip span { font-size: 0.72rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <strong>BURN-1 SYSTEMS</strong> · Agentless Perimeter Telemetry &amp; Cryptographic Evidence Binding
+  </div>
+
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">B1</span>
+        <span>Burn-1 Systems</span>
+      </a>
+      <a class="glow-btn" href="#magic-link-form">Sign Up / Log In &rarr;</a>
+    </nav>
+
+    <main class="hero-grid">
+      <section>
+        <div class="trust-pill"><span>★★★★★</span> SHA-256 Sealed · CIS v8.1 &amp; NIST CSF 2.0</div>
+        <h1>
+          Verify Your Perimeter.<br />
+          <span class="gold">Seal Your Evidence</span><br />
+          on Burn-1.com
+        </h1>
+        <p class="subhead">
+          Sign up or log in with a passwordless Magic Link or WebAuthn Passkey to access your Burn-1 Risk Receipts,
+          Ultra Bar attestation shelves, and cross-domain Darden Trust HQ session.
+        </p>
+
+        <ul class="checks">
+          <li>Passwordless Magic Link + WebAuthn Passkey (Sign Up &amp; Log In)</li>
+          <li>60-second single-use <code>?sso_token=</code> cross-domain handoff</li>
+          <li>Direct return to Onboarding, Central Hub, or your Evidence Workspace</li>
+        </ul>
+
+        <form class="signup-box" id="magic-link-form">
+          <div class="signup-row">
+            <input type="email" id="signup-email" required placeholder="you@company.com" aria-label="Work email for Magic Link" />
+            <button type="submit" class="glow-btn">Send Magic Link &rarr;</button>
+          </div>
+          <div class="alt-actions">
+            <span>Or continue with:</span>
+            <button type="button" class="alt-btn" onclick="triggerPasskey()">WebAuthn / Passkey</button>
+            <a class="alt-btn" id="comeback-link" href="central-hub.html">Return to Central Hub</a>
+          </div>
+          <div id="auth-status" class="status-msg"></div>
+          <p style="font-size:0.74rem;color:var(--text-muted);line-height:1.45;margin-top:0.25rem;">
+            By continuing, you agree to the <a href="https://www.burn-1.com/terms.html" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline;">Burn-1 Systems Terms &amp; Legal Disclaimer</a>. Burn-1 Systems is not an insurance carrier, broker, or law firm; portal outputs are operational readiness tools and do not constitute legal or insurance advice.
+          </p>
+        </form>
+      </section>
+
+      <aside class="showcase-card">
+        <span class="card-kicker">BURN-1 PORTAL · MAGIC LINK ACCESS</span>
+        <div class="logo-stage">
+          <img src="assets/burn1_systems_logo.png" alt="Burn-1 Systems Shield Logo" />
+        </div>
+        <div class="stat-chips">
+          <div class="stat-chip">
+            <strong>60s SSO</strong>
+            <span>Cross-domain token</span>
+          </div>
+          <div class="stat-chip">
+            <strong>SHA-256</strong>
+            <span>Sealed evidence</span>
+          </div>
+          <div class="stat-chip">
+            <strong>5 Shelves</strong>
+            <span>Ultra Bar sync</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="js/burn1_cosmo_sso_bridge.js"></script>
+  <script>
+    const ALLOWED_RETURN_PATHS = new Set([
+      'central-hub.html',
+      'partners.html',
+      'cinematic-onboarding.html',
+      'times2.html',
+      'intake.html',
+      'msp-intake.html',
+      'broker-portal.html',
+      'index.html',
+      'directory.html',
+      'fast-lane.html',
+      'cards/anergi.html',
+      'promo-msp.html',
+      'promo-core.html',
+      'promo-times2.html'
+    ]);
+
+    function sanitizeReturnTo(raw) {
+      if (!raw) return 'central-hub.html';
+      const cleaned = raw.trim().replace(/^\/+/, '');
+      return ALLOWED_RETURN_PATHS.has(cleaned) ? cleaned : 'central-hub.html';
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const returnTo = sanitizeReturnTo(params.get('return_to'));
+    const comebackEl = document.getElementById('comeback-link');
+    if (comebackEl && returnTo) {
+      comebackEl.href = returnTo;
+      comebackEl.textContent = 'Return to ' + returnTo.replace('.html', '');
+    }
+
+    const form = document.getElementById('magic-link-form');
+    const statusEl = document.getElementById('auth-status');
+
+    function showStatus(msg, isError) {
+      statusEl.style.display = 'block';
+      statusEl.style.color = isError ? '#f87171' : 'var(--emerald)';
+      statusEl.textContent = msg;
+    }
+
+    function finishAuth(email, method) {
+      localStorage.setItem('b1_client_email', email);
+      localStorage.setItem('b1_client_authed', 'true');
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'BURN1_AUTH_SUCCESS', email, method }, window.location.origin);
+      }
+      setTimeout(() => {
+        if (window.parent === window) {
+          const sep = returnTo.includes('?') ? '&' : '?';
+          window.location.href = returnTo + sep + 'authed=1';
+        }
+      }, 900);
+    }
+
+    async function attemptAirlockAuth(email, method) {
+      if (!(window.Burn1Cosmo && window.Burn1Cosmo.biometricAirlockV2)) {
+        showStatus('Portal session staged locally for ' + email + '. Returning...', false);
+        finishAuth(email, method);
+        return;
+      }
+      try {
+        await window.Burn1Cosmo.biometricAirlockV2.verifyAirlock({ email, method });
+        showStatus('Session verified for ' + email + '. Returning...', false);
+        finishAuth(email, method);
+      } catch (err) {
+        const msg = (err && err.message) ? err.message : '';
+        if (msg.includes('(401)') || msg.includes('(403)')) {
+          showStatus('Authentication rejected: ' + msg, true);
+          return;
+        }
+        showStatus('Magic Link / portal preview staged for ' + email + ' (SSO endpoint standby). Returning...', false);
+        finishAuth(email, method);
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('signup-email').value.trim();
+      if (!email || !email.includes('@')) {
+        showStatus('Please enter a valid corporate email address.', true);
+        return;
+      }
+      showStatus('Verifying ' + email + ' via Burn-1 Airlock...', false);
+      await attemptAirlockAuth(email, 'magic_link');
+    });
+
+    async function triggerPasskey() {
+      const emailInput = document.getElementById('signup-email');
+      const email = emailInput.value.trim();
+      if (!email || !email.includes('@')) {
+        showStatus('Enter your work email above before using WebAuthn / Passkey.', true);
+        emailInput.focus();
+        return;
+      }
+      showStatus('Checking WebAuthn / Passkey session for ' + email + '...', false);
+      await attemptAirlockAuth(email, 'passkey');
+    }
+  </script>
+</body>
+</html>

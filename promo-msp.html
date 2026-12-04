@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BURN-1 MSP // SIZZLEAN WHITE-LABEL HUD</title>
+  <style>
+    :root {
+      --bg-void: #030712;
+      --bg-slate: #0b1120;
+      --bg-panel: rgba(15, 23, 42, 0.72);
+      --bg-panel-solid: #0f172a;
+      --border-dim: rgba(148, 163, 184, 0.14);
+      --border-emerald: rgba(16, 185, 129, 0.42);
+      --border-gold: rgba(245, 158, 11, 0.48);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-glow: rgba(16, 185, 129, 0.22);
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --gold-glow: rgba(245, 158, 11, 0.22);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg-void);
+      min-height: 100vh;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       2.5D CHRONOMETER PARALLAX HUD BACKGROUND (60FPS)
+       ========================================================= */
+    #hud-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      perspective: 1200px;
+      background:
+        radial-gradient(circle at 75% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(245, 158, 11, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, #030712 0%, #070d1a 100%);
+    }
+
+    #chrono-gimbal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(92vw, 920px);
+      height: min(92vw, 920px);
+      margin-left: calc(min(92vw, 920px) / -2);
+      margin-top: calc(min(92vw, 920px) / -2);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .chrono-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(16, 185, 129, 0.14);
+      transform-style: preserve-3d;
+    }
+
+    .chrono-ring--outer {
+      inset: 0;
+      border-style: dashed;
+      border-color: rgba(16, 185, 129, 0.18);
+      transform: translateZ(-60px);
+      animation: spinSlow 90s linear infinite;
+    }
+
+    .chrono-ring--mid {
+      inset: 11%;
+      border-width: 2px;
+      border-color: rgba(245, 158, 11, 0.16);
+      transform: translateZ(-30px);
+      animation: spinReverse 64s linear infinite;
+    }
+
+    .chrono-ring--inner {
+      inset: 24%;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+      transform: translateZ(10px);
+    }
+
+    .chrono-crosshair {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 49.8%, rgba(16, 185, 129, 0.08) 50%, transparent 50.2%),
+        linear-gradient(0deg, transparent 49.8%, rgba(245, 158, 11, 0.08) 50%, transparent 50.2%);
+      transform: translateZ(-20px);
+    }
+
+    .hud-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    @keyframes spinSlow {
+      from { transform: translateZ(-60px) rotate(0deg); }
+      to   { transform: translateZ(-60px) rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: translateZ(-30px) rotate(360deg); }
+      to   { transform: translateZ(-30px) rotate(0deg); }
+    }
+
+    /* =========================================================
+       LAYOUT & ACROSS-THE-ROOM TYPOGRAPHY
+       ========================================================= */
+    .shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 3vw, 3rem);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-dim);
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+      color: var(--emerald-bright);
+      text-transform: uppercase;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 14px var(--emerald-bright);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .hud-status-pill {
+      font-family: var(--font-mono);
+      font-size: clamp(0.75rem, 1vw, 0.9rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-emerald);
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--emerald-bright);
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       HERO SECTION WITH SHATTERED-GLASS TELEMETRY PANEL & CTAS
+       ========================================================= */
+    .hero {
+      margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(290px, 0.95fr);
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.4vw, 4.9rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+      color: var(--text-primary);
+      max-width: 17ch;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 .accent-emerald { color: var(--emerald-bright); }
+    h1 .accent-gold { color: var(--gold-bright); }
+
+    .hero-sub {
+      font-size: clamp(1.1rem, 1.75vw, 1.45rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+      max-width: 54ch;
+      line-height: 1.45;
+      margin-bottom: 1.75rem;
+    }
+
+    .cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: clamp(0.82rem, 1vw, 0.94rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.88rem 1.35rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-dim);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .cta-btn--emerald {
+      background: var(--emerald-bright);
+      border-color: var(--emerald-bright);
+      color: #030712;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.24);
+    }
+
+    .cta-btn--emerald:hover {
+      background: #6ee7b7;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.38);
+    }
+
+    .cta-btn--gold {
+      background: var(--gold-bright);
+      border-color: var(--gold-bright);
+      color: #030712;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.24);
+    }
+
+    .cta-btn--gold:hover {
+      background: #fcd34d;
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.38);
+    }
+
+    .cta-btn--ghost {
+      background: rgba(15, 23, 42, 0.84);
+      border-color: var(--border-emerald);
+      color: var(--emerald-bright);
+    }
+
+    .cta-btn--ghost:hover {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--emerald-bright);
+    }
+
+    .cta-btn--ghost-gold {
+      background: rgba(15, 23, 42, 0.84);
+      border-color: var(--border-gold);
+      color: var(--gold-bright);
+    }
+
+    .cta-btn--ghost-gold:hover {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: var(--gold-bright);
+    }
+
+    .hero-visual-panel {
+      position: relative;
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-emerald);
+      border-radius: 16px;
+      padding: 0.9rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 32px rgba(16, 185, 129, 0.14);
+    }
+
+    .visual-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: #050a15;
+    }
+
+    .hero-visual-img {
+      display: block;
+      width: 100%;
+      height: clamp(260px, 30vw, 380px);
+      object-fit: cover;
+      filter: contrast(1.06) saturate(1.08);
+    }
+
+    .visual-hud-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: rgba(3, 7, 18, 0.92);
+      border-top: 1px solid var(--border-dim);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .pixel-clock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-gold);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .pixel-clock-btn:hover {
+      background: var(--gold-bright);
+      color: #030712;
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       KINETIC COMPLIANCE & GOVERNANCE SCANLINE TICKER
+       ========================================================= */
+    .ticker-wrap {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--border-emerald);
+      border-bottom: 1px solid var(--border-gold);
+      background: rgba(10, 16, 31, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.9rem 0;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .ticker-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--bg-void) 0%, transparent 8%, transparent 92%, var(--bg-void) 100%);
+      pointer-events: none;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 1.25rem;
+      animation: tickerScroll 34s linear infinite;
+      will-change: transform;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .kinetic-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-dim);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .kinetic-badge--emerald {
+      border-color: var(--border-emerald);
+      color: var(--emerald-bright);
+    }
+
+    .kinetic-badge--gold {
+      border-color: var(--border-gold);
+      color: var(--gold-bright);
+    }
+
+    .kinetic-badge__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* =========================================================
+       SCROLL-TRIGGERED COUNT-UP TELEMETRY GRID
+       ========================================================= */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: clamp(0.8rem, 1vw, 0.95rem);
+      font-weight: 700;
+      color: var(--emerald-bright);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: clamp(3rem, 6vw, 5rem);
+    }
+
+    .telemetry-card {
+      position: relative;
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-dim);
+      border-radius: 14px;
+      padding: clamp(1.5rem, 2.5vw, 2.25rem);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .telemetry-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-emerald);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 24px var(--emerald-glow);
+    }
+
+    .telemetry-card--gold:hover {
+      border-color: var(--border-gold);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 24px var(--gold-glow);
+    }
+
+    .telemetry-label {
+      font-family: var(--font-mono);
+      font-size: clamp(0.8rem, 1vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .telemetry-value {
+      font-family: var(--font-mono);
+      font-size: clamp(2.35rem, 4.2vw, 3.75rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--emerald-bright);
+      margin-bottom: 0.6rem;
+    }
+
+    .telemetry-card--gold .telemetry-value {
+      color: var(--gold-bright);
+    }
+
+    .telemetry-desc {
+      font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* =========================================================
+       INTERACTIVE BULK TIER COMPARISON + VOLUME SLIDER
+       ========================================================= */
+    .volume-console {
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-emerald);
+      border-radius: 16px;
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .slider-group {
+      flex: 1 1 320px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.65rem;
+    }
+
+    .slider-label {
+      font-family: var(--font-mono);
+      font-size: clamp(0.85rem, 1.1vw, 1rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .slider-readout {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--emerald-bright);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .volume-summary {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .summary-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .summary-stat-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 2vw, 1.85rem);
+      font-weight: 900;
+      color: var(--emerald-bright);
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: clamp(3rem, 6vw, 5rem);
+    }
+
+    .tier-card {
+      position: relative;
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-dim);
+      border-radius: 16px;
+      padding: clamp(1.5rem, 2.8vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .tier-card:hover,
+    .tier-card.is-active {
+      transform: translateY(-4px);
+      border-color: var(--emerald-bright);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), 0 0 28px var(--emerald-glow);
+    }
+
+    .tier-card--featured {
+      border-color: var(--border-gold);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, rgba(15, 23, 42, 0.85) 100%);
+    }
+
+    .tier-card--featured.is-active,
+    .tier-card--featured:hover {
+      border-color: var(--gold-bright);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), 0 0 28px var(--gold-glow);
+    }
+
+    .tier-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-bright);
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+
+    .tier-card--featured .tier-badge {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--gold-bright);
+    }
+
+    .tier-name {
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      font-weight: 900;
+      margin-bottom: 0.4rem;
+    }
+
+    .tier-price {
+      font-family: var(--font-mono);
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-weight: 900;
+      color: var(--emerald-bright);
+      margin: 0.75rem 0 0.25rem;
+    }
+
+    .tier-card--featured .tier-price {
+      color: var(--gold-bright);
+    }
+
+    .tier-unit {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .tier-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+      font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+      color: var(--text-secondary);
+    }
+
+    .tier-list li::before {
+      content: "▸ ";
+      color: var(--emerald-bright);
+      font-weight: 900;
+    }
+
+    .tier-card--featured .tier-list li::before {
+      color: var(--gold-bright);
+    }
+
+    .tier-cta {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-emerald);
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--emerald-bright);
+      text-align: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .tier-card.is-active .tier-cta {
+      background: var(--emerald-bright);
+      color: #030712;
+    }
+
+    .tier-card--featured .tier-cta {
+      border-color: var(--border-gold);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold-bright);
+    }
+
+    .tier-card--featured.is-active .tier-cta {
+      background: var(--gold-bright);
+      color: #030712;
+    }
+
+    /* =========================================================
+       WHITE-LABEL PREVIEW TOGGLE & SHATTERING CLOCK SHOWCASE
+       ========================================================= */
+    .whitelabel-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-dim);
+      border-radius: 16px;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      margin-bottom: 2.5rem;
+    }
+
+    .whitelabel-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: clamp(0.85rem, 1.1vw, 1rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--gold-bright);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--emerald-bright);
+      border-color: var(--emerald-bright);
+      color: #030712;
+      box-shadow: 0 0 20px var(--emerald-glow);
+    }
+
+    .portal-preview {
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      background: #050a15;
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      transition: border-color 0.25s ease;
+      margin-bottom: 1.75rem;
+    }
+
+    .portal-preview.is-whitelabel {
+      border-color: var(--emerald-bright);
+      box-shadow: inset 0 0 30px rgba(16, 185, 129, 0.08);
+    }
+
+    .preview-kv-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .preview-kv-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .preview-kv-val.is-emerald { color: var(--emerald-bright); }
+
+    .whitelabel-visual-strip {
+      display: grid;
+      grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      background: rgba(5, 10, 21, 0.9);
+      padding: 1rem;
+    }
+
+    @media (max-width: 780px) {
+      .whitelabel-visual-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .whitelabel-visual-img {
+      display: block;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+
+    .whitelabel-visual-copy h3 {
+      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 0.5rem;
+    }
+
+    .whitelabel-visual-copy p {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    /* =========================================================
+       DEDICATED FOOTER CTA BAR & LEGAL DISCLAIMER FOOTER
+       ========================================================= */
+    .footer-cta-bar {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.92) 55%, rgba(245, 158, 11, 0.12) 100%);
+      border: 1px solid var(--border-emerald);
+      border-radius: 16px;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .footer-cta-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .legal-footer {
+      border-top: 1px solid var(--border-dim);
+      padding-top: 1.5rem;
+      padding-bottom: 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .legal-footer strong {
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .legal-links a {
+      color: var(--emerald-bright);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .legal-links a:hover {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold-bright);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chrono-ring--outer,
+      .chrono-ring--mid,
+      .ticker-track,
+      .brand-dot {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 2.5D CHRONOMETER HUD BACKDROP -->
+  <div id="hud-backdrop" aria-hidden="true">
+    <div class="hud-grid-overlay"></div>
+    <div id="chrono-gimbal">
+      <div class="chrono-ring chrono-ring--outer"></div>
+      <div class="chrono-ring chrono-ring--mid"></div>
+      <div class="chrono-ring chrono-ring--inner"></div>
+      <div class="chrono-crosshair"></div>
+    </div>
+  </div>
+
+  <main class="shell">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>BURN-1 MSP // SIZZLEAN WHITE-LABEL HUD</span>
+      </div>
+      <div class="hud-status-pill">MULTI-TENANT READY // ZERO-TRUST GRC</div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">MSP &amp; COMMERCIAL BROKER ECONOMICS</div>
+          <h1>
+            Scale <span class="accent-emerald">Multi-Tenant GRC</span>.
+            Keep <span class="accent-gold">68%+ Margin</span>.
+          </h1>
+          <p class="hero-sub">
+            Eliminate audit fatigue and manual evidence collection across every client tenant.
+            Deploy under your own brand on the Burn-1 MSP Partner Platform, lock in bulk seat economics,
+            and prove continuous compliance in seconds.
+          </p>
+          <div class="cta-bar" role="group" aria-label="Hero Partner Actions">
+            <a class="cta-btn cta-btn--emerald" href="https://www.burn-1.com/partners.html">Explore MSP Partner Program</a>
+            <a class="cta-btn cta-btn--gold" href="https://www.burn-1.com/msp-intake.html">Launch MSP Intake</a>
+            <a class="cta-btn cta-btn--ghost" href="https://sites.google.com/view/sample-burn-1-com/home" target="_blank" rel="noopener noreferrer">View Live Demo Samples</a>
+            <a class="cta-btn cta-btn--ghost-gold" href="https://www.burn-1.com/signup?return_to=partners.html">Partner Sign In / Magic Link</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-panel">
+          <div class="visual-frame">
+            <img src="/assets/promo/mirrors-clock-hero.jpg" alt="Burn-1 Shattered Mirror Clock Telemetry Visual" class="hero-visual-img" loading="eager">
+            <div class="visual-hud-caption">
+              <span>CHRONO-TELEMETRY // ZERO AUDIT LATENCY</span>
+              <a href="/assets/promo/clock-pixel-art.html" class="pixel-clock-btn" target="_blank" rel="noopener noreferrer">View Pixel-Art Chronometer &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIMATED COMPLIANCE & GOVERNANCE SCANLINE TICKER -->
+    <section class="ticker-wrap" aria-label="Compliance and Governance Telemetry">
+      <div class="ticker-track">
+        <span class="kinetic-badge kinetic-badge--emerald"><span class="kinetic-badge__dot"></span>E&amp;O LIABILITY SHIELD</span>
+        <span class="kinetic-badge kinetic-badge--gold"><span class="kinetic-badge__dot"></span>GRC AUTOMATION</span>
+        <span class="kinetic-badge kinetic-badge--emerald"><span class="kinetic-badge__dot"></span>SOC 2 TYPE II</span>
+        <span class="kinetic-badge kinetic-badge--gold"><span class="kinetic-badge__dot"></span>HIPAA / HITECH</span>
+        <span class="kinetic-badge kinetic-badge--emerald"><span class="kinetic-badge__dot"></span>CMMC 2.0</span>
+        <span class="kinetic-badge kinetic-badge--gold"><span class="kinetic-badge__dot"></span>NIST CSF 2.0</span>
+        <span class="kinetic-badge kinetic-badge--emerald"><span class="kinetic-badge__dot"></span>TARGET SLA 99.99%*</span>
+        <span class="kinetic-badge kinetic-badge--gold"><span class="kinetic-badge__dot"></span>TARGET MTTR &lt; 14 MIN*</span>
+        <span class="kinetic-badge kinetic-badge--emerald"><span class="kinetic-badge__dot"></span>ZERO AUDIT FATIGUE</span>
+        <span class="kinetic-badge kinetic-badge--gold"><span class="kinetic-badge__dot"></span>NO MANUAL EVIDENCE COLLECTION</span>
+        <!-- Duplicate set for seamless infinite loop -->
+        <span class="kinetic-badge kinetic-badge--emerald"><span class="kinetic-badge__dot"></span>E&amp;O LIABILITY SHIELD</span>
+        <span class="kinetic-badge kinetic-badge--gold"><span class="kinetic-badge__dot"></span>GRC AUTOMATION</span>
+        <span class="kinetic-badge kinetic-badge--emerald"><span class="kinetic-badge__dot"></span>SOC 2 TYPE II</span>
+        <span class="kinetic-badge kinetic-badge--gold"><span class="kinetic-badge__dot"></span>HIPAA / HITECH</span>
+        <span class="kinetic-badge kinetic-badge--emerald"><span class="kinetic-badge__dot"></span>CMMC 2.0</span>
+        <span class="kinetic-badge kinetic-badge--gold"><span class="kinetic-badge__dot"></span>NIST CSF 2.0</span>
+        <span class="kinetic-badge kinetic-badge--emerald"><span class="kinetic-badge__dot"></span>TARGET SLA 99.99%*</span>
+        <span class="kinetic-badge kinetic-badge--gold"><span class="kinetic-badge__dot"></span>TARGET MTTR &lt; 14 MIN*</span>
+        <span class="kinetic-badge kinetic-badge--emerald"><span class="kinetic-badge__dot"></span>ZERO AUDIT FATIGUE</span>
+        <span class="kinetic-badge kinetic-badge--gold"><span class="kinetic-badge__dot"></span>NO MANUAL EVIDENCE COLLECTION</span>
+      </div>
+    </section>
+
+    <!-- SCROLL-TRIGGERED COUNT-UP TELEMETRY -->
+    <section id="telemetry-section">
+      <div class="section-header">
+        <h2 class="section-title">Illustrative Partner Telemetry Model</h2>
+        <span class="section-tag">ILLUSTRATIVE BENCHMARK ROLLUP*</span>
+      </div>
+
+      <div class="telemetry-grid">
+        <article class="telemetry-card">
+          <div class="telemetry-label">Annual Cost Savings</div>
+          <div class="telemetry-value" data-countup="142800" data-prefix="$" data-decimals="0">$0</div>
+          <p class="telemetry-desc">Illustrative hard-dollar savings per 25-tenant MSP portfolio.</p>
+        </article>
+
+        <article class="telemetry-card telemetry-card--gold">
+          <div class="telemetry-label">Engineering Hours Reclaimed</div>
+          <div class="telemetry-value" data-countup="1840" data-suffix=" hrs" data-decimals="0">0 hrs</div>
+          <p class="telemetry-desc">Illustrative* engineering hours saved by eliminating manual evidence collection &amp; spreadsheet chasing.</p>
+        </article>
+
+        <article class="telemetry-card">
+          <div class="telemetry-label">MSP Gross Profit Margin</div>
+          <div class="telemetry-value" data-countup="68.4" data-suffix="%" data-decimals="1">0.0%</div>
+          <p class="telemetry-desc">Recurring white-label benchmark margin at Growth &amp; Enterprise volume.</p>
+        </article>
+
+        <article class="telemetry-card telemetry-card--gold">
+          <div class="telemetry-label">Audit Fatigue Reduction</div>
+          <div class="telemetry-value" data-countup="94.2" data-suffix="%" data-decimals="1">0.0%</div>
+          <p class="telemetry-desc">Illustrative* reduction via automated SOC 2, HIPAA, CMMC &amp; NIST evidence mapping.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BULK TIER COMPARISON -->
+    <section id="pricing-tiers">
+      <div class="section-header">
+        <h2 class="section-title">Volume &amp; Bulk Tier Economics</h2>
+        <span class="section-tag">INTERACTIVE TENANT CALCULATOR</span>
+      </div>
+
+      <div class="volume-console">
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span class="slider-label">Managed Client Tenants</span>
+            <span class="slider-readout" id="tenant-count-readout">25 Tenants</span>
+          </div>
+          <input type="range" id="tenant-slider" min="5" max="250" step="5" value="25" aria-label="Managed Client Tenants">
+        </div>
+        <div class="volume-summary">
+          <div>
+            <div class="summary-stat-label">Active Tier</div>
+            <div class="summary-stat-val" id="active-tier-name">Growth MSP</div>
+          </div>
+          <div>
+            <div class="summary-stat-label">Blended / Tenant</div>
+            <div class="summary-stat-val" id="blended-price">$79/mo</div>
+          </div>
+          <div>
+            <div class="summary-stat-label">Est. Annual Margin</div>
+            <div class="summary-stat-val" id="est-margin">$36,300/yr</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tiers-grid">
+        <article class="tier-card" data-tier="starter" data-rate="99" data-name="Starter MSP">
+          <div>
+            <span class="tier-badge">5–19 TENANTS</span>
+            <h3 class="tier-name">Starter MSP</h3>
+            <div class="tier-price">$99</div>
+            <div class="tier-unit">per tenant / month</div>
+            <ul class="tier-list">
+              <li>Multi-tenant GRC command console</li>
+              <li>SOC 2 &amp; NIST CSF 2.0 templates</li>
+              <li>Automated evidence collection</li>
+              <li>Standard SLA &amp; E&amp;O export</li>
+            </ul>
+          </div>
+          <div class="tier-cta">Select Starter Tier</div>
+        </article>
+
+        <article class="tier-card tier-card--featured is-active" data-tier="growth" data-rate="79" data-name="Growth MSP">
+          <div>
+            <span class="tier-badge">20–74 TENANTS // MOST POPULAR</span>
+            <h3 class="tier-name">Growth MSP</h3>
+            <div class="tier-price">$79</div>
+            <div class="tier-unit">per tenant / month (20% bulk discount)</div>
+            <ul class="tier-list">
+              <li>Full White-Label domain &amp; branding</li>
+              <li>SOC 2, HIPAA, CMMC &amp; NIST packs</li>
+              <li>Broker-ready E&amp;O risk posture reports</li>
+              <li>MTTR &amp; SLA telemetry webhooks</li>
+            </ul>
+          </div>
+          <div class="tier-cta">Active Recommended Tier</div>
+        </article>
+
+        <article class="tier-card" data-tier="enterprise" data-rate="59" data-name="Enterprise MSP">
+          <div>
+            <span class="tier-badge">75+ TENANTS // VOLUME LOCK</span>
+            <h3 class="tier-name">Enterprise MSP</h3>
+            <div class="tier-price">$59</div>
+            <div class="tier-unit">per tenant / month (40% bulk discount)</div>
+            <ul class="tier-list">
+              <li>Dedicated multi-region tenant isolation</li>
+              <li>Custom GRC &amp; broker API integrations</li>
+              <li>99.99% target operational SLA</li>
+              <li>24/7 priority compliance engineering</li>
+            </ul>
+          </div>
+          <div class="tier-cta">Select Enterprise Tier</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHITE-LABEL PREVIEW TOGGLE -->
+    <section class="whitelabel-panel">
+      <div class="whitelabel-controls">
+        <div>
+          <h2 class="section-title">White-Label Partner Preview</h2>
+          <p class="telemetry-desc">Toggle to inspect how your clients &amp; commercial brokers see the Burn-1 MSP portal.</p>
+        </div>
+        <button type="button" class="toggle-btn" id="whitelabel-toggle" aria-pressed="false" onclick="window.toggleWhiteLabelMode()">
+          <span id="toggle-label">Enable White-Label Mode</span>
+        </button>
+      </div>
+
+      <div class="portal-preview" id="portal-preview">
+        <div>
+          <div class="preview-kv-label">Portal Domain</div>
+          <div class="preview-kv-val" id="wl-domain">grc.burn-1.com/tenant/acme</div>
+        </div>
+        <div>
+          <div class="preview-kv-label">Visible Brand Identity</div>
+          <div class="preview-kv-val" id="wl-brand">Burn-1 MSP Partner Platform</div>
+        </div>
+        <div>
+          <div class="preview-kv-label">E&amp;O &amp; GRC Seal</div>
+          <div class="preview-kv-val is-emerald" id="wl-seal">Powered by Burn-1 Systems</div>
+        </div>
+        <div>
+          <div class="preview-kv-label">Client Billing &amp; SLA</div>
+          <div class="preview-kv-val" id="wl-sla">Standard Burn-1 Partner SLA</div>
+        </div>
+      </div>
+
+      <div class="whitelabel-visual-strip">
+        <img src="/assets/promo/shattering-clock-hero.jpg" alt="Burn-1 Shattering Clock White-Label Partner Visual" class="whitelabel-visual-img" loading="eager">
+        <div class="whitelabel-visual-copy">
+          <h3>Shatter Renewal Deadlines Before They Fracture Margin</h3>
+          <p>
+            Commercial cyber carriers and enterprise buyers demand timestamped control evidence—not
+            stale quarterly spreadsheets. Pair your white-label portal with Burn-1's cryptographic
+            seal &amp; pixel-art chronometer telemetry view for instant broker underwriting readiness.
+          </p>
+          <a href="/assets/promo/clock-pixel-art.html" class="pixel-clock-btn" target="_blank" rel="noopener noreferrer">Launch Pixel-Art Chronometer Demo &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED FOOTER CTA BAR -->
+    <section class="footer-cta-bar" aria-label="Partner Onboarding Actions">
+      <div class="footer-cta-head">
+        <div>
+          <h2 class="section-title">Deploy Burn-1 MSP // Sizzlean Today</h2>
+          <p class="telemetry-desc">Launch multi-tenant onboarding, review live broker evidence binders, or access your partner portal.</p>
+        </div>
+        <span class="section-tag">BURN-1 SYSTEMS // PARTNER DESK</span>
+      </div>
+      <div class="cta-bar">
+        <a class="cta-btn cta-btn--emerald" href="https://www.burn-1.com/partners.html">Explore MSP Partner Program</a>
+        <a class="cta-btn cta-btn--gold" href="https://www.burn-1.com/msp-intake.html">Launch MSP Intake</a>
+        <a class="cta-btn cta-btn--ghost" href="https://sites.google.com/view/sample-burn-1-com/home" target="_blank" rel="noopener noreferrer">View Live Demo Samples</a>
+        <a class="cta-btn cta-btn--ghost-gold" href="https://www.burn-1.com/signup?return_to=partners.html">Partner Sign In / Magic Link</a>
+      </div>
+    </section>
+
+    <!-- LEGAL & UNDERWRITING DISCLAIMER FOOTER -->
+    <footer class="legal-footer">
+      <strong>Legal &amp; Underwriting Disclaimer</strong>
+      <p>
+        *All revenue projections, gross profit margin percentages, target SLA and MTTR metrics, engineering-hour
+        estimates, and annual cost-savings figures presented in the BURN-1 MSP // Sizzlean White-Label HUD are
+        illustrative operational benchmarks provided solely for financial and workflow modeling. They do not
+        constitute guaranteed financial results, guaranteed cyber insurance carrier discounts, or underwriting
+        approvals; contractual SLA guarantees or credits apply only under an executed Master Service Agreement
+        (MSA). Burn-1 Systems is not an insurance carrier, broker, or law firm, and nothing on this page
+        constitutes legal, compliance, or insurance advice. Actual partner margins and risk-posture outcomes
+        depend on client tenant complexity, remediation completion, and independent carrier underwriting criteria.
+      </p>
+      <div class="legal-links">
+        <span>&copy; 2026 Burn-1 Systems. All rights reserved.</span>
+        <a href="https://www.burn-1.com/terms.html">Terms of Service &amp; Underwriting Disclosures</a>
+        <a href="/assets/promo/clock-pixel-art.html" target="_blank" rel="noopener noreferrer">Pixel-Art Chronometer Telemetry</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. 60FPS 2.5D CHRONOMETER PARALLAX GIMBAL */
+      const gimbal = document.getElementById('chrono-gimbal');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+
+      if (!prefersReducedMotion && gimbal) {
+        window.addEventListener('mousemove', function (e) {
+          const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+          targetX = ny * -8;
+          targetY = nx * 8;
+        }, { passive: true });
+
+        function animateGimbal() {
+          currentX += (targetX - currentX) * 0.06;
+          currentY += (targetY - currentY) * 0.06;
+          const scrollTilt = Math.min(window.scrollY * 0.015, 12);
+          gimbal.style.transform =
+            'rotateX(' + (currentX - scrollTilt).toFixed(2) + 'deg) ' +
+            'rotateY(' + currentY.toFixed(2) + 'deg)';
+          requestAnimationFrame(animateGimbal);
+        }
+        requestAnimationFrame(animateGimbal);
+      }
+
+      /* 2. SCROLL-TRIGGERED COUNT-UP TELEMETRY */
+      const countEls = document.querySelectorAll('[data-countup]');
+      const animatedSet = new WeakSet();
+
+      function formatValue(val, decimals, prefix, suffix) {
+        const fixed = val.toFixed(decimals);
+        const parts = fixed.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return (prefix || '') + parts.join('.') + (suffix || '');
+      }
+
+      function runCountUp(el) {
+        if (animatedSet.has(el)) return;
+        animatedSet.add(el);
+
+        const target = parseFloat(el.getAttribute('data-countup'));
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        const prefix = el.getAttribute('data-prefix') || '';
+        const suffix = el.getAttribute('data-suffix') || '';
+
+        if (prefersReducedMotion) {
+          el.textContent = formatValue(target, decimals, prefix, suffix);
+          return;
+        }
+
+        const duration = 1250;
+        const start = performance.now();
+
+        function step(now) {
+          const elapsed = now - start;
+          const t = Math.min(elapsed / duration, 1);
+          const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+          el.textContent = formatValue(target * eased, decimals, prefix, suffix);
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = formatValue(target, decimals, prefix, suffix);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              runCountUp(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.25 });
+
+        countEls.forEach(function (el) { observer.observe(el); });
+      } else {
+        countEls.forEach(runCountUp);
+      }
+
+      /* 3. INTERACTIVE BULK TIER & TENANT SLIDER */
+      const slider = document.getElementById('tenant-slider');
+      const readout = document.getElementById('tenant-count-readout');
+      const activeTierNameEl = document.getElementById('active-tier-name');
+      const blendedPriceEl = document.getElementById('blended-price');
+      const estMarginEl = document.getElementById('est-margin');
+      const tierCards = document.querySelectorAll('.tier-card');
+
+      function updateEconomics(tenants, forcedTier) {
+        let rate = 79;
+        let tierKey = 'growth';
+        let tierName = 'Growth MSP';
+
+        if (forcedTier) {
+          tierKey = forcedTier.dataset.tier;
+          rate = parseInt(forcedTier.dataset.rate, 10);
+          tierName = forcedTier.dataset.name;
+        } else if (tenants < 20) {
+          tierKey = 'starter';
+          rate = 99;
+          tierName = 'Starter MSP';
+        } else if (tenants >= 75) {
+          tierKey = 'enterprise';
+          rate = 59;
+          tierName = 'Enterprise MSP';
+        }
+
+        readout.textContent = tenants + ' Tenants';
+        activeTierNameEl.textContent = tierName;
+        blendedPriceEl.textContent = '$' + rate + '/mo';
+
+        // Assume $199/mo typical MSP resale price per tenant (illustrative benchmark)
+        const monthlyMarginPerTenant = Math.max(199 - rate, 0);
+        const annualMargin = tenants * monthlyMarginPerTenant * 12;
+        estMarginEl.textContent = '$' + annualMargin.toLocaleString('en-US') + '/yr';
+
+        tierCards.forEach(function (card) {
+          const match = card.dataset.tier === tierKey;
+          card.classList.toggle('is-active', match);
+          const cta = card.querySelector('.tier-cta');
+          if (cta) {
+            cta.textContent = match ? 'Active Tier Selected' : 'Select ' + card.dataset.name;
+          }
+        });
+      }
+
+      slider.addEventListener('input', function () {
+        updateEconomics(parseInt(slider.value, 10), null);
+      });
+
+      tierCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const t = card.dataset.tier;
+          if (t === 'starter' && parseInt(slider.value, 10) >= 20) slider.value = 15;
+          if (t === 'growth' && (parseInt(slider.value, 10) < 20 || parseInt(slider.value, 10) >= 75)) slider.value = 35;
+          if (t === 'enterprise' && parseInt(slider.value, 10) < 75) slider.value = 100;
+          updateEconomics(parseInt(slider.value, 10), card);
+        });
+      });
+
+      updateEconomics(parseInt(slider.value, 10), null);
+
+      /* 4. WHITE-LABEL PREVIEW TOGGLE */
+      const wlBtn = document.getElementById('whitelabel-toggle');
+      const wlLabel = document.getElementById('toggle-label');
+      const wlPreview = document.getElementById('portal-preview');
+      const wlDomain = document.getElementById('wl-domain');
+      const wlBrand = document.getElementById('wl-brand');
+      const wlSeal = document.getElementById('wl-seal');
+      const wlSla = document.getElementById('wl-sla');
+
+      window.toggleWhiteLabelMode = function () {
+        const isWL = wlBtn.getAttribute('aria-pressed') === 'true';
+        const next = !isWL;
+        wlBtn.setAttribute('aria-pressed', String(next));
+        wlPreview.classList.toggle('is-whitelabel', next);
+
+        if (next) {
+          wlLabel.textContent = 'White-Label Mode: ACTIVE';
+          wlDomain.textContent = 'grc.yourmsppartner.com/acme';
+          wlBrand.textContent = 'YourMSP Cyber Assurance';
+          wlSeal.textContent = 'Verified by YourMSP (Zero Upstream Branding)';
+          wlSla.textContent = 'Partner-Branded 99.99% Target SLA* (Subject to Signed MSA) + E&O Seal';
+        } else {
+          wlLabel.textContent = 'Enable White-Label Mode';
+          wlDomain.textContent = 'grc.burn-1.com/tenant/acme';
+          wlBrand.textContent = 'Burn-1 MSP Partner Platform';
+          wlSeal.textContent = 'Powered by Burn-1 Systems';
+          wlSla.textContent = 'Standard Burn-1 Partner SLA';
+        }
+      };
+    })();
+  </script>
+</body>
+</html>

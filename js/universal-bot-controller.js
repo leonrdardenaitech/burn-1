@@ -390,113 +390,47 @@
           <div class="b1-tri-grid">
 
             <!-- ========================================================
-                 MODULE 1: HARDWARE LOGIN & SIGN-UP MODULE
-                 (Styled 1:1 Like Step 1 of the Acid Demo)
+                 MODULE 1: MAGIC LINK SIGN-UP & LOG-IN BRIDGE
+                 (Built-in password form removed — bot links to signup.html)
                  ======================================================== -->
             <div class="b1-module-card space-y-4">
               <div class="space-y-3">
                 <div class="border-b border-slate-800 pb-2 flex items-center justify-between">
                   <div>
                     <span class="font-mono text-[10px] text-amber-400 font-bold uppercase" id="botAuthModuleSub">MODULE 01</span>
-                    <h3 class="font-orbitron font-black text-sm text-white" id="botAuthModuleTitle">HARDWARE LOGIN</h3>
+                    <h3 class="font-orbitron font-black text-sm text-white" id="botAuthModuleTitle">MAGIC LINK ACCESS</h3>
                   </div>
-                  <button onclick="window.triBotEngine.toggleAuthMode()" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-mono text-purple-300 font-bold">
-                    <span id="botAuthToggleText">SWITCH TO SIGN-UP &rarr;</span>
-                  </button>
+                  <span class="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-500/40 text-[10px] font-mono text-amber-300 font-bold">SSO READY</span>
                 </div>
 
-                <!-- Client ID Input & Display (Autosaved & User-Editable) -->
-                <div class="space-y-1">
-                  <label class="font-mono text-[10px] text-slate-400 uppercase font-bold">CLIENT ID / IDENTIFIER</label>
-                  <div class="b1-led-amber text-xs font-bold flex items-center justify-between">
-                    <input 
-                      type="text" 
-                      id="botClientLed" 
-                      placeholder="e.g. CLIENT-0020.123415679"
-                      value="${this.activeClient.tenantId}"
-                      oninput="localStorage.setItem('b1_tenant_id', this.value.trim())"
-                      class="bg-transparent border-none text-[#fbbf24] font-mono text-xs font-bold w-full outline-none"
-                    />
-                    <i class="fa-solid fa-id-badge text-amber-500 text-xs ml-2"></i>
-                  </div>
-                </div>
+                <p class="font-mono text-xs text-slate-300 leading-relaxed">
+                  Passwordless Magic Link &amp; Passkey onboarding for <strong class="text-amber-300">burn-1.com</strong>. Sign up or log in without leaving your flow.
+                </p>
 
-                <!-- Dynamic Fields: Login vs. Sign-Up -->
-                <div class="space-y-2" id="botAuthFieldsContainer">
-                  <div class="space-y-1">
-                    <label class="font-mono text-[10px] text-slate-400 uppercase font-bold">ACCESS PASSCODE</label>
-                    <input 
-                      type="password" 
-                      id="botPasscodeInput" 
-                      placeholder="••••••••••••••••"
-                      value=""
-                      class="w-full bg-black/90 border border-slate-800 rounded p-2 text-white font-mono text-xs tracking-widest outline-none focus:border-amber-400"
-                    />
-                  </div>
-
-                  <div class="space-y-1">
-                    <label class="font-mono text-[10px] text-slate-400 uppercase font-bold">PRIMARY DOMAIN</label>
-                    <input 
-                      type="text" 
-                      id="botDomainInput" 
-                      placeholder="e.g. corp.clientmfg.com"
-                      value="${this.activeClient.domain}"
-                      oninput="localStorage.setItem('b1_client_domain', this.value.trim())"
-                      class="w-full bg-black/90 border border-slate-800 rounded p-2 text-white font-mono text-xs outline-none focus:border-cyan-400"
-                    />
-                  </div>
-
-                  <!-- Extra Sign-Up Fields (Hidden in login mode) -->
-                  <div id="botSignUpExtraFields" class="hidden space-y-2">
-                    <div class="space-y-1">
-                      <label class="font-mono text-[10px] text-slate-400 uppercase font-bold">COMPANY / ENTITY NAME</label>
-                      <input 
-                        type="text" 
-                        id="botCompanyInput" 
-                        placeholder="e.g. Apex Industrial Holdings"
-                        value="${this.activeClient.company}"
-                        class="w-full bg-black/90 border border-slate-800 rounded p-2 text-white font-mono text-xs outline-none focus:border-purple-400"
-                      />
-                    </div>
-                    <div class="space-y-1">
-                      <label class="font-mono text-[10px] text-slate-400 uppercase font-bold">CONTACT EMAIL (VAULT DISPATCH)</label>
-                      <input 
-                        type="email" 
-                        id="botEmailInput" 
-                        placeholder="safety@apex-chem.com"
-                        value="${this.activeClient.email}"
-                        class="w-full bg-black/90 border border-slate-800 rounded p-2 text-white font-mono text-xs outline-none focus:border-purple-400"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2 pt-1">
-                  <button onclick="window.triBotEngine.triggerBioScan()" class="b1-btn-frost-blue w-full">
-                    <i class="fa-solid fa-dna text-xs"></i>
-                    <span id="botBioScanText">BIO-SCAN</span>
+                <div class="grid grid-cols-1 gap-2 pt-1">
+                  <button onclick="window.Burn1Auth && window.Burn1Auth.openPopup()" class="b1-btn-frost-blue w-full">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                    <span>OPEN SIGN UP / LOG IN POPUP</span>
                   </button>
-                  <button onclick="window.triBotEngine.submitAuth()" class="b1-btn-frost-blue w-full">
-                    <i class="fa-solid fa-fingerprint text-xs"></i>
-                    <span id="botValidateText">LOGIN / SAVE</span>
-                  </button>
+                  <a href="signup.html?return_to=${encodeURIComponent(window.location.pathname.split('/').pop() || 'index.html')}" class="w-full py-2 px-3 rounded border border-slate-700 hover:border-amber-400 text-center font-mono text-[11px] text-slate-300 hover:text-amber-300 transition block">
+                    GO TO FULL SIGN-UP PAGE &rarr;
+                  </a>
                 </div>
               </div>
 
-              <!-- Biometric Footprint & Active Stamp -->
               <div class="pt-3 border-t border-slate-900 flex items-center justify-between">
-                <div class="b1-biometric-pad" onclick="window.triBotEngine.triggerBioScan()" title="Click to authenticate passkey">
-                  <i class="fa-solid fa-fingerprint text-2xl text-cyan-400"></i>
+                <div class="text-left font-mono text-[10px] text-slate-400">
+                  <div>MAGIC LINK + PASSKEY</div>
+                  <div class="text-cyan-400 font-bold">60s ?sso_token=</div>
                 </div>
                 <div class="text-right font-mono text-[10px] text-slate-300 space-y-0.5">
-                  <div class="text-cyan-400 font-bold">PASSKEY: READY</div>
                   <div class="text-amber-400 font-bold flex items-center justify-end gap-1">
                     <i class="fa-solid fa-coins text-xs"></i>
                     <span id="botAcademyCreditsBadge">${this.activeClient.credits} CR</span>
                     <span class="text-slate-500 font-normal">| ${this.activeClient.score} PTS</span>
                   </div>
                   <div id="botAuthStatusBadge" class="${this.activeClient.isAuthed ? 'text-emerald-400 font-black' : 'text-amber-400'}">
-                    ${this.activeClient.isAuthed ? 'STATUS: AUTHENTICATED ✓' : 'AWAITING VALIDATION'}
+                    ${this.activeClient.isAuthed ? 'STATUS: AUTHENTICATED ✓' : 'CLICK TO SIGN IN'}
                   </div>
                 </div>
               </div>
@@ -855,6 +789,31 @@
       document.getElementById('cosmoQaSelect').value = 'q1';
     }
   }
+
+
+  // Universal Magic Link Popup / Comeback Bridge
+  window.Burn1Auth = {
+    openPopup(returnTo) {
+      if (document.getElementById('burn1AuthPopupOverlay')) return;
+      const rt = encodeURIComponent(returnTo || window.location.pathname.split('/').pop() || 'index.html');
+      const overlay = document.createElement('div');
+      overlay.id = 'burn1AuthPopupOverlay';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(7,6,11,0.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1rem;';
+      overlay.innerHTML = '<div style="position:relative;width:100%;max-width:1060px;height:86vh;border-radius:16px;overflow:hidden;border:1px solid rgba(240,201,135,0.35);background:#0b0912;box-shadow:0 25px 70px rgba(0,0,0,0.8);"><button onclick="window.Burn1Auth.closePopup()" aria-label="Close Sign Up" style="position:absolute;top:12px;right:14px;z-index:10;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-weight:700;">✕</button><iframe src="signup.html?return_to=' + rt + '" style="width:100%;height:100%;border:none;"></iframe></div>';
+      document.body.appendChild(overlay);
+    },
+    closePopup() {
+      const el = document.getElementById('burn1AuthPopupOverlay');
+      if (el) el.remove();
+    }
+  };
+  window.addEventListener('message', (ev) => {
+    if (ev && ev.data && ev.data.type === 'BURN1_AUTH_SUCCESS') {
+      window.Burn1Auth.closePopup();
+      const badge = document.getElementById('botAuthStatusBadge');
+      if (badge) { badge.textContent = 'STATUS: AUTHENTICATED ✓'; badge.className = 'text-emerald-400 font-black'; }
+    }
+  });
 
   // Mount globally
   window.addEventListener('DOMContentLoaded', () => {
