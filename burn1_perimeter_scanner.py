@@ -19,6 +19,7 @@ import re
 import socket
 import ssl
 import subprocess
+import sys
 import urllib.error
 import urllib.request
 from typing import Any, Dict, List
@@ -32,23 +33,36 @@ def _clean_domain(raw_domain: str) -> str:
 
 
 def _run_nslookup(record_type: str, target: str) -> List[str]:
-    """Query DNS via PowerShell Resolve-DnsName with nslookup fallback (Windows safe)."""
+    """Query DNS via PowerShell Resolve-DnsName on Windows or dig/nslookup on Linux."""
     lines: List[str] = []
-    try:
-        ps_cmd = (
-            f"Resolve-DnsName -Name '{target}' -Type {record_type} -DnsOnly "
-            "-ErrorAction SilentlyContinue | Format-List | Out-String"
-        )
-        proc = subprocess.run(
-            ["powershell", "-NoProfile", "-Command", ps_cmd],
-            capture_output=True,
-            text=True,
-            timeout=6,
-        )
-        if proc.returncode == 0 and proc.stdout.strip():
-            lines.extend([ln.strip() for ln in proc.stdout.splitlines() if ln.strip()])
-    except Exception:
-        pass
+    if sys.platform == "win32":
+        try:
+            ps_cmd = (
+                f"Resolve-DnsName -Name '{target}' -Type {record_type} -DnsOnly "
+                "-ErrorAction SilentlyContinue | Format-List | Out-String"
+            )
+            proc = subprocess.run(
+                ["powershell", "-NoProfile", "-Command", ps_cmd],
+                capture_output=True,
+                text=True,
+                timeout=6,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                lines.extend([ln.strip() for ln in proc.stdout.splitlines() if ln.strip()])
+        except Exception:
+            pass
+    else:
+        try:
+            proc = subprocess.run(
+                ["dig", "+short", record_type, target],
+                capture_output=True,
+                text=True,
+                timeout=6,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                lines.extend([ln.strip() for ln in proc.stdout.splitlines() if ln.strip()])
+        except Exception:
+            pass
 
     if not lines:
         try:

@@ -24,6 +24,7 @@ Never guess file locations, SKU prices, page counts, or template paths. All 52 p
 | **Lifecycle Cron / Sync** | `daily_sync.py` | Checks `quarterly_rescan_schedule` (Day 0 / 90 / 180 / 270 / 360) and queues deltas. |
 | **Intake & Fulfillment API** | `server_intake_api.py` & `worker.py` | Exposes `/api/scan/preview`, `/api/catalog/v11`, `/api/intake`, `/api/divisions/intake`, `/api/deliverable/compile`. |
 | **Pre-Fill Questionnaire JS** | `js/burn1-prefill-questionnaire.js` | Shared Plane-1 telemetry + Plane-2 required attestation form used in `intake.html` and `cinematic-onboarding.html`. |
+| **Private CSV / Excel Exporter** | `scripts/export_private_ops_tracking.py` | Writes 8 private CSVs + 6-tab Master Workbook to `ObsidianVault\BURN1_Master_Vault\Ops_Tracking\` and `Downloads` (excluded from public repo). |
 | **Customer Vault Storage** | `vault/{client_slug}/` & `cards/{client_slug}.html` | Sealed PDFs, v3 seals, JSON receipts, and verified directory cards indexed by `directory.html`. |
 
 ---

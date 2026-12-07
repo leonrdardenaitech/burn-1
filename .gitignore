@@ -8,9 +8,12 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Local Databases
+# Local Databases & Private Operations Tracking
 *.db
 *.sqlite3
+*.xlsx
+master_spreadsheet.csv
+division_queue.csv
 
 # OS / Editor junk
 .DS_Store

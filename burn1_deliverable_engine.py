@@ -24,6 +24,7 @@ import os
 import re
 import smtplib
 import subprocess
+import sys
 from email import encoders
 from email.mime.base import MIMEBase
 from email.mime.multipart import MIMEMultipart
@@ -111,6 +112,8 @@ def validate_intake_gate(sku_entry: dict, attestation_payload: Dict[str, Any]) -
 
 
 def _find_chromium_executable() -> Optional[str]:
+    if sys.platform != "win32":
+        return None
     local_pw = os.path.join(os.environ.get("LOCALAPPDATA", ""), "ms-playwright")
     cands = sorted(
         glob.glob(os.path.join(local_pw, "chromium_headless_shell-*", "chrome-headless-shell-win64", "chrome-headless-shell.exe"))
@@ -684,6 +687,13 @@ def compile_deliverable(
             pdf_path=out_pdf_path,
             receipt_data=receipt_data,
         )
+
+    # Non-blocking private CSV & 6-Tab Excel Ops Tracking refresh (outside public git repo)
+    try:
+        from scripts.export_private_ops_tracking import export_private_ops_tracking
+        export_private_ops_tracking(db_path=db_path)
+    except Exception:
+        pass
 
     return {
         "status": "SUCCESS",
