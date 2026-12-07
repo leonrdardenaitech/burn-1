@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinematic Intake | Cyber Readiness Clinic</title>
-    <link rel="prefetch" href="questionnaire-module.html?embed=1" as="document">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1093,20 +1094,28 @@
             }
         }
 
-        function prewarmQuestionnaireFrame() {
+        function prewarmQuestionnaireFrame(onDone) {
             const frame = document.getElementById('questionnaire-popup-frame');
             const loader = document.getElementById('questionnaire-popup-loader');
-            if (!frame) return;
+            if (!frame) {
+                if (typeof onDone === 'function') onDone();
+                return;
+            }
             if (frame.dataset.loaded === '1') {
                 if (loader) loader.classList.add('hidden');
+                if (typeof onDone === 'function') onDone();
                 return;
             }
             if (!frame.getAttribute('src')) {
+                const qUrl = window.location.protocol === 'file:' ? 'questionnaire-module.html?embed=1' : '/questionnaire-module?embed=1';
                 frame.addEventListener('load', () => {
                     frame.dataset.loaded = '1';
                     if (loader) loader.classList.add('hidden');
+                    if (typeof onDone === 'function') onDone();
                 }, { once: true });
-                frame.setAttribute('src', 'questionnaire-module.html?embed=1');
+                frame.setAttribute('src', qUrl);
+            } else if (typeof onDone === 'function') {
+                frame.addEventListener('load', onDone, { once: true });
             }
         }
 
@@ -1216,16 +1225,21 @@
             }
         });
 
+        let headerHoloStarted = false;
+        function startHeaderHoloVideo() {
+            if (headerHoloStarted) return;
+            headerHoloStarted = true;
+            const hv = document.getElementById('header-holo-video');
+            if (hv && !hv.getAttribute('src') && hv.dataset.src) {
+                hv.setAttribute('src', hv.dataset.src);
+                hv.load();
+                hv.play().catch(() => {});
+            }
+        }
+
         window.addEventListener('load', () => {
-            setTimeout(() => {
-                const hv = document.getElementById('header-holo-video');
-                if (hv && !hv.getAttribute('src') && hv.dataset.src) {
-                    hv.setAttribute('src', hv.dataset.src);
-                    hv.load();
-                    hv.play().catch(() => {});
-                }
-            }, 150);
-            setTimeout(prewarmQuestionnaireFrame, 400);
+            setTimeout(() => prewarmQuestionnaireFrame(startHeaderHoloVideo), 50);
+            setTimeout(startHeaderHoloVideo, 1200);
         });
     </script>
 
@@ -1255,6 +1269,6 @@
 
   <script src="js/burn1_cosmo_sso_bridge.js"></script>
   <script src="js/universal-bot-controller.js"></script>
-    <script src="/assets/burn1_onboarding_modal.js"></script>
+    <script src="/assets/burn1_onboarding_modal.js?v=20261207b"></script>
 </body>
 </html>
