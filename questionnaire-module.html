@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BURN-1 Cyber Insurance Questionnaire — Accessible Intake Module</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --surface-tint: #f5f3ff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --primary: #5b21b6;
+      --primary-hover: #4c1d95;
+      --primary-soft: #ede9fe;
+      --primary-text: #ffffff;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --success-border: #86efac;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --danger-border: #fca5a5;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+      --focus-ring: #6d28d9;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-scale: 1;
+    }
+
+
+    body.font-lg { --font-scale: 1.15; }
+    body.font-xl { --font-scale: 1.3; }
+    .agree-card {
+      background: var(--surface);
+      border: 2.5px solid var(--primary);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    .agree-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 18px 0;
+    }
+    .agree-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--surface-tint);
+      border: 1.5px solid #c4b5fd;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .agree-link-pill:hover { background: var(--primary-soft); }
+    .agree-check-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-subtle);
+      margin-bottom: 12px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    .agree-check-box input[type="checkbox"] {
+      width: 26px;
+      height: 26px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .hidden-pane { display: none !important; }
+    .btn-disabled { opacity: 0.45; cursor: not-allowed !important; }
+
+
+    body.high-contrast {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-tint: #f3e8ff;
+      --text: #000000;
+      --text-muted: #1e293b;
+      --border: #0f172a;
+      --border-strong: #000000;
+      --primary: #2e1065;
+      --primary-hover: #1e0a45;
+      --primary-soft: #e9d5ff;
+      --focus-ring: #000000;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: var(--primary-text);
+      padding: 12px 18px;
+      font-weight: 700;
+      z-index: 1000;
+      border-radius: 0 0 10px 0;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; top: 12px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b1259, #6d28d9);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .a11y-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Hero / Intake Mode Selector */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hero-head h1 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin: 0 0 6px 0;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-head p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 68ch;
+      font-size: 0.96rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+    }
+    .status-pill.ready { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .status-pill.pending { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+
+    /* 3 Intake Mode Cards */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .mode-card {
+      text-align: left;
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s, box-shadow 0.15s;
+      color: var(--text);
+    }
+
+    .mode-card:hover {
+      border-color: var(--primary);
+      background: var(--surface-tint);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-card.active {
+      border-color: var(--primary);
+      background: var(--surface-tint);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .mode-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mode-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mode-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .mode-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 2px 0 0 0;
+    }
+
+    .mode-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Upload Dropzone Drawer */
+    .upload-panel {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      border: 2px dashed var(--primary);
+      background: var(--surface-tint);
+      display: none;
+    }
+
+    .upload-panel.visible { display: block; }
+
+    .upload-panel.dragover {
+      background: var(--primary-soft);
+      border-style: solid;
+    }
+
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Plane 1 Quick Scan Bar */
+    .scan-panel {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      display: none;
+    }
+    .scan-panel.visible { display: block; }
+
+    .scan-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .scan-bar .field-wrap {
+      flex: 1 1 240px;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tele-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .tele-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tele-value {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .tele-note {
+      font-size: 0.8rem;
+      margin-top: 3px;
+      color: var(--text-muted);
+    }
+
+    .tele-note.warn { color: var(--warn-text); font-weight: 600; }
+    .tele-note.ok { color: var(--success-text); font-weight: 600; }
+
+    /* Progress & Toolbar */
+    .progress-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .progress-stats {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #5b21b6, #7c3aed);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Layout: Step Sidebar + Form Area */
+    .workspace {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-nav {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      position: sticky;
+      top: 84px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 860px) {
+      .step-nav {
+        position: static;
+      }
+    }
+
+    .step-nav-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 4px 10px 10px;
+      margin: 0;
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .step-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .step-btn[aria-current="step"] {
+      background: var(--surface-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .step-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-btn[aria-current="step"] .step-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .step-btn.done .step-num {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .step-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .step-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Section & Question Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      border-bottom: 1.5px solid var(--surface-subtle);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      margin: 0 0 6px 0;
+      font-weight: 800;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .q-item {
+      padding: 18px 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .q-item.answered {
+      border-color: #c4b5fd;
+    }
+
+    .q-item.flagged {
+      border-color: var(--warn-border);
+      background: #fffbeb;
+    }
+
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .q-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      line-height: 1.4;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 6px;
+      font-weight: 800;
+    }
+
+    .q-req {
+      color: #b91c1c;
+      margin-left: 3px;
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tag-auto { background: var(--info-bg); color: var(--info-text); }
+    .tag-upload { background: var(--primary-soft); color: var(--primary); }
+    .tag-flag { background: var(--warn-bg); color: var(--warn-text); }
+    .tag-ok { background: var(--success-bg); color: var(--success-text); }
+
+    .q-help {
+      margin: 0 0 12px 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Form Controls */
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Segmented Choice Pills */
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .choice-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--primary);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Percentage Slider + Number */
+    .pct-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pct-row input[type="range"] {
+      flex: 1 1 200px;
+      height: 8px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .pct-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 120px;
+    }
+
+    .pct-input-wrap input[type="number"] {
+      min-height: 46px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .pct-quick {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .pct-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pct-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: var(--primary);
+    }
+
+    .btn-success {
+      background: #15803d;
+      color: #ffffff;
+    }
+    .btn-success:hover { background: #166534; }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+    }
+
+    /* Footer Nav inside Section */
+    .section-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--surface-subtle);
+    }
+
+    /* SKU Info Banner */
+    .sku-summary {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--surface-tint);
+      border: 1.5px solid #ddd6fe;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    /* Extra SKU Fields Box */
+    .sku-extra-box {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--surface-tint);
+      border: 1.5px solid #c4b5fd;
+    }
+
+    .sku-extra-box h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    /* Checkbox row */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Review Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius);
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      border: 1.5px solid var(--border);
+    }
+
+    .modal-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-head h2 { margin: 0; font-size: 1.25rem; }
+
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-foot {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .review-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .review-table th, .review-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .review-table th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 300;
+      max-width: 380px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-filter {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    @media print {
+      .topbar, .mode-grid, .upload-panel, .scan-panel, .step-nav, .filter-bar, .section-footer, .a11y-controls, .toast {
+        display: none !important;
+      }
+      .workspace { grid-template-columns: 1fr; }
+      .card, .section-card { border: none; box-shadow: none; padding: 0; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to questionnaire</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">B1</div>
+        <div>
+          <p class="brand-title">BURN-1 Cyber Insurance Questionnaire</p>
+          <p class="brand-sub">Accessible 50-Question Intake &amp; Attestation Module</p>
+        </div>
+      </div>
+
+      <div class="a11y-controls" role="group" aria-label="Display and accessibility settings">
+        <button type="button" class="chip-btn" id="btn-font-std" aria-pressed="false" title="Standard text size">A</button>
+        <button type="button" class="chip-btn" id="btn-font-lg" aria-pressed="true" title="Large text size">A+</button>
+        <button type="button" class="chip-btn" id="btn-font-xl" aria-pressed="false" title="Extra large text size">A++</button>
+        <button type="button" class="chip-btn" id="btn-contrast" aria-pressed="false">High Contrast</button>
+        <button type="button" class="chip-btn" id="btn-view-all" aria-pressed="false">Show All Steps</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Step 0A: Clean Pre-Start Agreement Checklist (With Check-Links + Optional Newsletter) -->
+    <section class="agree-card" id="step0-agreement-card" aria-labelledby="agree-heading">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+        <span class="tag tag-auto" style="font-size:0.82rem;padding:5px 12px;">STEP 0 OF 6 // QUICK AGREEMENT CHECKLIST</span>
+        <span style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">Takes under 5 minutes &bull; 6 clean sections</span>
+      </div>
+      <h1 id="agree-heading" style="margin:6px 0 8px 0;font-size:1.75rem;font-weight:900;color:var(--primary);">Before You Begin: Review &amp; Confirm Scope</h1>
+      <p style="margin:0 0 10px 0;font-size:1rem;color:var(--text-muted);">
+        Review these quick reference check-links (each opens in a new tab), check the agreement box below, and launch your clean step-by-step questionnaire.
+      </p>
+
+      <div class="agree-links" role="group" aria-label="Reference Check-Links">
+        <a href="https://www.burn-1.com/terms.html" target="_blank" rel="noopener noreferrer" class="agree-link-pill">&#128196; Terms &amp; Legal Disclaimer &#8599;</a>
+        <a href="https://sites.google.com/view/sample-burn-1-com/home" target="_blank" rel="noopener noreferrer" class="agree-link-pill">&#128218; Sample Evidence Binder &#8599;</a>
+        <a href="https://tools.burn-1.com#helpdesk" target="_blank" rel="noopener noreferrer" class="agree-link-pill">&#128736; Help Desk &amp; Escalations &#8599;</a>
+      </div>
+
+      <label class="agree-check-box" for="agree-all-required">
+        <input type="checkbox" id="agree-all-required" />
+        <span>
+          <strong>Agree to All &amp; Authorize Binding Scope (Required):</strong> I authorize non-intrusive <strong>Agentless Perimeter Telemetry</strong> (Outside-In Exposure Audit) on my domain, understand that unanswered internal controls remain marked <strong>UNATTESTED</strong> until attested, and accept the <a href="https://www.burn-1.com/terms.html" target="_blank" rel="noopener noreferrer">BURN-1 Terms &amp; Legal Disclaimer</a> (standard turnaround up to 5 business days).
+        </span>
+      </label>
+
+      <label class="agree-check-box" for="agree-newsletter">
+        <input type="checkbox" id="agree-newsletter" />
+        <span>
+          <strong>BURN-1 Underwriting Newsletter &amp; Drift Alerts (Optional):</strong> Keep me informed of new carrier cybersecurity requirements and telemetry advisories (optional — unsubscribe anytime).
+        </span>
+      </label>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;">
+        <span id="agree-helper-msg" style="font-size:0.9rem;font-weight:700;color:var(--warn-text);">Check the required agreement box above to unlock Steps 1–6.</span>
+        <button type="button" id="btn-start-questionnaire" class="btn btn-primary btn-disabled" disabled style="font-size:1.05rem;padding:14px 26px;">
+          Agree &amp; Start Questionnaire &rarr;
+        </button>
+      </div>
+    </section>
+
+    <div id="questionnaire-flow-host" class="hidden-pane">
+    <!-- Step 1 Mode Chooser -->
+    <section class="card" aria-labelledby="intake-heading">
+      <div class="hero-head">
+        <div>
+          <h1 id="intake-heading">How would you like to complete this questionnaire?</h1>
+          <p>Choose your fastest path below. You can switch methods or edit any answer at any time before exporting.</p>
+        </div>
+        <div id="overall-status-pill" class="status-pill pending" aria-live="polite">0 of 50 answered</div>
+      </div>
+
+      <div class="mode-grid" role="group" aria-label="Choose questionnaire entry mode">
+        <button type="button" class="mode-card active" id="mode-prefill" aria-pressed="true">
+          <div class="mode-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <span class="mode-badge">Fastest</span>
+          </div>
+          <div class="mode-title">Smart Pre-Fill</div>
+          <p class="mode-desc">Auto-fill external domain checks and standard baseline controls, then review and adjust only what differs.</p>
+        </button>
+
+        <button type="button" class="mode-card" id="mode-manual" aria-pressed="false">
+          <div class="mode-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+          </div>
+          <div class="mode-title">Enter Manually</div>
+          <p class="mode-desc">Start with a clean, step-by-step form using quick-select buttons and plain-English questions.</p>
+        </button>
+
+        <button type="button" class="mode-card" id="mode-upload" aria-pressed="false">
+          <div class="mode-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </span>
+          </div>
+          <div class="mode-title">Upload a File</div>
+          <p class="mode-desc">Import a previous JSON, CSV, or text questionnaire to populate answers automatically and fill any gaps.</p>
+        </button>
+      </div>
+
+      <!-- Smart Pre-Fill Panel -->
+      <div id="panel-prefill" class="scan-panel visible" aria-label="Automated domain pre-fill">
+        <div class="scan-bar">
+          <div class="field-wrap">
+            <label for="quick-domain" style="display:block;font-weight:700;font-size:0.88rem;margin-bottom:6px;">Company Domain for Automated Check</label>
+            <input id="quick-domain" type="text" value="" placeholder="e.g. yourcompany.com" />
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-run-prefill">Run Domain Check &amp; Pre-Fill</button>
+          <button type="button" class="btn btn-secondary hidden-pane" id="btn-prefill-all-sample">Pre-Fill Demo Sample</button>
+        </div>
+
+        <div id="telemetry-cards" class="telemetry-grid" aria-live="polite"></div>
+      </div>
+
+      <!-- Upload File Panel -->
+      <div id="panel-upload" class="upload-panel" aria-label="Upload existing questionnaire file">
+        <div class="upload-row">
+          <div>
+            <strong style="font-size:1rem;display:block;margin-bottom:4px;">Drop a file here or browse your device</strong>
+            <span style="font-size:0.88rem;color:var(--text-muted);">Supports BURN-1 JSON, CSV spreadsheets (<code>key,value</code> or <code>question,answer</code>), or plain text notes.</span>
+          </div>
+          <input type="file" id="file-upload-input" accept=".json,.csv,.txt,.md,.html" class="sr-only" />
+          <label for="file-upload-input" class="btn btn-primary" style="cursor:pointer;">Choose File</label>
+        </div>
+        <div class="upload-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-download-csv-tpl">Download Blank CSV Template</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-download-json-tpl">Download Sample JSON</button>
+          <span id="upload-feedback" style="font-size:0.88rem;font-weight:600;align-self:center;color:var(--primary);" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress & Quick Filters -->
+    <section class="progress-card" aria-label="Questionnaire progress">
+      <div class="progress-top">
+        <div class="progress-stats" id="progress-label">Progress: 0 of 50 questions answered (0%)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-open-review">Review Answers</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-export-json">Export JSON</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">Export CSV</button>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="progress-bar-role">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" role="group" aria-label="Filter questions">
+          <button type="button" class="chip-btn" id="filter-all" aria-pressed="true">All Questions</button>
+          <button type="button" class="chip-btn" id="filter-unanswered" aria-pressed="false">Unanswered Only</button>
+          <button type="button" class="chip-btn" id="filter-flagged" aria-pressed="false">Needs Attention</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="autosave-indicator" style="font-size:0.82rem;color:var(--text-muted);">Draft saved locally</span>
+          <button type="button" class="chip-btn" id="btn-reset-form">Clear All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <nav class="step-nav" aria-label="Questionnaire sections">
+        <p class="step-nav-title">Sections (50 Questions)</p>
+        <ul class="step-list" id="step-list"></ul>
+      </nav>
+
+      <div id="sections-container"></div>
+    </div>
+    </div>
+  </main>
+
+  <!-- Review & Export Modal -->
+  <div class="modal-backdrop" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="review-modal-title">Questionnaire Summary &amp; Review</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-close-review" aria-label="Close review">Close</button>
+      </div>
+      <div class="modal-body" id="review-modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="btn-print-summary">Print / Save PDF</button>
+        <button type="button" class="btn btn-secondary" id="btn-modal-csv">Download CSV</button>
+        <button type="button" class="btn btn-primary hidden-pane" id="btn-modal-save-parent">Save &amp; Return to Onboarding &rarr;</button>
+        <button type="button" class="btn btn-success" id="btn-modal-json">Download Final JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="modal-head">
+        <h2 id="reset-modal-title">Clear all answers?</h2>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;color:var(--text-muted);">This will clear all 50 questionnaire responses and switch to manual entry. You can run Smart Pre-Fill or upload a file again anytime.</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-reset">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-reset" style="background:#b91c1c;">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Full 52-SKU BURN-1 v11 Catalog preserved for compatibility
+    const CATALOG = [{"sku":"B1-COR-01","section":"1. Core Platform & Evidence Engine","name":"Free Surface Preview","division":"Core","price":0,"cadence":"One-Time","citations":"NIST CSF 2.0 (High-Level)","expected_pages":1,"gate_required_fields":["domain","contact_email"]},{"sku":"B1-COR-02","section":"1. Core Platform & Evidence Engine","name":"One-Time Evidence Report","division":"Core","price":500,"cadence":"One-Time","citations":"NIST CSF 2.0 (6 Domains) • CIS Controls v8.1","expected_pages":7,"gate_required_fields":["domain","company_name","risk_officer_email","mfa_attestation","backup_attestation"]},{"sku":"B1-COR-03","section":"1. Core Platform & Evidence Engine","name":"Core Evidence Binder (Flagship)","division":"Core","price":1000,"cadence":"Annual (4x Quarterly Rescans)","citations":"NIST CSF 2.0 • ISO/IEC 27001:2022 • Chubb/Travelers Non-Negotiables","expected_pages":8,"gate_required_fields":["domain","company_name","primary_sector","mfa_coverage_pct","edr_coverage_pct","immutable_backup_policy","ttx_date","baa_registry_pct"]},{"sku":"B1-COR-04","section":"1. Core Platform & Evidence Engine","name":"Enterprise Portfolio 5","division":"Core","price":2500,"cadence":"Annual","citations":"NIST CSF 2.0 Multi-Domain Rollup","expected_pages":8,"gate_required_fields":["parent_domain","5_child_domains","corporate_ciso_email"]},{"sku":"B1-COR-05","section":"1. Core Platform & Evidence Engine","name":"Enterprise Portfolio 15","division":"Core","price":5000,"cadence":"Annual","citations":"NIST CSF 2.0 Cross-Portfolio Grid","expected_pages":8,"gate_required_fields":["parent_domain","15_child_domains","corporate_ciso_email"]},{"sku":"B1-COR-06","section":"1. Core Platform & Evidence Engine","name":"Burn-1 Cyber Academy Operator Course","division":"Core","price":750,"cadence":"One-Time","citations":"Workforce Defense & Underwriter Training","expected_pages":1,"gate_required_fields":["student_name","student_email","8_module_completion_tokens"]},{"sku":"B1-ADDON-00","section":"2. Industry Protocol PLUS Add-Ons","name":"Base Single-Protocol Translation","division":"Protocol PLUS","price":250,"cadence":"Add-On","citations":"Single Framework Statutory Mapping","expected_pages":2,"gate_required_fields":["selected_framework_id","primary_statute_citation"]},{"sku":"B1-ADDON-01B","section":"2. Industry Protocol PLUS Add-Ons","name":"Healthcare PLUS Protocol","division":"Protocol PLUS","price":500,"cadence":"Add-On","citations":"HITRUST CSF v11.9.0 • HIPAA § 164.312 • FDA 524B SBOM","expected_pages":2,"gate_required_fields":["pacs_dicom_port_status","tracking_pixel_audit_status","baa_vendor_count"]},{"sku":"B1-ADDON-02B","section":"2. Industry Protocol PLUS Add-Ons","name":"Financial Services PLUS Protocol","division":"Protocol PLUS","price":500,"cadence":"Add-On","citations":"NYDFS 23 NYCRR 500.12 • CRI Profile v2.2 • SEC 8-K • EU DORA","expected_pages":2,"gate_required_fields":["class_a_company_status","fido2_mfa_coverage","sec_disclosure_officer"]},{"sku":"B1-ADDON-03B","section":"2. Industry Protocol PLUS Add-Ons","name":"Retail & E-Commerce PLUS Protocol","division":"Protocol PLUS","price":500,"cadence":"Add-On","citations":"PCI DSS v4.0 • CCPA/CPRA • Magecart Script Pinning","expected_pages":2,"gate_required_fields":["checkout_iframe_url","script_hash_inventory_count","sri_hash_verified"]},{"sku":"B1-ADDON-04B","section":"2. Industry Protocol PLUS Add-Ons","name":"Defense & Aerospace PLUS Protocol","division":"Protocol PLUS","price":750,"cadence":"Add-On","citations":"CMMC 2.0 Level 2 • NIST SP 800-171 Rev 2 • DFARS","expected_pages":3,"gate_required_fields":["cage_code","cui_enclave_boundary","dc3_reporting_coordinator"]},{"sku":"B1-ADDON-05","section":"2. Industry Protocol PLUS Add-Ons","name":"Professional Services & Escrow PLUS","division":"Protocol PLUS","price":500,"cadence":"Add-On","citations":"ABA Model Rule 1.6 • Wire Callback Verification • Title 31","expected_pages":2,"gate_required_fields":["wire_callback_policy_active","trust_account_separation","title31_compliance"]},{"sku":"B1-ADDON-06","section":"2. Industry Protocol PLUS Add-Ons","name":"Manufacturing & Industrial OT PLUS","division":"Protocol PLUS","price":750,"cadence":"Add-On","citations":"ISA/IEC 62443 • NIST SP 800-82 Rev 3 • OSHA 1910.119 PSM","expected_pages":3,"gate_required_fields":["modbus_port_502_closed","dnp3_port_20000_closed","purdue_zone_segmentation"]},{"sku":"B1-ADDON-MULTI","section":"2. Industry Protocol PLUS Add-Ons","name":"Multi-Protocol Enterprise Cross-Map Stack","division":"Protocol PLUS","price":1000,"cadence":"Add-On","citations":"Harmonized Dual-Regime Cross-Walk","expected_pages":4,"gate_required_fields":["primary_regime_id","secondary_regime_id","cross_walk_audit_scope"]},{"sku":"B1-TM2-01","section":"3. The Divisional Flavors (TIMES2)","name":"Vendor Double-Check","division":"Times2","price":99,"cadence":"One-Time","citations":"Passive Surface Inspection • OFAC SDN Sanctions Screening","expected_pages":1,"gate_required_fields":["target_vendor_domain","target_vendor_legal_name"]},{"sku":"B1-TM2-02","section":"3. The Divisional Flavors (TIMES2)","name":"Times2 AI E&O Shift Report Dossier","division":"Times2","price":150,"cadence":"One-Time","citations":"Lloyd's Syndicate Q4-AI Clause • Model Inversion Defense","expected_pages":7,"gate_required_fields":["ai_system_name","model_base_architecture","training_data_provenance","human_oversight_policy","hallucination_filter_active"]},{"sku":"B1-TM2-03","section":"3. The Divisional Flavors (TIMES2)","name":"Times2 Clearance Ledger","division":"Times2","price":99,"cadence":"Monthly","citations":"Up to 50 Vendors Ongoing Drift & Sanctions Watch","expected_pages":2,"gate_required_fields":["vendor_domain_csv_list","alert_webhook_url"]},{"sku":"B1-TM2-04","section":"3. The Divisional Flavors (TIMES2)","name":"Times2 Annual Threat Ledger & Uniform","division":"Times2","price":499,"cadence":"Annual","citations":"Annual State of Retail Risk Dossier & Hardcover Folio","expected_pages":12,"gate_required_fields":["shipping_address","tee_shirt_size","corporate_domain"]},{"sku":"B1-TM2-05","section":"3. The Divisional Flavors (TIMES2)","name":"Payment Page Script Clearance","division":"Times2","price":149,"cadence":"One-Time","citations":"PCI DSS v4.0 Req 6.4.3 Tamper Attestation","expected_pages":2,"gate_required_fields":["checkout_url","script_manifest_json"]},{"sku":"B1-TM2-06","section":"3. The Divisional Flavors (TIMES2)","name":"CCPA/CPRA Pixel Evidence Pack","division":"Times2","price":199,"cadence":"One-Time","citations":"State Privacy Regulatory Enforcement Defense","expected_pages":3,"gate_required_fields":["portal_url","opt_out_button_selector"]},{"sku":"B1-ACD-01","section":"3. The Divisional Flavors (ACID)","name":"Acid Quick Scan","division":"Acid","price":50,"cadence":"One-Time","citations":"Rapid Industrial Surface Exposure","expected_pages":1,"gate_required_fields":["facility_address","facility_domain"]},{"sku":"B1-ACD-02","section":"3. The Divisional Flavors (ACID)","name":"Acid Test Dossier (Flagship)","division":"Acid","price":99,"cadence":"One-Time","citations":"OSHA 1910.119 PSM • EPA RMP • ISA/IEC 62443","expected_pages":2,"gate_required_fields":["facility_name","facility_domain","hazmat_attestation","safety_manager_email"]},{"sku":"B1-ACD-03A","section":"3. The Divisional Flavors (ACID)","name":"Acid Modular Pane: Digital SDS Index","division":"Acid","price":49,"cadence":"One-Time","citations":"OSHA HazCom 1910.1200 Safety Data Sheets","expected_pages":1,"gate_required_fields":["sds_digital_binders_active","chemical_inventory_count"]},{"sku":"B1-ACD-03B","section":"3. The Divisional Flavors (ACID)","name":"Acid Modular Pane: SCADA & PLC Cloaking","division":"Acid","price":99,"cadence":"One-Time","citations":"Purdue Model Level 1-2 Isolation Proof","expected_pages":2,"gate_required_fields":["plc_subnet_cidr","modbus_cloaking_verified"]},{"sku":"B1-ACD-03C","section":"3. The Divisional Flavors (ACID)","name":"Acid Modular Pane: AWIA Water Risk & Resilience","division":"Acid","price":150,"cadence":"One-Time","citations":"EPA AWIA Section 2013 Cybersecurity Mandate","expected_pages":2,"gate_required_fields":["pwsid_number","water_feed_isolation_attested"]},{"sku":"B1-ACD-04","section":"3. The Divisional Flavors (ACID)","name":"Monthly Acid Drift Watch","division":"Acid","price":249,"cadence":"Monthly","citations":"Continuous Physical Perimeter & EPA Drift Digest","expected_pages":2,"gate_required_fields":["facility_coordinates","primary_point_of_contact"]},{"sku":"B1-ACD-05","section":"3. The Divisional Flavors (ACID)","name":"The Annual Burn: Heavy Industrial Evidence Binder","division":"Acid","price":500,"cadence":"Annual","citations":"Complete Enterprise PSM & Industrial Cyber Folio","expected_pages":8,"gate_required_fields":["plant_director_signature","safety_filing_year"]},{"sku":"B1-FRZ-01","section":"3. The Divisional Flavors (FREEZER)","name":"Freezer Zero-Point Scorecard","division":"FreezerBurn","price":50,"cadence":"One-Time","citations":"Clinical Posture Rapid Sweep","expected_pages":1,"gate_required_fields":["clinic_domain","clinic_npi_or_name"]},{"sku":"B1-FRZ-02","section":"3. The Divisional Flavors (FREEZER)","name":"Healthcare & Posture Snapshot (Flagship)","division":"FreezerBurn","price":99,"cadence":"One-Time","citations":"HIPAA Security Rule § 164.312 • Patient Portal Pixel Trace","expected_pages":2,"gate_required_fields":["clinic_domain","portal_url","practice_manager_email","baa_attestation"]},{"sku":"B1-FRZ-03","section":"3. The Divisional Flavors (FREEZER)","name":"Freezer Drift Ledger","division":"FreezerBurn","price":249,"cadence":"Monthly","citations":"Clinical Perimeter Drift, Expired Certs, Tracking Pixels","expected_pages":2,"gate_required_fields":["monitoring_domain","escalation_sms_or_email"]},{"sku":"B1-FRZ-04","section":"3. The Divisional Flavors (FREEZER)","name":"FreezerBurn Clinical Quarterly Binder","division":"FreezerBurn","price":1000,"cadence":"Quarterly / Annual","citations":"Full Carrier-Ready Medical Practice Evidence Folio","expected_pages":8,"gate_required_fields":["practice_npi","hipaa_security_officer","ehr_vendor_list"]},{"sku":"B1-SIZ-01","section":"3. The Divisional Flavors (SIZZLEAN)","name":"Personal Property 'As-Is' Bill of Sale","division":"Sizzlean","price":12,"cadence":"One-Time","citations":"Real Estate As-Is Personal Property Conveyance","expected_pages":1,"gate_required_fields":["seller_name","buyer_name","property_address","item_description","purchase_price"]},{"sku":"B1-SIZ-02","section":"3. The Divisional Flavors (SIZZLEAN)","name":"Driveway Assignment & Purchase Addendum","division":"Sizzlean","price":15,"cadence":"One-Time","citations":"Wholesale Equitable Interest & Contract Assignment","expected_pages":2,"gate_required_fields":["assignor_name","assignee_name","parcel_apn_or_address","assignment_fee","closing_date"]},{"sku":"B1-SIZ-03","section":"3. The Divisional Flavors (SIZZLEAN)","name":"Tenant Move-In / Move-Out Condition Slip","division":"Sizzlean","price":19,"cadence":"One-Time","citations":"Landlord-Tenant Statutory Deposit Defense","expected_pages":2,"gate_required_fields":["tenant_name","rental_unit_address","meter_readings","inspection_date","landlord_signature"]},{"sku":"B1-SIZ-04","section":"3. The Divisional Flavors (SIZZLEAN)","name":"MAO Wholesaler Deal Sheet™","division":"Sizzlean","price":29,"cadence":"One-Time","citations":"Maximum Allowable Offer & Repair Math","expected_pages":1,"gate_required_fields":["target_arv","estimated_repairs","desired_wholesale_fee","seller_asking_price"]},{"sku":"B1-SIZ-05","section":"3. The Divisional Flavors (SIZZLEAN)","name":"Seller Financing & Wrap Term Sheet","division":"Sizzlean","price":39,"cadence":"One-Time","citations":"Owner-Carry Amortization & Default Covenants","expected_pages":2,"gate_required_fields":["principal_amount","down_payment","interest_rate","loan_term_months","balloon_maturity_date"]},{"sku":"B1-SIZ-06","section":"3. The Divisional Flavors (SIZZLEAN)","name":"Commercial Rent Roll & Cap Rate Sizer","division":"Sizzlean","price":49,"cadence":"One-Time","citations":"NOI, DSCR & Capitalization Analysis","expected_pages":2,"gate_required_fields":["property_purchase_price","gross_scheduled_income","operating_expenses_annual","current_occupancy_pct"]},{"sku":"B1-SIZ-07","section":"3. The Divisional Flavors (SIZZLEAN)","name":"Property Condition Photo Attestation Binder","division":"Sizzlean","price":79,"cadence":"One-Time","citations":"Mobile Photo Log & Physical Attestation","expected_pages":4,"gate_required_fields":["property_address","facade_photo_url","electrical_panel_photo_url","hvac_photo_url","roof_photo_url","inspector_attestation"]},{"sku":"B1-SIZ-08","section":"3. The Divisional Flavors (SIZZLEAN)","name":"Sizzlean Field Due Diligence Dossier™ (Flagship)","division":"Sizzlean","price":99,"cadence":"One-Time","citations":"Customer Photo Attestation + Pause Desk Audit","expected_pages":6,"gate_required_fields":["property_address","parcel_apn","client_photo_bundle","satellite_map_verification","street_view_verification","county_tax_verified"]},{"sku":"B1-SIZ-09","section":"3. The Divisional Flavors (SIZZLEAN)","name":"Distressed Asset & Land Acquisition Folio","division":"Sizzlean","price":149,"cadence":"One-Time","citations":"Parcel Boundary, Easement & Environmental Check","expected_pages":8,"gate_required_fields":["parcel_apn","county_state","legal_description","easement_status","flood_zone_rating","slope_survey_status"]},{"sku":"B1-SIZ-PRO","section":"3. The Divisional Flavors (SIZZLEAN)","name":"Sizzlean Field Pro Subscription","division":"Sizzlean","price":49,"cadence":"Monthly","citations":"Unlimited Micro-Docs + 5 Verified Dossiers/mo","expected_pages":6,"gate_required_fields":["subscriber_email","company_license_number"]},{"sku":"B1-SIZ-WL","section":"3. The Divisional Flavors (SIZZLEAN)","name":"Sizzlean White-Label Syndicate Portal","division":"Sizzlean","price":199,"cadence":"Monthly","citations":"Unlimited Docs + 25 Verified Dossiers/mo Co-Branded","expected_pages":6,"gate_required_fields":["syndicate_logo_svg","syndicate_cname","broker_of_record"]},{"sku":"B1-WHS-01","section":"4. MSP & Broker Wholesale Volume","name":"Monthly Evidence Delta Digest (Solo Tier)","division":"Wholesale / Partners","price":29,"cadence":"Monthly","citations":"Single Client Domain Diff Reporting","expected_pages":1,"gate_required_fields":["msp_partner_id","monitored_domain"]},{"sku":"B1-WHS-02","section":"4. MSP & Broker Wholesale Volume","name":"Monthly Evidence Delta Digest (Portfolio Book)","division":"Wholesale / Partners","price":99,"cadence":"Monthly","citations":"Multi-Domain Digest up to 10 Domains","expected_pages":3,"gate_required_fields":["msp_partner_id","10_domain_list"]},{"sku":"B1-WHS-03","section":"4. MSP & Broker Wholesale Volume","name":"Monthly Evidence Delta Digest (Multi-Tenant)","division":"Wholesale / Partners","price":249,"cadence":"Monthly","citations":"Full Multi-Tenant Practice Monitoring","expected_pages":5,"gate_required_fields":["msp_partner_id","multi_tenant_api_key"]},{"sku":"B1-WHS-04","section":"4. MSP & Broker Wholesale Volume","name":"Series II: MSP Portfolio 5 Bond","division":"Wholesale / Partners","price":2500,"cadence":"Annual Wholesale","citations":"5 Client Core Binders + White-Label Rights","expected_pages":8,"gate_required_fields":["msp_company_name","msp_logo_url","5_client_domains"]},{"sku":"B1-WHS-05","section":"4. MSP & Broker Wholesale Volume","name":"Series III: MSP Portfolio 15 Tranche","division":"Wholesale / Partners","price":5000,"cadence":"Annual Wholesale","citations":"15 Client Core Binders + White-Label Rights","expected_pages":8,"gate_required_fields":["msp_company_name","msp_logo_url","15_client_domains"]},{"sku":"B1-WHS-06","section":"4. MSP & Broker Wholesale Volume","name":"Series IV: MSP Leader Pack Rollup","division":"Wholesale / Partners","price":500,"cadence":"Monthly","citations":"vCISO Book-Wide Risk Ranking (A-F) Dashboard","expected_pages":4,"gate_required_fields":["msp_admin_email","portfolio_risk_weights"]},{"sku":"B1-AUX-01","section":"5. Auxiliary & Rapid Defense","name":"Stand-Alone Treasury OFAC Sanctions Screen","division":"Auxiliary","price":150,"cadence":"One-Time","citations":"U.S. Treasury OFAC SDN Automated Clearance","expected_pages":1,"gate_required_fields":["entity_legal_name","country_code"]},{"sku":"B1-AUX-02","section":"5. Auxiliary & Rapid Defense","name":"Incident Freeze Retainer","division":"Auxiliary","price":250,"cadence":"Monthly Standby","citations":"Emergency 72h CIRCIA & SEC 4-Day Telemetry Freeze","expected_pages":4,"gate_required_fields":["emergency_incident_officer_phone","retainer_active_token"]},{"sku":"B1-AUX-03","section":"5. Auxiliary & Rapid Defense","name":"Pre-Renewal Readiness Snapshot","division":"Auxiliary","price":750,"cadence":"One-Time","citations":"90-Day Pre-Renewal Underwriter Defensibility Check","expected_pages":4,"gate_required_fields":["current_carrier_name","policy_expiration_date","current_premium_amount"]},{"sku":"B1-AUX-04","section":"5. Auxiliary & Rapid Defense","name":"M&A Buy-Side Technical Due Diligence Packet","division":"Auxiliary","price":1500,"cadence":"One-Time","citations":"Private Equity Technical Hygiene & Debt Verification","expected_pages":8,"gate_required_fields":["target_acquisition_domain","deal_counsel_email"]}];
+
+    // 6 Clean Sections totaling exactly 50 plain-English cyber insurance questions
+    const SECTIONS = [
+      {
+        id: 'org',
+        title: 'Organization & Scope',
+        subtitle: 'Basic company details and the BURN-1 package you are applying for.',
+        questions: [
+          { num: 1, key: 'company_name', label: 'Legal organization name', help: 'Full legal name as it should appear on your insurance binder.', type: 'text', placeholder: 'e.g. Acme Systems Inc.', sample: 'Acme Systems Inc.' },
+          { num: 2, key: 'domain', label: 'Primary website domain', help: 'Used for automated external security checks.', type: 'text', placeholder: 'e.g. yourcompany.com', sample: 'yourcompany.com' },
+          { num: 3, key: 'primary_sector', label: 'Primary industry sector', help: 'Helps align questions with relevant underwriting rules.', type: 'select', options: ['IT and Infrastructure', 'Healthcare & Clinical', 'Financial Services & Fintech', 'Retail & E-Commerce', 'Manufacturing & Industrial', 'Professional Services & Legal', 'Defense & Aerospace', 'Real Estate & Property', 'Other'], sample: 'IT and Infrastructure' },
+          { num: 4, key: 'risk_officer_email', label: 'Authorized risk or security contact email', help: 'Primary person responsible for confirming these answers.', type: 'email', placeholder: 'e.g. security@company.com', sample: 'security@yourcompany.com' },
+          { num: 5, key: 'annual_revenue_tier', label: 'Approximate annual revenue', help: 'Used by carriers to size policy limits.', type: 'choice', options: ['Under $5M', '$5M – $25M', '$25M – $100M', 'Over $100M'], sample: '$5M – $25M' },
+          { num: 6, key: 'employee_headcount', label: 'Total workforce size (employees & contractors)', help: 'Includes remote and hybrid staff with system access.', type: 'choice', options: ['1 – 25', '26 – 100', '101 – 500', '500+'], sample: '26 – 100' },
+          { num: 7, key: 'regulatory_regimes', label: 'Key compliance frameworks that apply to you', help: 'Select the primary standard your business follows.', type: 'select', options: ['NIST CSF 2.0 / General Cyber', 'HIPAA / HITRUST (Healthcare)', 'PCI DSS v4.0 (Payment Cards)', 'NYDFS / SEC / SOC 2 (Finance)', 'CMMC 2.0 / NIST 800-171 (Defense)', 'ISO/IEC 27001', 'Multiple / International'], sample: 'NIST CSF 2.0 / General Cyber' },
+          { num: 8, key: 'selected_sku', label: 'BURN-1 product package', help: 'Choose the evidence binder or dossier for this intake.', type: 'sku', sample: 'B1-COR-03' }
+        ]
+      },
+      {
+        id: 'perimeter',
+        title: 'External Perimeter & Email',
+        subtitle: 'Auto-populated by Plane 1 domain checks when using Smart Pre-Fill. Review or update as needed.',
+        questions: [
+          { num: 9, key: 'edge_provider', label: 'Primary web hosting or edge network', help: 'Auto-detected from DNS routing.', type: 'text', plane1: true, placeholder: 'e.g. Cloudflare, Vercel Edge, AWS', sample: 'Vercel Edge (216.198.79.1)' },
+          { num: 10, key: 'mail_idp_provider', label: 'Business email & identity provider', help: 'Auto-detected from MX/TXT records.', type: 'text', plane1: true, placeholder: 'e.g. Microsoft 365, Google Workspace, Titan Email', sample: 'Titan Email (Hostinger)' },
+          { num: 11, key: 'spf_status', label: 'SPF email authentication record', help: 'Prevents unauthorized servers from sending mail as your domain.', type: 'choice', plane1: true, options: ['Present & Enforced', 'Present (Softfail)', 'Missing'], sample: 'Present & Enforced' },
+          { num: 12, key: 'dkim_status', label: 'DKIM cryptographic email signing', help: 'Verifies outgoing emails have not been altered in transit.', type: 'choice', plane1: true, options: ['Enabled', 'Partially Enabled', 'Not Enabled'], sample: 'Enabled' },
+          { num: 13, key: 'dmarc_policy', label: 'DMARC anti-spoofing policy', help: 'Underwriters strongly prefer Quarantine or Reject.', type: 'choice', plane1: true, flagWhen: ['Missing / None'], options: ['Reject (Strongest)', 'Quarantine', 'Monitor Only (p=none)', 'Missing / None'], sample: 'Missing / None' },
+          { num: 14, key: 'tls_hsts_status', label: 'Website encryption (TLS 1.2/1.3 & HSTS)', help: 'Confirms modern HTTPS encryption on public portals.', type: 'choice', plane1: true, options: ['TLS 1.3 + HSTS On', 'TLS 1.2+ (No HSTS)', 'Needs Update'], sample: 'TLS 1.3 + HSTS On' },
+          { num: 15, key: 'wan_ports_closed', label: 'High-risk remote ports closed to the internet (RDP 3389, SMB 445)', help: 'Open remote desktop or file-sharing ports are a top ransomware trigger.', type: 'choice', plane1: true, flagWhen: ['No — Some Open'], options: ['Yes — All Closed', 'Restricted via VPN/Zero Trust', 'No — Some Open'], sample: 'Yes — All Closed' },
+          { num: 16, key: 'external_vuln_scans', label: 'External vulnerability scanning frequency', help: 'How often public-facing servers and apps are scanned.', type: 'choice', options: ['Continuous / Monthly', 'Quarterly', 'Annually', 'Not Performed'], sample: 'Quarterly' }
+        ]
+      },
+      {
+        id: 'identity',
+        title: 'Identity, Access & Endpoints',
+        subtitle: 'Core internal defenses that underwriters review first: MFA, endpoint protection, and patching.',
+        questions: [
+          { num: 17, key: 'mfa_coverage_pct', label: 'Workforce & admin MFA coverage (%)', help: 'Percentage of email, VPN, and admin accounts protected by multi-factor authentication.', type: 'percent', flagBelow: 100, sample: '100' },
+          { num: 18, key: 'mfa_method', label: 'Primary MFA method used for administrators', help: 'Hardware keys or app-based push are preferred over SMS.', type: 'choice', options: ['Hardware Key (FIDO2)', 'Authenticator App / Push', 'SMS / Email Codes', 'None'], sample: 'Authenticator App / Push' },
+          { num: 19, key: 'edr_coverage_pct', label: 'Endpoint Detection & Response (EDR/MDR) coverage (%)', help: 'Percentage of laptops, desktops, and servers running active EDR.', type: 'percent', flagBelow: 95, sample: '100' },
+          { num: 20, key: 'edr_vendor', label: 'EDR / Antivirus platform name', help: 'e.g. CrowdStrike, SentinelOne, Microsoft Defender for Endpoint.', type: 'text', placeholder: 'e.g. Microsoft Defender for Endpoint', sample: 'CrowdStrike Falcon' },
+          { num: 21, key: 'critical_patch_sla', label: 'Time to patch critical security updates', help: 'Typical turnaround for critical OS and internet-facing vulnerabilities.', type: 'choice', options: ['Within 7 days', 'Within 14 days', 'Within 30 days', 'Over 30 days / Ad-hoc'], sample: 'Within 14 days' },
+          { num: 22, key: 'remote_access_controls', label: 'How remote employees connect to internal systems', help: 'Requires encrypted tunnels with MFA.', type: 'choice', options: ['Zero Trust / SSO + MFA', 'VPN + MFA', 'VPN Only (No MFA)', 'Direct RDP / Public'], sample: 'Zero Trust / SSO + MFA' },
+          { num: 23, key: 'local_admin_restricted', label: 'Are standard users blocked from local admin rights?', help: 'Limits malware from installing or spreading across devices.', type: 'choice', options: ['Yes — Fully Restricted', 'Partially Restricted', 'No'], sample: 'Yes — Fully Restricted' },
+          { num: 24, key: 'privileged_access_mgmt', label: 'Separate privileged accounts for IT administrators', help: 'Admins use separate non-email accounts for system changes.', type: 'choice', options: ['Yes — Dedicated Admin Accounts', 'In Progress', 'No'], sample: 'Yes — Dedicated Admin Accounts' },
+          { num: 25, key: 'unsupported_software', label: 'Are all operating systems and servers still vendor-supported?', help: 'End-of-life software without security patches increases risk.', type: 'choice', options: ['Yes — Fully Supported', 'Isolated Legacy Systems Only', 'No — Unsupported in Use'], sample: 'Yes — Fully Supported' }
+        ]
+      },
+      {
+        id: 'resilience',
+        title: 'Backups & Incident Response',
+        subtitle: 'How quickly and safely your business can recover from ransomware or an outage.',
+        questions: [
+          { num: 26, key: 'immutable_backup_policy', label: 'Immutable or offline backup method', help: 'Describe how backups are protected from deletion or encryption (WORM, air-gap, separate credentials).', type: 'text', placeholder: 'e.g. Immutable cloud object lock + offline weekly copy', sample: 'Immutable Offsite Object Lock + 90-Day Restore Drill Verified' },
+          { num: 27, key: 'backup_frequency', label: 'How often critical systems and data are backed up', help: 'Includes databases, file shares, and cloud productivity data.', type: 'choice', options: ['Hourly / Continuous', 'Daily', 'Weekly', 'Monthly or Less'], sample: 'Daily' },
+          { num: 28, key: 'backup_restore_testing', label: 'How often backup restores are tested', help: 'Verifies backups actually work before an emergency.', type: 'choice', options: ['Quarterly or More', 'Semi-Annually', 'Annually', 'Never Tested'], sample: 'Quarterly or More' },
+          { num: 29, key: 'backup_separate_creds', label: 'Do backups use separate credentials & MFA from your main network?', help: 'Prevents attackers with domain admin access from wiping backups.', type: 'choice', options: ['Yes', 'Partial', 'No'], sample: 'Yes' },
+          { num: 30, key: 'ttx_date', label: 'Most recent incident tabletop exercise date', help: 'Leave blank if you have not run a practice drill in the past 12 months.', type: 'date', sample: '2026-10-15' },
+          { num: 31, key: 'written_irp', label: 'Written Incident Response Plan (IRP) in place', help: 'Documented roles, escalation contacts, and containment steps.', type: 'choice', options: ['Yes — Reviewed Annually', 'Yes — Needs Update', 'No'], sample: 'Yes — Reviewed Annually' },
+          { num: 32, key: 'soc_monitoring', label: '24/7 security monitoring (SOC / MDR)', help: 'Who monitors security alerts nights and weekends?', type: 'choice', options: ['24/7 Managed MDR / SOC', 'Internal Team (Business Hours)', 'Alerts Only / No SOC'], sample: '24/7 Managed MDR / SOC' },
+          { num: 33, key: 'recovery_time_objective', label: 'Estimated time to restore core operations (RTO)', help: 'Expected downtime after a major cyber disruption.', type: 'choice', options: ['Under 24 hours', '1 – 3 days', '4 – 7 days', 'Over 7 days'], sample: 'Under 24 hours' },
+          { num: 34, key: 'breach_counsel_retainer', label: 'Pre-arranged incident response / breach counsel retainer', help: 'Having legal and forensics on standby speeds containment.', type: 'choice', options: ['Yes — Active Retainer', 'Through Insurance Carrier', 'No'], sample: 'Yes — Active Retainer' }
+        ]
+      },
+      {
+        id: 'vendors',
+        title: 'Vendors, Data & People',
+        subtitle: 'Third-party risk, encryption, staff training, and payment fraud prevention.',
+        questions: [
+          { num: 35, key: 'baa_registry_pct', label: 'Critical vendor & BAA/DPA registry coverage (%)', help: 'Percentage of key vendors with signed security or privacy agreements on file.', type: 'percent', flagBelow: 90, sample: '100' },
+          { num: 36, key: 'critical_vendor_count', label: 'Number of critical technology or data vendors', help: 'Vendors with access to your network or sensitive customer records.', type: 'number', placeholder: 'e.g. 12', sample: '12' },
+          { num: 37, key: 'vendor_security_review', label: 'Do you review vendor security before onboarding?', help: 'e.g. SOC 2 reports, security questionnaires, or external checks.', type: 'choice', options: ['Yes — All Critical Vendors', 'Case-by-Case', 'No'], sample: 'Yes — All Critical Vendors' },
+          { num: 38, key: 'encryption_at_rest', label: 'Encryption of sensitive data at rest (laptops & databases)', help: 'Protects lost or stolen devices and cloud storage.', type: 'choice', options: ['Yes — Everywhere', 'Databases Only', 'Partial / None'], sample: 'Yes — Everywhere' },
+          { num: 39, key: 'data_retention_policy', label: 'Formal data retention & secure disposal policy', help: 'Limits exposure by removing old records you no longer need.', type: 'choice', options: ['Yes — Enforced', 'Documented Only', 'No'], sample: 'Yes — Enforced' },
+          { num: 40, key: 'phishing_training', label: 'Employee security awareness & phishing simulations', help: 'Regular training reduces social engineering and BEC losses.', type: 'choice', options: ['Quarterly or Monthly', 'Annually', 'Onboarding Only', 'None'], sample: 'Quarterly or Monthly' },
+          { num: 41, key: 'wire_callback_policy', label: 'Out-of-band callback verification for wire or bank changes', help: 'Verifying payment changes by phone using a known number prevents wire fraud.', type: 'choice', options: ['Yes — Mandatory for All', 'Over $10,000 Only', 'No / Not Applicable'], sample: 'Yes — Mandatory for All' },
+          { num: 42, key: 'prior_cyber_incidents', label: 'Any cyber incidents, ransomware, or claims in the past 3 years?', help: 'Required disclosure for cyber insurance underwriting.', type: 'choice', flagWhen: ['Yes — Disclosed Below'], options: ['No Incidents or Claims', 'Yes — Disclosed Below'], sample: 'No Incidents or Claims' }
+        ]
+      },
+      {
+        id: 'governance',
+        title: 'Governance, Coverage & Sign-Off',
+        subtitle: 'Final technical hygiene checks, requested coverage, and authorized sign-off.',
+        questions: [
+          { num: 43, key: 'network_segmentation', label: 'Network segmentation between critical servers and general users', help: 'Separates guest Wi-Fi, workstations, and production servers.', type: 'choice', options: ['Yes — Segmented', 'Partial', 'Flat Network'], sample: 'Yes — Segmented' },
+          { num: 44, key: 'siem_log_retention', label: 'Centralized security log retention period', help: 'How long authentication and firewall logs are kept for investigation.', type: 'choice', options: ['1 Year or More', '90 – 364 Days', '30 – 89 Days', 'Under 30 Days / None'], sample: '90 – 364 Days' },
+          { num: 45, key: 'asset_inventory', label: 'Up-to-date inventory of company devices and cloud apps', help: 'Tracks all laptops, servers, and SaaS accounts.', type: 'choice', options: ['Yes — Automated', 'Manual Spreadsheet', 'Incomplete / None'], sample: 'Yes — Automated' },
+          { num: 46, key: 'ai_governance_policy', label: 'Policy governing employee use of AI tools with company data', help: 'Clarifies what data can and cannot be entered into public AI tools.', type: 'choice', options: ['Yes — Formal Policy', 'In Development', 'No Policy Yet'], sample: 'Yes — Formal Policy' },
+          { num: 47, key: 'desired_coverage_limit', label: 'Requested cyber liability coverage limit', help: 'Target policy limit for quoting or renewal.', type: 'choice', options: ['$1M', '$2M', '$5M', '$10M+'], sample: '$2M' },
+          { num: 48, key: 'additional_notes', label: 'Additional context or incident disclosures (optional)', help: 'Note any planned upgrades, compensating controls, or prior incident details.', type: 'textarea', optional: true, placeholder: 'Optional notes for your broker or underwriter...', sample: 'DMARC enforcement upgrade to p=reject scheduled for completion within 14 days.' },
+          { num: 49, key: 'officer_signature', label: 'Authorized officer full name & title', help: 'Typed name serves as your attestation signature.', type: 'text', placeholder: 'e.g. Jane Doe, Risk Officer', sample: 'Jane Doe, Risk Officer' },
+          { num: 50, key: 'attestation_date', label: 'Attestation date & confirmation', help: 'Confirm that all responses are accurate to the best of your knowledge.', type: 'signoff', sample: '2026-12-07' }
+        ]
+      }
+    ];
+
+    const ALL_QUESTIONS = SECTIONS.flatMap((s, sIdx) => s.questions.map(q => ({ ...q, sectionId: s.id, sectionIndex: sIdx })));
+    const CORE_KEYS = new Set(ALL_QUESTIONS.map(q => q.key));
+
+    const STORAGE_KEY = 'burn1_accessible_questionnaire_v2';
+    const URL_PARAMS = new URLSearchParams(window.location.search);
+    const IS_EMBED = URL_PARAMS.get('embed') === '1';
+    const IS_DEMO = URL_PARAMS.get('demo') === '1';
+
+    let appState = {
+      agreedTerms: false,
+      newsletterOptIn: false,
+      mode: 'prefill',
+      currentStep: 0,
+      showAllSteps: false,
+      filter: 'all',
+      fontSize: 'lg',
+      highContrast: false,
+      values: {
+        selected_sku: 'B1-COR-03'
+      },
+      sources: {},
+      skuExtraValues: {},
+      certified: false,
+      liveScanData: null
+    };
+
+    function resolveScanEndpoint() {
+      if (window.location.protocol === 'file:') {
+        return 'http://129.212.176.154/api/scan/preview';
+      }
+      return '/api/scan/preview';
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            appState = { ...appState, ...parsed };
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const el = document.getElementById('autosave-indicator');
+        if (el) el.textContent = 'Saved just now';
+      } catch (e) {}
+      notifyParent('BURN1_QUESTIONNAIRE_PROGRESS');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 3600);
+    }
+
+    function getSelectedSkuObj() {
+      const sku = appState.values.selected_sku || 'B1-COR-03';
+      return CATALOG.find(c => c.sku === sku) || CATALOG[2];
+    }
+
+    function getExtraSkuFields() {
+      const obj = getSelectedSkuObj();
+      return (obj.gate_required_fields || []).filter(k => !CORE_KEYS.has(k) && k !== 'contact_email');
+    }
+
+    function isQuestionAnswered(q) {
+      const val = appState.values[q.key];
+      if (q.type === 'signoff') {
+        return Boolean(val && String(val).trim() && appState.certified);
+      }
+      return val !== undefined && val !== null && String(val).trim() !== '';
+    }
+
+    function isQuestionFlagged(q) {
+      const val = appState.values[q.key];
+      if (val === undefined || val === null || String(val).trim() === '') return false;
+      if (q.flagWhen && q.flagWhen.includes(val)) return true;
+      if (q.flagBelow !== undefined && Number(val) < q.flagBelow) return true;
+      return false;
+    }
+
+    function countAnswered() {
+      let answered = 0;
+      let flagged = 0;
+      ALL_QUESTIONS.forEach(q => {
+        if (isQuestionAnswered(q)) answered++;
+        if (isQuestionFlagged(q)) flagged++;
+      });
+      return { answered, total: ALL_QUESTIONS.length, flagged };
+    }
+
+    function humanizeKey(key) {
+      return key
+        .replace(/_pct$/i, ' (%)')
+        .replace(/_/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function renderAgreementGate() {
+      const agreeCard = document.getElementById('step0-agreement-card');
+      const flowHost = document.getElementById('questionnaire-flow-host');
+      if (appState.agreedTerms) {
+        agreeCard.classList.add('hidden-pane');
+        flowHost.classList.remove('hidden-pane');
+      } else {
+        agreeCard.classList.remove('hidden-pane');
+        flowHost.classList.add('hidden-pane');
+      }
+    }
+
+    async function runPlane1Prefill(silent = false) {
+      const domainInput = document.getElementById('quick-domain');
+      const dom = (domainInput.value || appState.values.domain || '').trim().toLowerCase();
+      if (!dom) {
+        if (!silent) showToast('Enter your company domain first (e.g. yourcompany.com).');
+        renderTelemetryCards('');
+        return;
+      }
+
+      appState.values.domain = dom;
+      domainInput.value = dom;
+
+      const btn = document.getElementById('btn-run-prefill');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Scanning Domain...';
+      }
+
+      try {
+        const res = await fetch(resolveScanEndpoint(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ domain: dom })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const scan = data && data.scan;
+        if (!scan) throw new Error('Empty scan payload');
+
+        appState.liveScanData = scan;
+        const dnsMail = scan.dns_mail || {};
+        const tlsHttp = scan.tls_http || {};
+        const ports = scan.ports || {};
+        const prov = scan.providers || {};
+
+        let dmarcOpt = 'Missing / None';
+        if (dnsMail.dmarc_policy === 'p=reject') dmarcOpt = 'Reject (Strongest)';
+        else if (dnsMail.dmarc_policy === 'p=quarantine') dmarcOpt = 'Quarantine';
+        else if (dnsMail.dmarc_policy === 'p=none') dmarcOpt = 'Monitor Only (p=none)';
+
+        let tlsOpt = 'Needs Update';
+        if ((tlsHttp.tls_version || '').includes('1.3') && tlsHttp.hsts_present) tlsOpt = 'TLS 1.3 + HSTS On';
+        else if ((tlsHttp.tls_version || '').includes('1.2') || (tlsHttp.tls_version || '').includes('1.3')) tlsOpt = 'TLS 1.2+ (No HSTS)';
+
+        const p1Map = {
+          domain: dom,
+          edge_provider: `${prov.edge_waf || 'Edge'} (${scan.resolved_ip || 'DNS'})`,
+          mail_idp_provider: prov.mail_provider || 'Detected Mail Gateway',
+          spf_status: dnsMail.spf_present ? ((dnsMail.spf_record || '').includes('-all') ? 'Present & Enforced' : 'Present (Softfail)') : 'Missing',
+          dkim_status: (dnsMail.dkim_selectors_detected || []).length > 0 ? 'Enabled' : 'Not Enabled',
+          dmarc_policy: dmarcOpt,
+          tls_hsts_status: tlsOpt,
+          wan_ports_closed: (ports.critical_exposed || []).length === 0 ? 'Yes — All Closed' : 'No — Some Open'
+        };
+
+        Object.entries(p1Map).forEach(([k, v]) => {
+          appState.values[k] = v;
+          appState.sources[k] = 'auto';
+        });
+
+        renderTelemetryCards(dom);
+        saveState();
+        renderAll();
+        if (!silent) showToast(`Live domain telemetry complete for ${dom} (${scan.observed_perimeter_score}/100).`);
+      } catch (err) {
+        renderTelemetryCards(dom, true);
+        if (!silent) showToast('Live scan unreachable right now — enter Step 2 items manually.');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Run Domain Check & Pre-Fill';
+        }
+      }
+    }
+
+    function prefillFullSample() {
+      ALL_QUESTIONS.forEach(q => {
+        if (q.sample !== undefined && !appState.values[q.key]) {
+          appState.values[q.key] = q.sample;
+          appState.sources[q.key] = 'auto';
+        }
+      });
+      appState.certified = true;
+      getExtraSkuFields().forEach(k => {
+        if (!appState.skuExtraValues[k]) appState.skuExtraValues[k] = 'Verified / Active';
+      });
+      saveState();
+      renderAll();
+      showToast('Demo sample responses populated.');
+    }
+
+    function renderTelemetryCards(dom, offlineError = false) {
+      const container = document.getElementById('telemetry-cards');
+      if (!dom) {
+        container.innerHTML = '<div style="grid-column:1/-1;padding:12px;border-radius:10px;background:#fff;border:1.5px dashed var(--border);color:var(--text-muted);font-size:0.9rem;">Enter a domain above and click <strong>Run Domain Check &amp; Pre-Fill</strong>, or choose <strong>Enter Manually</strong> to start blank.</div>';
+        return;
+      }
+      if (offlineError || !appState.liveScanData) {
+        container.innerHTML = `<div style="grid-column:1/-1;padding:12px;border-radius:10px;background:#fffbeb;border:1.5px solid #fcd34d;color:#92400e;font-size:0.9rem;">Live telemetry pending for <strong>${escapeHtml(dom)}</strong>. Click <strong>Run Domain Check &amp; Pre-Fill</strong> or continue manually in Step 2.</div>`;
+        return;
+      }
+      const s = appState.liveScanData;
+      const dns = s.dns_mail || {};
+      const tls = s.tls_http || {};
+      const ports = s.ports || {};
+      const prov = s.providers || {};
+      container.innerHTML = `
+        <div class="tele-item">
+          <div class="tele-label">Domain &amp; Edge</div>
+          <div class="tele-value">${escapeHtml(dom)}</div>
+          <div class="tele-note ok">${escapeHtml(prov.edge_waf || 'Resolved')} (${escapeHtml(s.resolved_ip || 'Edge')})</div>
+        </div>
+        <div class="tele-item">
+          <div class="tele-label">Mail &amp; SPF</div>
+          <div class="tele-value">${escapeHtml(prov.mail_provider || 'Mail Relay')}</div>
+          <div class="tele-note ${dns.spf_present ? 'ok' : 'warn'}">SPF: ${dns.spf_present ? 'Present' : 'Missing'}</div>
+        </div>
+        <div class="tele-item">
+          <div class="tele-label">TLS &amp; WAN Ports</div>
+          <div class="tele-value">${escapeHtml(tls.tls_version || 'HTTPS')} &bull; HSTS=${tls.hsts_present ? 'ON' : 'OFF'}</div>
+          <div class="tele-note ${(ports.critical_exposed || []).length === 0 ? 'ok' : 'warn'}">${(ports.critical_exposed || []).length === 0 ? 'RDP 3389 & SMB 445 Closed' : 'Exposed WAN Port Detected'}</div>
+        </div>
+        <div class="tele-item">
+          <div class="tele-label">DMARC Spoof Check</div>
+          <div class="tele-value">${escapeHtml((dns.dmarc_policy || 'missing').toUpperCase())}</div>
+          <div class="tele-note ${dns.dmarc_policy === 'p=reject' || dns.dmarc_policy === 'p=quarantine' ? 'ok' : 'warn'}">Observed Score: ${s.observed_perimeter_score}/100</div>
+        </div>
+      `;
+    }
+
+    function setMode(mode) {
+      appState.mode = mode;
+      ['prefill', 'manual', 'upload'].forEach(m => {
+        const btn = document.getElementById(`mode-${m}`);
+        const active = m === mode;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      document.getElementById('panel-prefill').classList.toggle('visible', mode === 'prefill');
+      document.getElementById('panel-upload').classList.toggle('visible', mode === 'upload');
+      if (mode === 'prefill') renderTelemetryCards(appState.values.domain);
+      saveState();
+    }
+
+    function handleUploadedFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const text = String(e.target.result || '');
+        let importedCount = 0;
+        try {
+          const parsed = JSON.parse(text);
+          const flat = {};
+          if (parsed.responses && typeof parsed.responses === 'object') Object.assign(flat, parsed.responses);
+          if (parsed.attestation && typeof parsed.attestation === 'object') Object.assign(flat, parsed.attestation);
+          if (parsed.sku) flat.selected_sku = parsed.sku;
+          if (parsed.domain) flat.domain = parsed.domain;
+          if (parsed.organization) flat.company_name = parsed.organization;
+          if (parsed.risk_officer_email) flat.risk_officer_email = parsed.risk_officer_email;
+          Object.entries(parsed).forEach(([k, v]) => {
+            if (typeof v === 'string' || typeof v === 'number') flat[k] = String(v);
+          });
+          Object.entries(flat).forEach(([k, v]) => {
+            if (CORE_KEYS.has(k) && String(v).trim() !== '') {
+              appState.values[k] = String(v).trim();
+              appState.sources[k] = 'upload';
+              importedCount++;
+            } else if (v && String(v).trim() !== '') {
+              appState.skuExtraValues[k] = String(v).trim();
+            }
+          });
+          if (parsed.certified === true) appState.certified = true;
+        } catch (jsonErr) {
+          const lines = text.split(/\r?\n/).filter(l => l.trim());
+          lines.forEach(line => {
+            let parts = [];
+            if (line.includes(',')) parts = parseCsvLine(line);
+            else if (line.includes(':')) {
+              const idx = line.indexOf(':');
+              parts = [line.slice(0, idx), line.slice(idx + 1)];
+            }
+            if (parts.length >= 2) {
+              const rawKey = parts[0].trim().toLowerCase().replace(/[^a-z0-9_]/g, '_');
+              const val = parts[parts.length >= 3 && !isNaN(Number(parts[0])) ? 2 : 1].trim();
+              if (!val || rawKey === 'key' || rawKey === 'field' || rawKey === 'question') return;
+              const match = ALL_QUESTIONS.find(q => q.key.toLowerCase() === rawKey || q.label.toLowerCase().replace(/[^a-z0-9]+/g, '_').includes(rawKey));
+              if (match) {
+                appState.values[match.key] = val;
+                appState.sources[match.key] = 'upload';
+                importedCount++;
+              }
+            }
+          });
+        }
+        const fb = document.getElementById('upload-feedback');
+        if (importedCount > 0) {
+          fb.textContent = `Imported ${importedCount} answers from ${file.name}.`;
+          if (appState.values.domain) document.getElementById('quick-domain').value = appState.values.domain;
+          saveState();
+          renderAll();
+        } else {
+          fb.textContent = `No matching fields detected in ${file.name}.`;
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let current = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') inQuotes = !inQuotes;
+        else if (ch === ',' && !inQuotes) { result.push(current); current = ''; }
+        else current += ch;
+      }
+      result.push(current);
+      return result;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderStepNav() {
+      const list = document.getElementById('step-list');
+      list.innerHTML = SECTIONS.map((sec, idx) => {
+        const total = sec.questions.length;
+        const done = sec.questions.filter(isQuestionAnswered).length;
+        const isCurrent = !appState.showAllSteps && appState.currentStep === idx;
+        const isDone = done === total;
+        return `
+          <li>
+            <button type="button" class="step-btn ${isDone ? 'done' : ''}" data-step="${idx}" ${isCurrent ? 'aria-current="step"' : ''}>
+              <span class="step-btn-left">
+                <span class="step-num">${isDone ? '✓' : idx + 1}</span>
+                <span class="step-name">${escapeHtml(sec.title)}</span>
+              </span>
+              <span class="step-count">${done}/${total}</span>
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.currentStep = Number(btn.getAttribute('data-step'));
+          if (appState.showAllSteps) {
+            const target = document.getElementById(`section-${SECTIONS[appState.currentStep].id}`);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            renderSections();
+            renderStepNav();
+            window.scrollTo({ top: 140, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    function renderQuestionControl(q) {
+      const val = appState.values[q.key] !== undefined ? String(appState.values[q.key]) : '';
+      const id = `q-input-${q.key}`;
+
+      if (q.type === 'choice') {
+        return `<div class="choice-group" role="group" aria-labelledby="lbl-${q.key}">${q.options.map(opt => `<button type="button" class="choice-btn" data-choice-key="${q.key}" data-choice-val="${escapeHtml(opt)}" aria-pressed="${val === opt ? 'true' : 'false'}">${escapeHtml(opt)}</button>`).join('')}</div>`;
+      }
+      if (q.type === 'percent') {
+        const numVal = val === '' ? '' : Math.max(0, Math.min(100, Number(val)));
+        return `
+          <div class="pct-row">
+            <input type="range" min="0" max="100" step="5" value="${numVal === '' ? 0 : numVal}" data-range-key="${q.key}" aria-label="${escapeHtml(q.label)} slider" />
+            <div class="pct-input-wrap">
+              <input id="${id}" type="number" min="0" max="100" value="${escapeHtml(numVal)}" data-key="${q.key}" placeholder="0-100" />
+              <span style="font-weight:700;">%</span>
+            </div>
+          </div>
+          <div class="pct-quick">${[100, 95, 75, 50, 0].map(p => `<button type="button" class="pct-chip" data-pct-key="${q.key}" data-pct-val="${p}">${p}%</button>`).join('')}</div>`;
+      }
+      if (q.type === 'select') {
+        return `<select id="${id}" data-key="${q.key}"><option value="">Select an option...</option>${q.options.map(opt => `<option value="${escapeHtml(opt)}" ${val === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`).join('')}</select>`;
+      }
+      if (q.type === 'sku') {
+        const selectedObj = getSelectedSkuObj();
+        const groups = {};
+        CATALOG.forEach(item => { (groups[item.division] = groups[item.division] || []).push(item); });
+        return `
+          <select id="${id}" data-key="${q.key}">${Object.entries(groups).map(([div, items]) => `<optgroup label="${escapeHtml(div)}">${items.map(item => `<option value="${escapeHtml(item.sku)}" ${val === item.sku ? 'selected' : ''}>${escapeHtml(item.sku)} — ${escapeHtml(item.name)} ($${item.price})</option>`).join('')}</optgroup>`).join('')}</select>
+          <div class="sku-summary"><div><strong>Selected:</strong> ${escapeHtml(selectedObj.name)} (${escapeHtml(selectedObj.division)})</div><div><strong>Pages:</strong> ${selectedObj.expected_pages}p &bull; <strong>Framework:</strong> ${escapeHtml(selectedObj.citations)}</div></div>`;
+      }
+      if (q.type === 'textarea') {
+        return `<textarea id="${id}" data-key="${q.key}" placeholder="${escapeHtml(q.placeholder || '')}">${escapeHtml(val)}</textarea>`;
+      }
+      if (q.type === 'signoff') {
+        const today = new Date().toISOString().slice(0, 10);
+        return `
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <input id="${id}" type="date" data-key="${q.key}" value="${escapeHtml(val || today)}" />
+            <label class="check-row">
+              <input type="checkbox" id="certify-checkbox" ${appState.certified ? 'checked' : ''} />
+              <span><strong>I attest that the information provided in this questionnaire is accurate</strong> to the best of my knowledge for cyber insurance underwriting and evidence binding.</span>
+            </label>
+          </div>`;
+      }
+      return `<input id="${id}" type="${q.type}" data-key="${q.key}" value="${escapeHtml(val)}" placeholder="${escapeHtml(q.placeholder || '')}" />`;
+    }
+
+    function renderSectionHtml(sec, idx) {
+      const visibleQs = sec.questions.filter(q => {
+        if (appState.filter === 'unanswered') return !isQuestionAnswered(q);
+        if (appState.filter === 'flagged') return isQuestionFlagged(q);
+        return true;
+      });
+      const extraFields = idx === SECTIONS.length - 1 ? getExtraSkuFields() : [];
+      const selectedSku = getSelectedSkuObj();
+
+      return `
+        <section class="section-card" id="section-${sec.id}" aria-labelledby="sec-title-${sec.id}">
+          <div class="section-header">
+            <div class="section-kicker">Step ${idx + 1} of ${SECTIONS.length}</div>
+            <h2 id="sec-title-${sec.id}">${escapeHtml(sec.title)}</h2>
+            <p>${escapeHtml(sec.subtitle)}</p>
+          </div>
+
+          ${visibleQs.length === 0 ? `
+            <div class="empty-filter">
+              <p style="margin:0 0 10px 0;font-weight:700;">No questions match this filter in "${escapeHtml(sec.title)}".</p>
+              <button type="button" class="btn btn-secondary btn-sm" data-clear-filter="true">Show All Questions</button>
+            </div>
+          ` : `
+            <div class="question-list">
+              ${visibleQs.map(q => {
+                const answered = isQuestionAnswered(q);
+                const flagged = isQuestionFlagged(q);
+                const src = appState.sources[q.key];
+                const tags = [];
+                if (src === 'auto') tags.push('<span class="tag tag-auto">Auto-Filled</span>');
+                if (src === 'upload') tags.push('<span class="tag tag-upload">From File</span>');
+                if (flagged) tags.push('<span class="tag tag-flag">Needs Attention</span>');
+                else if (answered) tags.push('<span class="tag tag-ok">Answered</span>');
+                return `
+                  <div class="q-item ${answered ? 'answered' : ''} ${flagged ? 'flagged' : ''}" id="q-card-${q.key}">
+                    <div class="q-top">
+                      <label class="q-label" id="lbl-${q.key}" for="q-input-${q.key}">
+                        <span class="q-num">Q${q.num}.</span>${escapeHtml(q.label)}${q.optional ? '' : '<span class="q-req" aria-hidden="true">*</span>'}
+                      </label>
+                      <div class="q-tags">${tags.join('')}</div>
+                    </div>
+                    <p class="q-help">${escapeHtml(q.help)}</p>
+                    ${renderQuestionControl(q)}
+                  </div>`;
+              }).join('')}
+            </div>
+          `}
+
+          ${extraFields.length > 0 ? `
+            <div class="sku-extra-box">
+              <h3>Additional Gate Requirements for ${escapeHtml(selectedSku.name)} (${escapeHtml(selectedSku.sku)})</h3>
+              <p style="margin:0 0 14px 0;font-size:0.88rem;color:var(--text-muted);">Mandatory package-specific fields verified prior to PDF sealing:</p>
+              <div class="question-list">
+                ${extraFields.map(fieldKey => {
+                  const fVal = appState.skuExtraValues[fieldKey] || '';
+                  return `
+                    <div class="q-item ${fVal.trim() ? 'answered' : ''}">
+                      <label class="q-label" for="extra-${fieldKey}" style="margin-bottom:8px;">${escapeHtml(humanizeKey(fieldKey))} <span class="q-req">*</span></label>
+                      <input id="extra-${fieldKey}" type="${fieldKey.includes('date') ? 'date' : fieldKey.includes('pct') || fieldKey.includes('count') ? 'number' : 'text'}" data-extra-key="${fieldKey}" value="${escapeHtml(fVal)}" placeholder="Enter ${escapeHtml(humanizeKey(fieldKey).toLowerCase())}..." />
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${!appState.showAllSteps ? `
+            <div class="section-footer">
+              <div>${idx > 0 ? `<button type="button" class="btn btn-secondary" data-nav-step="${idx - 1}">← Previous Section</button>` : '<span></span>'}</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                ${idx < SECTIONS.length - 1
+                  ? `<button type="button" class="btn btn-primary" data-nav-step="${idx + 1}">Next: ${escapeHtml(SECTIONS[idx + 1].title)} →</button>`
+                  : (IS_EMBED
+                      ? `<button type="button" class="btn btn-success" id="btn-save-return-embed">Save &amp; Return to Onboarding →</button>`
+                      : `<button type="button" class="btn btn-success" id="btn-finish-review">Review &amp; Finish</button>`)
+                }
+              </div>
+            </div>
+          ` : ''}
+        </section>`;
+    }
+
+    function renderSections() {
+      const host = document.getElementById('sections-container');
+      host.innerHTML = appState.showAllSteps
+        ? SECTIONS.map((sec, idx) => renderSectionHtml(sec, idx)).join('')
+        : renderSectionHtml(SECTIONS[appState.currentStep], appState.currentStep);
+      bindSectionEvents();
+    }
+
+    function bindSectionEvents() {
+      const host = document.getElementById('sections-container');
+      host.querySelectorAll('[data-key]').forEach(el => {
+        const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(evt, (e) => {
+          const k = e.target.getAttribute('data-key');
+          appState.values[k] = e.target.value;
+          appState.sources[k] = 'manual';
+          if (k === 'domain') {
+            document.getElementById('quick-domain').value = e.target.value;
+            renderTelemetryCards(e.target.value);
+          }
+          if (k === 'selected_sku') renderSections();
+          const rangeEl = host.querySelector(`[data-range-key="${k}"]`);
+          if (rangeEl && e.target.value !== '') rangeEl.value = e.target.value;
+          updateProgressUI();
+          saveState();
+        });
+      });
+
+      host.querySelectorAll('[data-range-key]').forEach(el => {
+        el.addEventListener('input', (e) => {
+          const k = e.target.getAttribute('data-range-key');
+          appState.values[k] = e.target.value;
+          appState.sources[k] = 'manual';
+          const numEl = host.querySelector(`[data-key="${k}"]`);
+          if (numEl) numEl.value = e.target.value;
+          updateProgressUI();
+          saveState();
+        });
+      });
+
+      host.querySelectorAll('[data-pct-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-pct-key');
+          appState.values[k] = btn.getAttribute('data-pct-val');
+          appState.sources[k] = 'manual';
+          renderSections();
+          updateProgressUI();
+          saveState();
+        });
+      });
+
+      host.querySelectorAll('[data-choice-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-choice-key');
+          appState.values[k] = btn.getAttribute('data-choice-val');
+          appState.sources[k] = 'manual';
+          renderSections();
+          updateProgressUI();
+          saveState();
+        });
+      });
+
+      host.querySelectorAll('[data-extra-key]').forEach(el => {
+        el.addEventListener('input', (e) => {
+          appState.skuExtraValues[e.target.getAttribute('data-extra-key')] = e.target.value;
+          saveState();
+        });
+      });
+
+      const cert = document.getElementById('certify-checkbox');
+      if (cert) {
+        cert.addEventListener('change', (e) => {
+          appState.certified = e.target.checked;
+          if (!appState.values.attestation_date) appState.values.attestation_date = new Date().toISOString().slice(0, 10);
+          updateProgressUI();
+          saveState();
+        });
+      }
+
+      host.querySelectorAll('[data-nav-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.currentStep = Number(btn.getAttribute('data-nav-step'));
+          renderSections();
+          renderStepNav();
+          window.scrollTo({ top: 140, behavior: 'smooth' });
+        });
+      });
+
+      host.querySelectorAll('[data-clear-filter]').forEach(btn => btn.addEventListener('click', () => setFilter('all')));
+
+      const finishBtn = document.getElementById('btn-finish-review');
+      if (finishBtn) finishBtn.addEventListener('click', openReviewModal);
+
+      const embedSaveBtn = document.getElementById('btn-save-return-embed');
+      if (embedSaveBtn) embedSaveBtn.addEventListener('click', saveAndReturnToParent);
+    }
+
+    function updateProgressUI() {
+      const { answered, total, flagged } = countAnswered();
+      const pct = Math.round((answered / total) * 100);
+      document.getElementById('progress-label').textContent = `Progress: ${answered} of ${total} questions answered (${pct}%)`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('progress-bar-role').setAttribute('aria-valuenow', String(answered));
+
+      const pill = document.getElementById('overall-status-pill');
+      if (answered === total) {
+        pill.textContent = flagged > 0 ? `Complete (${flagged} flagged)` : 'Ready to Submit (50/50)';
+        pill.className = 'status-pill ready';
+      } else {
+        pill.textContent = `${answered} of ${total} answered`;
+        pill.className = 'status-pill pending';
+      }
+
+      document.getElementById('filter-flagged').textContent = flagged > 0 ? `Needs Attention (${flagged})` : 'Needs Attention';
+      document.getElementById('filter-unanswered').textContent = `Unanswered Only (${total - answered})`;
+      renderStepNav();
+    }
+
+    function renderAll() {
+      renderAgreementGate();
+      renderSections();
+      updateProgressUI();
+    }
+
+    function setFilter(f) {
+      appState.filter = f;
+      ['all', 'unanswered', 'flagged'].forEach(name => {
+        document.getElementById(`filter-${name}`).setAttribute('aria-pressed', String(name === f));
+      });
+      renderSections();
+    }
+
+    function setFontSize(size) {
+      appState.fontSize = size;
+      document.body.classList.remove('font-lg', 'font-xl');
+      if (size === 'lg') document.body.classList.add('font-lg');
+      if (size === 'xl') document.body.classList.add('font-xl');
+      ['std', 'lg', 'xl'].forEach(s => {
+        document.getElementById(`btn-font-${s}`).setAttribute('aria-pressed', String(s === size));
+      });
+      saveState();
+    }
+
+    function buildExportPayload() {
+      const skuObj = getSelectedSkuObj();
+      const flatAttestation = { ...appState.values, ...appState.skuExtraValues };
+      return {
+        schema: 'burn1.evidence.v1',
+        exported_at: new Date().toISOString(),
+        agreed_terms: appState.agreedTerms,
+        newsletter_opt_in: appState.newsletterOptIn,
+        intake_mode: appState.mode,
+        sku: skuObj.sku,
+        product_name: skuObj.name,
+        domain: appState.values.domain || '',
+        organization: appState.values.company_name || '',
+        primary_sector: appState.values.primary_sector || '',
+        risk_officer_email: appState.values.risk_officer_email || '',
+        certified: appState.certified,
+        completion: countAnswered(),
+        responses: { ...appState.values },
+        sku_specific_fields: { ...appState.skuExtraValues },
+        attestation: flatAttestation,
+        live_scan: appState.liveScanData
+      };
+    }
+
+    function notifyParent(type) {
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type, payload: buildExportPayload() }, '*');
+        } catch (e) {}
+      }
+    }
+
+    function saveAndReturnToParent() {
+      saveState();
+      notifyParent('BURN1_QUESTIONNAIRE_SAVED');
+      showToast('Questionnaire saved to your onboarding dossier.');
+    }
+
+    function triggerDownload(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    function exportJson() {
+      const payload = buildExportPayload();
+      const dom = (payload.domain || 'client').replace(/[^a-z0-9.-]/gi, '_');
+      triggerDownload(JSON.stringify(payload, null, 2), `BURN1_Questionnaire_${payload.sku}_${dom}.json`, 'application/json');
+      showToast('Exported questionnaire JSON.');
+    }
+
+    function exportCsv(blankTemplate = false) {
+      const rows = [['Question #', 'Field Key', 'Section', 'Question', 'Answer']];
+      ALL_QUESTIONS.forEach(q => {
+        rows.push([`Q${q.num}`, q.key, SECTIONS[q.sectionIndex].title, q.label, blankTemplate ? '' : (appState.values[q.key] || '')]);
+      });
+      const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+      triggerDownload(csv, blankTemplate ? 'BURN1_50Q_Blank_Template.csv' : `BURN1_Questionnaire_${getSelectedSkuObj().sku}.csv`, 'text/csv');
+    }
+
+    function downloadSampleJsonTemplate() {
+      const sampleResponses = {};
+      ALL_QUESTIONS.forEach(q => { sampleResponses[q.key] = q.sample || ''; });
+      triggerDownload(JSON.stringify({ schema: 'burn1.evidence.v1', sku: 'B1-COR-03', domain: 'yourcompany.com', certified: true, responses: sampleResponses }, null, 2), 'BURN1_50Q_Sample_Import.json', 'application/json');
+    }
+
+    function openReviewModal() {
+      const body = document.getElementById('review-modal-body');
+      const { answered, total, flagged } = countAnswered();
+      const skuObj = getSelectedSkuObj();
+
+      body.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding:14px;background:var(--surface-subtle);border-radius:10px;">
+          <div><strong>Package:</strong> ${escapeHtml(skuObj.sku)} — ${escapeHtml(skuObj.name)}</div>
+          <div><strong>Completed:</strong> ${answered} / ${total}</div>
+          <div><strong>Flagged:</strong> ${flagged}</div>
+          <div><strong>Signed &amp; Certified:</strong> ${appState.certified ? 'Yes' : 'Not yet'}</div>
+        </div>
+        <table class="review-table">
+          <thead><tr><th style="width:60px;">#</th><th>Question</th><th>Response</th><th style="width:90px;">Action</th></tr></thead>
+          <tbody>
+            ${ALL_QUESTIONS.map(q => {
+              const ans = appState.values[q.key];
+              const ok = isQuestionAnswered(q);
+              const flag = isQuestionFlagged(q);
+              return `<tr><td><strong>Q${q.num}</strong></td><td>${escapeHtml(q.label)}</td><td style="${!ok ? 'color:#b91c1c;font-weight:700;' : flag ? 'color:#92400e;font-weight:700;' : ''}">${ok ? escapeHtml(ans) : 'Unanswered'}</td><td><button type="button" class="chip-btn" data-jump-step="${q.sectionIndex}" data-jump-key="${q.key}">Edit</button></td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+
+      body.querySelectorAll('[data-jump-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const stepIdx = Number(btn.getAttribute('data-jump-step'));
+          const key = btn.getAttribute('data-jump-key');
+          closeReviewModal();
+          appState.currentStep = stepIdx;
+          setFilter('all');
+          renderStepNav();
+          setTimeout(() => {
+            const card = document.getElementById(`q-card-${key}`);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 60);
+        });
+      });
+
+      document.getElementById('review-modal').classList.add('open');
+    }
+
+    function closeReviewModal() { document.getElementById('review-modal').classList.remove('open'); }
+
+    // Wire Step 0 Agreement Controls
+    const reqChk = document.getElementById('agree-all-required');
+    const newsChk = document.getElementById('agree-newsletter');
+    const startBtn = document.getElementById('btn-start-questionnaire');
+    const agreeMsg = document.getElementById('agree-helper-msg');
+
+    function refreshAgreeButton() {
+      const ok = reqChk.checked;
+      startBtn.disabled = !ok;
+      startBtn.classList.toggle('btn-disabled', !ok);
+      agreeMsg.textContent = ok
+        ? 'Authorization confirmed — click to open Steps 1–6.'
+        : 'Check the required agreement box above to unlock Steps 1–6.';
+      agreeMsg.style.color = ok ? 'var(--success-text)' : 'var(--warn-text)';
+    }
+
+    reqChk.addEventListener('change', refreshAgreeButton);
+    newsChk.addEventListener('change', () => { appState.newsletterOptIn = newsChk.checked; saveState(); });
+    startBtn.addEventListener('click', () => {
+      if (!reqChk.checked) return;
+      appState.agreedTerms = true;
+      appState.newsletterOptIn = newsChk.checked;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Wire Workspace Listeners
+    document.getElementById('mode-prefill').addEventListener('click', () => setMode('prefill'));
+    document.getElementById('mode-manual').addEventListener('click', () => setMode('manual'));
+    document.getElementById('mode-upload').addEventListener('click', () => setMode('upload'));
+    document.getElementById('btn-run-prefill').addEventListener('click', () => runPlane1Prefill(false));
+    document.getElementById('btn-prefill-all-sample').addEventListener('click', prefillFullSample);
+
+    const fileInput = document.getElementById('file-upload-input');
+    fileInput.addEventListener('change', (e) => { if (e.target.files?.[0]) handleUploadedFile(e.target.files[0]); e.target.value = ''; });
+    const dropZone = document.getElementById('panel-upload');
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); if (e.dataTransfer.files?.[0]) handleUploadedFile(e.dataTransfer.files[0]); });
+
+    document.getElementById('btn-download-csv-tpl').addEventListener('click', () => exportCsv(true));
+    document.getElementById('btn-download-json-tpl').addEventListener('click', downloadSampleJsonTemplate);
+    document.getElementById('filter-all').addEventListener('click', () => setFilter('all'));
+    document.getElementById('filter-unanswered').addEventListener('click', () => setFilter('unanswered'));
+    document.getElementById('filter-flagged').addEventListener('click', () => setFilter('flagged'));
+    document.getElementById('btn-font-std').addEventListener('click', () => setFontSize('std'));
+    document.getElementById('btn-font-lg').addEventListener('click', () => setFontSize('lg'));
+    document.getElementById('btn-font-xl').addEventListener('click', () => setFontSize('xl'));
+
+    document.getElementById('btn-contrast').addEventListener('click', () => {
+      appState.highContrast = !appState.highContrast;
+      document.body.classList.toggle('high-contrast', appState.highContrast);
+      document.getElementById('btn-contrast').setAttribute('aria-pressed', String(appState.highContrast));
+      saveState();
+    });
+    document.getElementById('btn-view-all').addEventListener('click', () => {
+      appState.showAllSteps = !appState.showAllSteps;
+      document.getElementById('btn-view-all').setAttribute('aria-pressed', String(appState.showAllSteps));
+      renderAll();
+    });
+
+    document.getElementById('btn-open-review').addEventListener('click', openReviewModal);
+    document.getElementById('btn-close-review').addEventListener('click', closeReviewModal);
+    document.getElementById('btn-export-json').addEventListener('click', exportJson);
+    document.getElementById('btn-export-csv').addEventListener('click', () => exportCsv(false));
+    document.getElementById('btn-modal-json').addEventListener('click', exportJson);
+    document.getElementById('btn-modal-csv').addEventListener('click', () => exportCsv(false));
+    document.getElementById('btn-modal-save-parent').addEventListener('click', saveAndReturnToParent);
+    document.getElementById('btn-print-summary').addEventListener('click', () => window.print());
+
+    document.getElementById('btn-reset-form').addEventListener('click', () => { document.getElementById('reset-modal').classList.add('open'); });
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => { document.getElementById('reset-modal').classList.remove('open'); });
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      appState.values = { selected_sku: appState.values.selected_sku || 'B1-COR-03' };
+      appState.sources = {};
+      appState.skuExtraValues = {};
+      appState.certified = false;
+      appState.liveScanData = null;
+      appState.currentStep = 0;
+      document.getElementById('quick-domain').value = '';
+      document.getElementById('reset-modal').classList.remove('open');
+      setMode('manual');
+      renderAll();
+      saveState();
+      showToast('All answers cleared.');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeReviewModal();
+        document.getElementById('reset-modal').classList.remove('open');
+      }
+    });
+
+    // Listen for parent onboarding context messages (non-empty user values only)
+    window.addEventListener('message', (event) => {
+      const msg = event && event.data;
+      if (!msg || msg.type !== 'BURN1_PREFILL_CONTEXT') return;
+      const ctx = msg.context || {};
+      if (ctx.domain) {
+        appState.values.domain = ctx.domain;
+        document.getElementById('quick-domain').value = ctx.domain;
+      }
+      if (ctx.company_name) appState.values.company_name = ctx.company_name;
+      if (ctx.primary_sector) appState.values.primary_sector = ctx.primary_sector;
+      if (ctx.risk_officer_email) appState.values.risk_officer_email = ctx.risk_officer_email;
+      if (ctx.sku) appState.values.selected_sku = ctx.sku;
+      saveState();
+      renderAll();
+    });
+
+    // Initialize Clean & Blank
+    loadSavedState();
+    if (IS_DEMO) document.getElementById('btn-prefill-all-sample').classList.remove('hidden-pane');
+    if (IS_EMBED) document.getElementById('btn-modal-save-parent').classList.remove('hidden-pane');
+
+    reqChk.checked = Boolean(appState.agreedTerms);
+    newsChk.checked = Boolean(appState.newsletterOptIn);
+    refreshAgreeButton();
+    setFontSize(appState.fontSize || 'lg');
+    if (appState.highContrast) {
+      document.body.classList.add('high-contrast');
+      document.getElementById('btn-contrast').setAttribute('aria-pressed', 'true');
+    }
+    if (appState.showAllSteps) document.getElementById('btn-view-all').setAttribute('aria-pressed', 'true');
+    document.getElementById('quick-domain').value = appState.values.domain || '';
+    renderTelemetryCards(appState.values.domain || '');
+    setMode(appState.mode || 'prefill');
+    renderAll();
+  </script>
+</body>
+</html>

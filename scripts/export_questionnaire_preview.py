@@ -326,17 +326,10 @@ def build_printable_2p_pdf_html() -> str:
 
 
 def main():
-    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-    sample_scan = {
-        "edge": "Vercel Edge (216.198.79.1)",
-        "mail": "Titan Email (Hostinger)",
-        "tls": "TLSv1.3",
-        "hsts": "ON",
-        "spf": "Present",
-        "dmarc": "missing",
-        "score": 80,
-    }
-    html_interactive = build_standalone_interactive_html(catalog, sample_scan)
+    mod_path = BASE_DIR / "questionnaire-module.html"
+    if not mod_path.exists():
+        raise FileNotFoundError(f"Canonical questionnaire module not found: {mod_path}")
+    html_interactive = mod_path.read_text(encoding="utf-8")
     pdf_html = build_printable_2p_pdf_html()
 
     targets = [

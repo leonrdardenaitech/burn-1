@@ -489,7 +489,23 @@
                         </select>
                     </div>
 
-                    <div id="burn1-prefill-questionnaire-mount"></div>
+                    <div class="p-6 rounded-2xl border-2 border-[#3B1259] bg-[#F7F3FB] space-y-4 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono font-bold uppercase tracking-widest text-[#522d8a]">Accessible 6-Section Intake Module</div>
+                                <h3 class="text-xl font-black text-[#2A081C]">Step-by-Step Cyber Insurance Questionnaire</h3>
+                            </div>
+                            <span id="onboarding-q-pill" class="px-3 py-1 rounded-full text-xs font-mono font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+                                0 of 50 answered
+                            </span>
+                        </div>
+                        <p class="text-base text-slate-700 font-medium leading-relaxed">
+                            Opens a clean, large-print step-by-step pop-up starting with quick agreement check-links, followed by 6 plain-English sections with Smart Domain Pre-Fill, manual selection, or file import.
+                        </p>
+                        <button type="button" onclick="openQuestionnairePopup()" class="w-full py-4 px-6 bg-[#5b21b6] hover:bg-[#4c1d95] text-white font-black uppercase tracking-wider rounded-xl text-lg shadow-lg transition-all cursor-pointer">
+                            Open Step-by-Step Questionnaire Pop-Up &rarr;
+                        </button>
+                    </div>
 
                     <button onclick="collapseAndNext(5, 6)" class="mt-4 px-8 py-5 bg-[#2A081C] hover:bg-[#522d8a] text-white font-black uppercase tracking-wider rounded-xl text-xl w-full transition-all shadow-md">
                         Confirm Framework →
@@ -968,24 +984,26 @@
         }
         async function completeSealIssuance() {
             const status = document.getElementById('step9-seal-status');
-            const domain = (document.getElementById('form-domain')?.value || '').trim().toLowerCase();
-            const company = (document.getElementById('form-company')?.value || domain || 'Enterprise Client').trim();
-            const email = (document.getElementById('form-email')?.value || '').trim();
-            const sector = (document.getElementById('form-sector')?.value || document.getElementById('step5-industry-select')?.value || 'Technology');
-            const gateStatus = window.Burn1PrefillQuestionnaire ? window.Burn1PrefillQuestionnaire.getGateStatus() : { complete: false, missing: ['attestation'] };
-            const attestation = window.Burn1PrefillQuestionnaire ? window.Burn1PrefillQuestionnaire.getAttestation() : {};
+            const qPayload = orderState.questionnairePayload;
+            const resp = (qPayload && qPayload.responses) || {};
+            const domain = (resp.domain || document.getElementById('form-domain')?.value || '').trim().toLowerCase();
+            const company = (resp.company_name || document.getElementById('form-company')?.value || domain || 'Enterprise Client').trim();
+            const email = (resp.risk_officer_email || document.getElementById('form-email')?.value || '').trim();
+            const sector = (resp.primary_sector || document.getElementById('form-sector')?.value || document.getElementById('step5-industry-select')?.value || 'Technology');
+            const attestation = (qPayload && qPayload.attestation) ? qPayload.attestation : {};
+            const agreedTerms = Boolean(qPayload && qPayload.agreed_terms);
 
             if (!domain) {
-                showNotice("Enter your primary domain in Step 2 before issuing a seal.");
+                showNotice("Enter your domain in Step 2 or inside the Step 5 Questionnaire Pop-Up.");
                 return;
             }
-            if (!gateStatus.complete) {
+            if (!agreedTerms || !attestation.mfa_coverage_pct || !attestation.edr_coverage_pct || !attestation.immutable_backup_policy || !attestation.ttx_date || !attestation.baa_registry_pct) {
                 if (status) {
-                    status.textContent = `NON_CONV_INCOMPLETE — Missing questionnaire fields: ${gateStatus.missing.join(', ')}`;
+                    status.textContent = "NON_CONV_INCOMPLETE — Open the Step 5 Questionnaire Pop-Up to confirm agreement and required controls.";
                     status.className = "font-mono text-sm text-amber-600 font-black mb-6 uppercase tracking-wider";
                 }
-                showNotice("Complete Step 5 Pre-Filled Questionnaire before sealing.");
-                collapseAndNext(9, 5);
+                showNotice("Please complete the Step-by-Step Questionnaire Pop-Up before sealing.");
+                openQuestionnairePopup();
                 return;
             }
 
@@ -999,11 +1017,12 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        sku: orderState.sku || 'B1-COR-03',
+                        sku: orderState.sku || (qPayload && qPayload.sku) || 'B1-COR-03',
                         domain,
                         company_name: company,
                         primary_sector: sector,
                         contact_email: email,
+                        newsletter_opt_in: Boolean(qPayload && qPayload.newsletter_opt_in),
                         attestation,
                         send_email: !!email
                     })
@@ -1030,6 +1049,82 @@
             }
         }
 
+        function openQuestionnairePopup() {
+            const modal = document.getElementById('questionnaire-popup-modal');
+            const frame = document.getElementById('questionnaire-popup-frame');
+            if (!modal || !frame) return;
+            if (!frame.getAttribute('src')) {
+                frame.setAttribute('src', 'questionnaire-module.html?embed=1');
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            const sendCtx = () => {
+                try {
+                    const ctx = {
+                        domain: (document.getElementById('form-domain')?.value || '').trim(),
+                        company_name: (document.getElementById('form-company')?.value || '').trim(),
+                        risk_officer_email: (document.getElementById('form-email')?.value || '').trim(),
+                        primary_sector: (document.getElementById('form-sector')?.value || '').trim(),
+                        sku: orderState.sku || ''
+                    };
+                    if (ctx.domain || ctx.company_name || ctx.risk_officer_email || ctx.sku) {
+                        frame.contentWindow.postMessage({ type: 'BURN1_PREFILL_CONTEXT', context: ctx }, '*');
+                    }
+                } catch (e) {}
+            };
+            frame.addEventListener('load', sendCtx, { once: true });
+            setTimeout(sendCtx, 250);
+        }
+
+        function closeQuestionnairePopup() {
+            const modal = document.getElementById('questionnaire-popup-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function requestPopupSaveAndClose() {
+            const frame = document.getElementById('questionnaire-popup-frame');
+            if (frame && frame.contentWindow) {
+                try {
+                    frame.contentWindow.postMessage({ type: 'BURN1_REQUEST_SAVE' }, '*');
+                } catch (e) {}
+            }
+            closeQuestionnairePopup();
+        }
+
+        window.addEventListener('message', (event) => {
+            const msg = event && event.data;
+            if (!msg || (msg.type !== 'BURN1_QUESTIONNAIRE_SAVED' && msg.type !== 'BURN1_QUESTIONNAIRE_PROGRESS')) return;
+            const payload = msg.payload || {};
+            orderState.questionnairePayload = payload;
+            const resp = payload.responses || {};
+            if (resp.domain && document.getElementById('form-domain') && !document.getElementById('form-domain').value.trim()) {
+                document.getElementById('form-domain').value = resp.domain;
+            }
+            if (resp.company_name && document.getElementById('form-company') && !document.getElementById('form-company').value.trim()) {
+                document.getElementById('form-company').value = resp.company_name;
+            }
+            if (resp.risk_officer_email && document.getElementById('form-email') && !document.getElementById('form-email').value.trim()) {
+                document.getElementById('form-email').value = resp.risk_officer_email;
+            }
+            if (payload.sku) orderState.sku = payload.sku;
+            const pill = document.getElementById('onboarding-q-pill');
+            if (pill && payload.completion) {
+                const { answered, total } = payload.completion;
+                pill.textContent = `${answered} of ${total} answered`;
+                if (answered === total && payload.agreed_terms) {
+                    pill.className = 'px-3 py-1 rounded-full text-xs font-mono font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300';
+                    markStepComplete(5, true);
+                }
+            }
+            updateLiveOrder();
+            if (msg.type === 'BURN1_QUESTIONNAIRE_SAVED') {
+                closeQuestionnairePopup();
+                showNotice('Step-by-Step Questionnaire saved to your onboarding binder!');
+            }
+        });
+
         window.addEventListener('DOMContentLoaded', () => {
             const v1 = document.getElementById('step1-biometric-video');
             const icon = document.getElementById('step1-play-icon');
@@ -1053,9 +1148,27 @@
             }
         });
     </script>
+
+    <!-- Full-Viewport Step-by-Step Questionnaire Pop-Up Modal -->
+    <div id="questionnaire-popup-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-2 sm:p-5" role="dialog" aria-modal="true" aria-label="BURN-1 Step-by-Step Cyber Insurance Questionnaire">
+        <div class="w-full max-w-6xl h-[92vh] bg-white rounded-2xl border-2 border-[#3B1259] shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-5 py-3 bg-[#240E35] text-white flex items-center justify-between gap-3 border-b-2 border-purple-500">
+                <div>
+                    <div class="text-[11px] font-mono uppercase tracking-widest text-purple-200">BURN-1 ACCESSIBLE INTAKE MODULE</div>
+                    <div class="text-base sm:text-lg font-black">Step-by-Step Underwriting Questionnaire (6 Sections)</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeQuestionnairePopup()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">
+                        Close &amp; Return &times;
+                    </button>
+                </div>
+            </div>
+            <iframe id="questionnaire-popup-frame" class="w-full flex-1 border-0 bg-[#f6f7fb]" title="BURN-1 Step-by-Step Cyber Insurance Questionnaire"></iframe>
+        </div>
+    </div>
+
   <script src="js/burn1_cosmo_sso_bridge.js"></script>
   <script src="js/universal-bot-controller.js"></script>
-  <script src="js/burn1-prefill-questionnaire.js"></script>
     <script src="/assets/burn1_onboarding_modal.js"></script>
 </body>
 </html>
