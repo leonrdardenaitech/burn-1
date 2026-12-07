@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BURN-1 Systems — Free Surface Preview ({{ domain }})</title>
+  <style>
+    @page { size: letter; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1e1b2e; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pdf-page { width: 8.5in; height: 11in; overflow: hidden; display: flex; flex-direction: column; }
+    .banner { background: #240E35; color: #fff; padding: 0.35in 0.45in; border-bottom: 3px solid #C084FC; }
+    .body { padding: 0.35in 0.45in; flex: 1; }
+    table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 12px 0; }
+    th { background: #240E35; color: #fff; padding: 6px 8px; text-align: left; }
+    td { padding: 7px 8px; border: 1px solid #E2D9F3; }
+    .ftr { margin-top: auto; height: 0.4in; background: #F7F3FB; padding: 0 0.45in; display: flex; justify-content: space-between; align-items: center; font-size: 7.5pt; color: #4C1D95; }
+  </style>
+</head>
+<body>
+  <section class="pdf-page">
+    <div class="banner">
+      <div style="font-size:8pt;letter-spacing:0.12em;color:#E9D8FD;">BURN-1 SYSTEMS // OUTSIDE-IN SURFACE PREVIEW (B1-COR-01)</div>
+      <h1 style="margin:4px 0;font-size:20pt;">PERIMETER EXPOSURE PREVIEW: {{ domain|upper }}</h1>
+      <div style="font-size:9pt;color:#DDD6FE;">Requested by {{ contact_email }} &bull; Scanned: {{ scan.scanned_at_utc }}</div>
+    </div>
+    <div class="body">
+      <p style="font-size:9.5pt;">Observed Perimeter Score: <strong>{{ scan.observed_perimeter_score }} / 100</strong>. Detailed remediation steps and carrier alignment matrices unlock in the Core Evidence Binder (B1-COR-03).</p>
+      <table>
+        <thead><tr><th>Check Criterion</th><th>Observed State</th></tr></thead>
+        <tbody>
+          {% for chk in scan.observed_checks %}
+          <tr><td><strong>{{ chk.check }}</strong></td><td>{{ 'PASS / VERIFIED' if chk.passed else 'GAP DETECTED — UPGRADE FOR POA&M' }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p style="font-size:8.2pt;color:#475569;">Unsealed preview generated via Agentless Perimeter Telemetry. See https://www.burn-1.com/terms.html.</p>
+    </div>
+    <div class="ftr"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 1 of 1</span></div>
+  </section>
+</body>
+</html>

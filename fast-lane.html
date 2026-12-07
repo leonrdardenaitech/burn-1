@@ -750,13 +750,19 @@
     }
 
     function lockMspOrder() {
-      const domains = document.getElementById('mspRangeSlider').value;
+      const domains = Number(document.getElementById('mspRangeSlider').value || 5);
+      let rate = 500;
+      if (domains >= 50) rate = 175;
+      else if (domains >= 25) rate = 250;
+      else if (domains >= 10) rate = 350;
+      const computedTotal = domains * rate;
+      const sku = domains >= 15 ? 'B1-WHS-05' : 'B1-WHS-04';
       if (window.universalPayEngine) {
         window.universalPayEngine.openUniversalPayModal({
-          coreSku: 'B1-WHL-01',
-          domain: 'msp-portfolio.burn-1.com',
+          coreSku: sku,
+          domain: document.getElementById('targetDomainInput').value || 'msp-portfolio.burn-1.com',
           companyName: `MSP Partner Fleet (${domains} Domains)`,
-          price: 500
+          price: computedTotal
         });
       } else {
         window.location.href = "https://www.paypal.com/ncp/payment/5R9U23V7S2J8S";

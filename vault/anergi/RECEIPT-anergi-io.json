@@ -1,25 +1,42 @@
 {
   "event": "burn1.deliverable.completed",
+  "architecture_version": "v11.0",
   "payment_status": "PAID_VERIFIED",
   "lifecycle_state": "APPROVED_SEALED",
-  "order_id": "ORD-ANERGI-REQ-e6fd3729",
-  "record_id": "REQ-e6fd3729",
-  "cert_id": "CERT-ANERGI-REQ-e6fd3729",
+  "order_id": "ORD-ANERGI-REQ-8f522a63",
+  "record_id": "REQ-8f522a63",
+  "cert_id": "CERT-ANERGI-REQ-8f522a63",
+  "seal_number": "#B1-SEAL-0001",
+  "sku": "B1-COR-03",
+  "expected_pages": 8,
+  "actual_pages": 8,
+  "page_gate_status": "PASS",
   "company_name": "Anergi Cybersecurity & IT Infrastructure",
   "client_domain": "anergi.io",
   "industry": "IT and Infrastructure",
-  "tier_selected": "B1-CORE-02",
-  "framework": "NIST_CSF_2.0",
+  "tier_selected": "B1-COR-03",
+  "framework": "NIST CSF 2.0",
+  "overall_score": 95.3,
+  "grade": "A",
+  "observed_perimeter_score": 80,
   "recipient_email": "leonrdarden@gmail.com",
-  "timestamp_utc": "2026-12-07T06:21:18.538544+00:00",
-  "sha256_seal": "a299892bd3de7ebacea51d3f4461bf1ee590af8ef384a522eafd6834b69df298",
+  "timestamp_utc": "2026-12-07T15:12:49.612108+00:00",
+  "sha256_seal": "36230f082fd083a0a6db80737f880b0f4d56acbe4a47fb5e5a3698f432407fd4",
+  "rescan_schedule": {
+    "schedule_id": "RSCN-67C2BFBFD7",
+    "scans_completed": 1,
+    "scans_remaining": 3,
+    "last_scan_date": "2026-12-07",
+    "next_rescan_date": "2027-03-07",
+    "lifecycle_state": "ACTIVE_INTERVAL"
+  },
   "deliverables": {
     "directory_card_url": "https://www.burn-1.com/cards/anergi.html",
     "vault_subdomain": "https://anergi.burn-1.com",
     "sealed_binder_pdf_url": "https://www.burn-1.com/vault/anergi/EBINDER-anergi-io-SEALED.pdf",
     "sealed_binder_html_url": "https://www.burn-1.com/vault/anergi/EBINDER-anergi-io-SEALED.html",
-    "online_digital_seal_url": "https://www.burn-1.com/vault/anergi/anergi-io-online-seal-v2.jpg?v=REQ-e6fd3729",
-    "document_digital_seal_url": "https://www.burn-1.com/vault/anergi/anergi-io-document-seal-v2.jpg?v=REQ-e6fd3729"
+    "online_digital_seal_url": "https://www.burn-1.com/vault/anergi/anergi-io-online-seal-v3.jpg?v=REQ-8f522a63",
+    "document_digital_seal_url": "https://www.burn-1.com/vault/anergi/anergi-io-document-seal-v3.jpg?v=REQ-8f522a63"
   },
-  "webhook_endpoint": "http://129.212.176.154/api/intake"
+  "webhook_endpoint": "http://129.212.176.154/api/deliverable/compile"
 }

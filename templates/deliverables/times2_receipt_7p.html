@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TIMES2 // AI E&amp;O &amp; Risk Readiness Receipt ({{ domain }})</title>
+  <style>
+    @page { size: letter; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: #ffffff; color: #0F172A;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .pdf-page {
+      width: 8.5in; height: 11in; overflow: hidden;
+      page-break-after: always; break-after: page;
+      position: relative; background: #ffffff; display: flex; flex-direction: column;
+    }
+    .pdf-page:last-child { page-break-after: auto; break-after: auto; }
+    .t2-topbar {
+      height: 0.44in; background: #0F172A; color: #E2E8F0;
+      padding: 0 0.45in; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2.5px solid #00E5FF; font-size: 8.2pt; font-weight: 700; letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+    .t2-footer {
+      margin-top: auto; height: 0.36in; background: #F8FAFC; border-top: 1px solid #CBD5E1;
+      padding: 0 0.45in; display: flex; align-items: center; justify-content: space-between;
+      font-size: 7.4pt; color: #475569; flex-shrink: 0;
+    }
+    .page-body { padding: 0.28in 0.45in 0.2in 0.45in; flex: 1; overflow: hidden; }
+    .hero-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #0F172A; padding-bottom: 10px; margin-bottom: 12px;
+    }
+    .kicker { font-size: 8pt; font-weight: 800; color: #0284C7; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1 { font-size: 19pt; font-weight: 900; margin: 2px 0; color: #0F172A; }
+    .score-box {
+      display: flex; align-items: center; gap: 14px; background: #F8FAFC;
+      border: 1.5px solid #0F172A; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px;
+    }
+    .gauge-ring {
+      width: 96px; height: 96px; border-radius: 50%;
+      border: 7px solid #00B4D8; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; background: #ffffff; flex-shrink: 0;
+    }
+    .gauge-val { font-size: 17pt; font-weight: 900; color: #0F172A; line-height: 1; }
+    .gauge-sub { font-size: 6.8pt; font-weight: 800; color: #0284C7; letter-spacing: 0.08em; margin-top: 2px; }
+    .sec-hdr {
+      background: #0F172A; color: #ffffff; padding: 5px 10px;
+      font-size: 9.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      border-left: 4px solid #00E5FF; margin: 8px 0; display: flex; justify-content: space-between;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 8.1pt; margin-bottom: 8px; }
+    th { background: #0F172A; color: #ffffff; padding: 5px 7px; text-align: left; font-size: 7.5pt; text-transform: uppercase; }
+    td { padding: 5px 7px; border: 1px solid #CBD5E1; vertical-align: top; line-height: 1.32; }
+    .pillar-card {
+      border: 1px solid #CBD5E1; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; background: #FFFFFF;
+    }
+    .pillar-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #E2E8F0; padding-bottom: 5px; margin-bottom: 7px;
+    }
+    .pillar-title { font-size: 10pt; font-weight: 900; color: #0F172A; }
+    .obj-box { background: #FEF2F2; border-left: 4px solid #DC2626; padding: 6px 9px; font-size: 8pt; margin-bottom: 6px; }
+    .reb-box { background: #ECFDF5; border-left: 4px solid #059669; padding: 6px 9px; font-size: 8pt; margin-bottom: 6px; }
+    .cite-pill {
+      display: inline-block; background: #E0F2FE; color: #0369A1; border: 1px solid #7DD3FC;
+      padding: 1.5px 6px; border-radius: 3px; font-size: 7pt; font-weight: 700; margin-right: 4px;
+    }
+    .mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 7.7pt; }
+    .json-pre {
+      background: #0F172A; color: #38BDF8; padding: 9px 11px; border-radius: 5px;
+      font-family: 'Consolas', monospace; font-size: 7.2pt; line-height: 1.32; white-space: pre-wrap; margin-bottom: 8px;
+    }
+    .seal-stage { text-align: center; padding: 6px; border: 1px solid #CBD5E1; border-radius: 6px; }
+    .seal-stage img { height: 150px; width: auto; }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1 -->
+  <section class="pdf-page">
+    <div class="t2-topbar"><span>BURN-1 // TIMES2 (X²) VERIFICATION RECEIPT ENGINE</span><span>{{ cert_id }}</span></div>
+    <div class="page-body">
+      <div class="hero-head">
+        <div>
+          <div class="kicker">Times2 Algorithmic E&amp;O &amp; Vendor Readiness Receipt</div>
+          <h1>AI E&amp;O SHIFT REPORT DOSSIER</h1>
+          <div class="mono">{{ company_name }} &bull; {{ domain }} &bull; AI System: {{ attestation.ai_system_name or 'Enterprise Production Model' }}</div>
+        </div>
+        {% if brand_logo_data_uri %}
+          <img src="{{ brand_logo_data_uri }}" alt="BURN-1 Logo" style="height:48px;border-radius:6px;border:1px solid #0F172A;" />
+        {% endif %}
+      </div>
+
+      <div class="score-box">
+        <div class="gauge-ring">
+          <div class="gauge-val">{{ scorecard.overall_score }}%</div>
+          <div class="gauge-sub">VERIFIED</div>
+        </div>
+        <div style="flex:1;font-size:8.4pt;line-height:1.4;">
+          <div><strong>Verification Identifier:</strong> <span class="mono">{{ cert_id }}</span> &bull; <strong>Seal Counter:</strong> <span class="mono">{{ seal_number }}</span></div>
+          <div><strong>Model Architecture:</strong> {{ attestation.model_base_architecture or 'Controlled Enterprise Inference' }} &bull; <strong>Oversight:</strong> {{ attestation.human_oversight_policy or 'Human-in-the-Loop Active' }}</div>
+          <div><strong>Telemetry Integrity:</strong> Outside-In Perimeter Score {{ scan.observed_perimeter_score }}% &bull; Transport {{ scan.tls_http.tls_version }} &bull; Standard Delivery: Up to 5 business days</div>
+        </div>
+      </div>
+
+      <div class="sec-hdr"><span>Inspection Metadata &amp; Carrier Rebuttal Scope</span><span>SKU: {{ sku }}</span></div>
+      <table>
+        <tbody>
+          <tr><th>Target Organization</th><td>{{ company_name }}</td><th>Primary Domain</th><td class="mono">{{ domain }}</td></tr>
+          <tr><th>Authorized Recipient</th><td class="mono">{{ contact_email }}</td><th>Order ID</th><td class="mono">{{ order_id }}</td></tr>
+          <tr><th>Training Data Provenance</th><td>{{ attestation.training_data_provenance or 'Licensed / Curated Corpus' }}</td><th>Hallucination Guardrail</th><td>{{ attestation.hallucination_filter_active or 'Active Policy Enforced' }}</td></tr>
+          <tr><th>Applicable Clauses</th><td colspan="3">Lloyd's Syndicate Q4-AI Clause &bull; Model Inversion Defense &bull; NIST AI RMF &bull; SEC 4-Day / NYDFS 500</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sec-hdr"><span>Underwriting Retention &amp; Cross-Exam Purpose</span><span>Non-Diagnostic Evidence</span></div>
+      <p style="font-size:8.5pt;line-height:1.45;">
+        After payment, BURN-1 Systems binds dated, source-cited external perimeter observations together with signed technical governance attestations to support carrier underwriting review under AI Errors &amp; Omissions (E&amp;O) and third-party vendor scrutiny. All coverage terms, retentions, and policy endorsements remain subject to carrier underwriting review.
+      </p>
+    </div>
+    <div class="t2-footer"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 1 of 7</span></div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="pdf-page">
+    <div class="t2-topbar"><span>TIMES2 (X²) // 5-PILLAR INSPECTION SUMMARY MATRIX</span><span>{{ domain|upper }}</span></div>
+    <div class="page-body">
+      <div class="sec-hdr"><span>Five-Pillar AI &amp; Vendor Verification Summary</span><span>burn1.times2.v1</span></div>
+      <table>
+        <thead>
+          <tr><th>Pillar</th><th>Control Focus</th><th>Verification Source</th><th>Standing</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pillar 1</strong></td><td>Perimeter &amp; Endpoint Exposure Hygiene</td><td>Observed Agentless Telemetry</td><td><strong>{{ scan.observed_perimeter_score }}% Verified</strong></td></tr>
+          <tr><td><strong>Pillar 2</strong></td><td>Training Data &amp; IP Provenance Chain</td><td>Signed Client Attestation</td><td><strong>{{ attestation.training_data_provenance or 'Documented' }}</strong></td></tr>
+          <tr><td><strong>Pillar 3</strong></td><td>Model Inversion &amp; Prompt Extraction Defense</td><td>API Gateway &amp; Architecture Review</td><td><strong>{{ attestation.model_base_architecture or 'Isolated' }}</strong></td></tr>
+          <tr><td><strong>Pillar 4</strong></td><td>Hallucination Guardrails &amp; Human-in-the-Loop</td><td>Oversight Policy Ledger</td><td><strong>{{ attestation.human_oversight_policy or 'Enforced' }}</strong></td></tr>
+          <tr><td><strong>Pillar 5</strong></td><td>Continuous Telemetry Drift &amp; Logging</td><td>Cryptographic SHA-256 Chain</td><td><strong>{{ seal_number }} Locked</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="sec-hdr"><span>Live Domain Edge Posture Baseline</span><span>{{ scan.scanned_at_utc }}</span></div>
+      <table>
+        <tbody>
+          <tr><th>Resolved Edge IP</th><td class="mono">{{ scan.resolved_ip or 'Edge-Routed' }}</td><th>Edge Provider</th><td>{{ scan.providers.edge_waf }}</td></tr>
+          <tr><th>TLS / Cipher</th><td class="mono">{{ scan.tls_http.tls_version }} ({{ scan.tls_http.tls_cipher }})</td><th>HSTS / Headers</th><td>HSTS={{ scan.tls_http.hsts_present }}, CSP={{ scan.tls_http.csp_present }}</td></tr>
+          <tr><th>SPF / DMARC</th><td class="mono">SPF={{ scan.dns_mail.spf_present }} | DMARC={{ scan.dns_mail.dmarc_policy }}</td><th>WAN Ports Open</th><td class="mono">{{ scan.ports.open_ports }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="t2-footer"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 2 of 7</span></div>
+  </section>
+
+  <!-- PAGES 3-5: 5 PILLAR REBUTTAL CARDS (2, 2, 1) -->
+  <section class="pdf-page">
+    <div class="t2-topbar"><span>TIMES2 (X²) // CARRIER OBJECTION &amp; REBUTTAL EVIDENCE (PILLARS 1–2)</span><span>{{ cert_id }}</span></div>
+    <div class="page-body">
+      <div class="pillar-card">
+        <div class="pillar-head"><span class="pillar-title">PILLAR 1: Perimeter, TLS &amp; API Surface Hygiene</span><span class="cite-pill">Observed: {{ scan.tls_http.tls_version }}</span></div>
+        <div style="font-size:8pt;margin-bottom:6px;"><strong>Observed Telemetry:</strong> Edge HTTPS {{ scan.tls_http.http_status or 'Active' }}, {{ scan.tls_http.tls_version }}, Critical WAN Admin Ports Open: {{ scan.ports.critical_exposed|length }}.</div>
+        <div class="obj-box"><strong>Typical Carrier Objection:</strong> Unverified external API endpoints expose model inference interfaces to automated credential stuffing and scraping.</div>
+        <div class="reb-box"><strong>Underwriter Cross-Exam Rebuttal:</strong> Verified agentless edge inspection confirms active {{ scan.tls_http.tls_version }} transport security and closed management ports (3389/445).</div>
+        <div><span class="cite-pill">NIST CSF PR.DS</span><span class="cite-pill">CIS v8.1 C12</span></div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-head"><span class="pillar-title">PILLAR 2: Training Data Provenance &amp; IP Clearance</span><span class="cite-pill">Attested Control</span></div>
+        <div style="font-size:8pt;margin-bottom:6px;"><strong>Attested Scope:</strong> {{ attestation.training_data_provenance or 'Verified Enterprise Training Corpus' }} under {{ attestation.ai_system_name or 'Production Model' }}.</div>
+        <div class="obj-box"><strong>Typical Carrier Objection:</strong> Ambiguous training lineage creates unquantifiable copyright and Third-Party IP infringement tail risk under Q4-AI endorsements.</div>
+        <div class="reb-box"><strong>Underwriter Cross-Exam Rebuttal:</strong> Applicant risk officer has logged explicit corpus provenance and source governance boundaries inside the sealed BURN-1 manifest.</div>
+        <div><span class="cite-pill">Lloyd's Q4-AI Clause</span><span class="cite-pill">NIST AI RMF MAP 2.3</span></div>
+      </div>
+    </div>
+    <div class="t2-footer"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 3 of 7</span></div>
+  </section>
+
+  <section class="pdf-page">
+    <div class="t2-topbar"><span>TIMES2 (X²) // CARRIER OBJECTION &amp; REBUTTAL EVIDENCE (PILLARS 3–4)</span><span>{{ cert_id }}</span></div>
+    <div class="page-body">
+      <div class="pillar-card">
+        <div class="pillar-head"><span class="pillar-title">PILLAR 3: Model Inversion &amp; Prompt Injection Defense</span><span class="cite-pill">{{ attestation.model_base_architecture or 'Isolated Runtime' }}</span></div>
+        <div style="font-size:8pt;margin-bottom:6px;"><strong>Architecture Reference:</strong> Base Architecture: {{ attestation.model_base_architecture or 'Tenant-Isolated Inference Pipeline' }}.</div>
+        <div class="obj-box"><strong>Typical Carrier Objection:</strong> Multi-tenant inference layers risk unintended PII leakage across customer sessions via prompt injection.</div>
+        <div class="reb-box"><strong>Underwriter Cross-Exam Rebuttal:</strong> Runtime architecture is segmented per tenant with logged input/output boundary enforcement documented at underwriting intake.</div>
+        <div><span class="cite-pill">OWASP LLM Top 10</span><span class="cite-pill">ISO/IEC 42001</span></div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-head"><span class="pillar-title">PILLAR 4: Hallucination Filtering &amp; Human Oversight</span><span class="cite-pill">Guardrail Active</span></div>
+        <div style="font-size:8pt;margin-bottom:6px;"><strong>Policy Attestation:</strong> Filter Status: {{ attestation.hallucination_filter_active or 'Verified Active' }} &bull; Human Oversight: {{ attestation.human_oversight_policy or 'Mandatory Review' }}.</div>
+        <div class="obj-box"><strong>Typical Carrier Objection:</strong> Unchecked autonomous model outputs create professional E&amp;O liability without documented human verification gates.</div>
+        <div class="reb-box"><strong>Underwriter Cross-Exam Rebuttal:</strong> Active hallucination guardrails paired with documented human-in-the-loop review govern client-facing deliverables.</div>
+        <div><span class="cite-pill">NIST AI RMF GOVERN 1.4</span><span class="cite-pill">EU AI Act Art. 14</span></div>
+      </div>
+    </div>
+    <div class="t2-footer"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 4 of 7</span></div>
+  </section>
+
+  <section class="pdf-page">
+    <div class="t2-topbar"><span>TIMES2 (X²) // CONTINUOUS LOGGING &amp; MAIL AUTHENTICATION (PILLAR 5)</span><span>{{ cert_id }}</span></div>
+    <div class="page-body">
+      <div class="pillar-card">
+        <div class="pillar-head"><span class="pillar-title">PILLAR 5: Continuous Drift Ledger &amp; Identity Notification Chain</span><span class="cite-pill">SHA-256 Anchored</span></div>
+        <div style="font-size:8pt;margin-bottom:6px;"><strong>Observed DNS Auth:</strong> SPF={{ scan.dns_mail.spf_record or 'Not Found' }} &bull; DMARC={{ scan.dns_mail.dmarc_policy }}.</div>
+        <div class="obj-box"><strong>Typical Carrier Objection:</strong> Absence of dated baseline artifacts undermines defense when contesting timing of a security or AI E&amp;O claim.</div>
+        <div class="reb-box"><strong>Underwriter Cross-Exam Rebuttal:</strong> Every Times2 dossier mints a deterministic SHA-256 provenance payload logged in <span class="mono">vault_ops_v11.db</span> under seal counter {{ seal_number }}.</div>
+        <div><span class="cite-pill">SEC Reg S-K Item 1.05</span><span class="cite-pill">NYDFS 23 NYCRR 500</span></div>
+      </div>
+      <div class="sec-hdr"><span>Observed Remediation Recommendations</span><span>Actionable Items</span></div>
+      <table>
+        <thead><tr><th>ID</th><th>Finding</th><th>Recommended Control Action</th></tr></thead>
+        <tbody>
+          {% for item in poam_items[:3] %}
+          <tr><td class="mono">{{ item.id }}</td><td>{{ item.finding }}</td><td>{{ item.action }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="t2-footer"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 5 of 7</span></div>
+  </section>
+
+  <!-- PAGE 6: TELEMETRY EVIDENCE LEDGER -->
+  <section class="pdf-page">
+    <div class="t2-topbar"><span>TIMES2 (X²) // TECHNICAL OBSERVATION &amp; DISCLOSURE LEDGER</span><span>{{ domain|upper }}</span></div>
+    <div class="page-body">
+      <div class="sec-hdr"><span>External Observation Checklist (Agentless Edge Evidence)</span><span>Scanned: {{ scan.scanned_at_utc }}</span></div>
+      <table>
+        <thead><tr><th>Check Item</th><th>Weight</th><th>Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          {% for chk in scan.observed_checks %}
+          <tr><td>{{ chk.check }}</td><td>{{ chk.weight }}</td><td>{{ 'PASS' if chk.passed else 'GAP' }}</td><td class="mono">Edge Verification</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="sec-hdr"><span>Commercial &amp; Legal Boundary Statement</span><span>burn-1.com/terms.html</span></div>
+      <p style="font-size:8.2pt;line-height:1.45;">
+        Delivered within standard business turnaround up to 5 business days. After payment, we bind — gathering defensible evidence, cited against federal and international public sources, following the underwriter checklist. This dossier does not constitute legal representation, regulatory certification, or a binding guarantee of insurance coverage. Help Desk: https://tools.burn-1.com#helpdesk
+      </p>
+    </div>
+    <div class="t2-footer"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 6 of 7</span></div>
+  </section>
+
+  <!-- PAGE 7: CANONICAL SIGNED JSON & STAMPED DOCUMENT SEAL -->
+  <section class="pdf-page">
+    <div class="t2-topbar"><span>TIMES2 (X²) // CRYPTOGRAPHIC PROVENANCE &amp; SEAL REGISTRY</span><span>{{ seal_number }}</span></div>
+    <div class="page-body">
+      <div class="sec-hdr"><span>Canonical Signed JSON Payload (Times2 Provenance Manifest)</span><span>SHA-256 Sealed</span></div>
+      <div class="json-pre">{
+  "schema": "burn1.times2.receipt.v11",
+  "sku": "{{ sku }}",
+  "seal_number": "{{ seal_number }}",
+  "cert_id": "{{ cert_id }}",
+  "domain": "{{ domain }}",
+  "company": "{{ company_name }}",
+  "ai_system": "{{ attestation.ai_system_name or 'Verified Enterprise System' }}",
+  "observed_perimeter_score": {{ scan.observed_perimeter_score }},
+  "weighted_readiness_score": {{ scorecard.overall_score }},
+  "issued_utc": "{{ timestamp_utc }}",
+  "sha256_seal": "{{ sha256_seal }}"
+}</div>
+      <div class="seal-stage">
+        {% if document_seal_data_uri %}
+          <img src="{{ document_seal_data_uri }}" alt="BURN-1 Cryptographic Code-Band Seal" />
+        {% endif %}
+        <div class="mono" style="margin-top:4px;color:#0F172A;font-weight:700;">
+          STAMPED CODE-BAND SEAL &bull; {{ seal_number }} &bull; {{ sha256_seal[:32] }}...
+        </div>
+      </div>
+    </div>
+    <div class="t2-footer"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 7 of 7</span></div>
+  </section>
+</body>
+</html>

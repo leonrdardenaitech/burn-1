@@ -307,21 +307,48 @@ timestamp: "{timestamp}"
             except Exception as hook_err:
                 print(f"[!] Cloud spreadsheet sync notice: {hook_err}")
 
-        # 5. Test Protocol Deliverable Routing
+        # 5. Live Compilation & Test Protocol Deliverable Routing
+        compile_result = None
+        attestations = data.get("attestation") or data.get("attested_telemetry") or {}
+        selected_sku = data.get("sku") or data.get("tier_selected") or data.get("packageTier") or "B1-COR-03"
+        should_compile = bool(data.get("compile_deliverable") or data.get("test_mode") or data.get("attestation"))
+        if should_compile and final_state == "APPROVED_SEALED":
+            try:
+                from burn1_deliverable_engine import compile_deliverable
+                compile_result = compile_deliverable(
+                    sku=selected_sku,
+                    domain=domain,
+                    customer_info={
+                        "company_name": company_name,
+                        "primary_sector": data.get("primary_sector") or data.get("framework", "Enterprise Technology"),
+                        "risk_officer_email": contact_email or "support@burn-1.com",
+                    },
+                    attestation_payload=attestations if isinstance(attestations, dict) else {},
+                    plus_skus=record.get("plus_add_ons", []),
+                    send_email=bool(data.get("send_email") or data.get("test_mode")),
+                    test_mode=bool(data.get("test_mode")),
+                )
+            except Exception as comp_err:
+                compile_result = {"status": "COMPILE_NOTICE", "message": str(comp_err)}
+
         test_deliverable_status = None
         test_email = os.environ.get("BURN1_TEST_EMAIL", "leonrdarden@gmail.com")
-        if payload.get("test_mode"):
-            _, test_deliverable_status = dispatch_resend_email(test_email, record)
+        if data.get("test_mode"):
+            if compile_result and compile_result.get("email_sent"):
+                test_deliverable_status = compile_result.get("email_status", "DISPATCHED")
+            else:
+                _, test_deliverable_status = dispatch_resend_email(test_email, record)
 
         return jsonify({
             "status": "SUCCESS",
-            "lifecycle_state": final_state,
-            "sha256_seal": sha256_seal,
+            "lifecycle_state": (compile_result or {}).get("lifecycle_state", final_state),
+            "sha256_seal": (compile_result or {}).get("sha256_seal", sha256_seal),
             "vault_subdomain": vault_subdomain,
-            "message": state_reason,
-            "record_id": record["id"],
+            "message": (compile_result or {}).get("message", state_reason),
+            "record_id": (compile_result or {}).get("record_id", record["id"]),
             "timestamp": timestamp,
-            "test_deliverable_email": test_email if payload.get("test_mode") else None,
+            "compile_result": compile_result,
+            "test_deliverable_email": test_email if data.get("test_mode") else None,
             "test_deliverable_status": test_deliverable_status
         }), 200
 
@@ -465,6 +492,64 @@ def cosmo_escalate():
             "message": "Escalated. Elleon will guide you from here.",
             "timestamp": timestamp
         }), 200
+    except Exception as e:
+        return jsonify({"status": "ERROR", "message": str(e)}), 500
+
+
+@app.route("/api/catalog/v11", methods=["GET"])
+def get_v11_catalog():
+    """Returns canonical 52-SKU v11 master catalog."""
+    catalog_path = Path(__file__).resolve().parent / "data" / "master_product_catalog.json"
+    if catalog_path.exists():
+        try:
+            return jsonify(json.loads(catalog_path.read_text(encoding="utf-8"))), 200
+        except Exception as e:
+            return jsonify({"status": "ERROR", "message": str(e)}), 500
+    return jsonify([]), 200
+
+
+@app.route("/api/scan/preview", methods=["POST"])
+def api_scan_preview():
+    """Plane 1: Runs fast non-intrusive outside-in perimeter telemetry for questionnaire pre-fill."""
+    try:
+        data = request.get_json(force=True) or {}
+        domain = (data.get("domain") or data.get("client_domain") or "").strip().lower()
+        if not domain:
+            return jsonify({"status": "ERROR", "message": "domain is required"}), 400
+        from burn1_perimeter_scanner import scan_domain
+        scan = scan_domain(domain)
+        return jsonify({"status": "SUCCESS", "scan": scan}), 200
+    except Exception as e:
+        return jsonify({"status": "ERROR", "message": str(e)}), 500
+
+
+@app.route("/api/deliverable/compile", methods=["POST"])
+def api_deliverable_compile():
+    """Compiles a v11 PDF deliverable enforcing NON_CONV_INCOMPLETE and Pre-Flight Page-Count Gate."""
+    try:
+        data = request.get_json(force=True) or {}
+        sku = (data.get("sku") or "B1-COR-03").strip()
+        domain = (data.get("domain") or data.get("client_domain") or "").strip().lower()
+        if not domain:
+            return jsonify({"status": "ERROR", "message": "domain is required"}), 400
+        from burn1_deliverable_engine import compile_deliverable
+        result = compile_deliverable(
+            sku=sku,
+            domain=domain,
+            customer_info={
+                "company_name": data.get("company_name") or data.get("entityName") or domain.split(".")[0].upper(),
+                "primary_sector": data.get("primary_sector") or data.get("sector") or "Enterprise Technology",
+                "risk_officer_email": data.get("contact_email") or data.get("risk_officer_email") or "",
+                "phone": data.get("phone", ""),
+                "framework": data.get("framework", ""),
+            },
+            attestation_payload=data.get("attestation") or {},
+            plus_skus=data.get("plus_skus") or [],
+            send_email=bool(data.get("send_email", False)),
+            test_mode=bool(data.get("test_mode", False)),
+        )
+        code = 200 if result.get("status") in ("SUCCESS", "NON_CONV_INCOMPLETE") else 400
+        return jsonify(result), code
     except Exception as e:
         return jsonify({"status": "ERROR", "message": str(e)}), 500
 

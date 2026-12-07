@@ -169,7 +169,9 @@
     }
 
     function calculatePricing() {
-        const pkg = PACKAGES.find(p => p.id === selectedPackageId) || PACKAGES[1];
+        const dyn = window.Burn1OnboardingSelection;
+        const activeId = (dyn && dyn.pkgId) || selectedPackageId;
+        const pkg = PACKAGES.find(p => p.id === activeId) || PACKAGES[1];
         const data = getStoredData();
         let discount = 0;
 
@@ -177,7 +179,8 @@
             discount = Math.min(250.00, data.credits * 5.0);
         }
 
-        const finalPrice = Math.max(0, pkg.basePrice - discount);
+        const base = (dyn && typeof dyn.amount === 'number' && dyn.amount > 0) ? dyn.amount : pkg.basePrice;
+        const finalPrice = Math.max(0, base - discount);
         return { pkg, discount, finalPrice };
     }
 

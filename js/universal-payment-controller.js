@@ -39,7 +39,12 @@ class UniversalPaymentController {
   }
 
   getProductBySku(sku) {
-    return this.catalog.find(p => p.sku === sku) || null;
+    if (!sku) return null;
+    const direct = this.catalog.find(p => p.sku === sku);
+    if (direct) return direct;
+    const byAlias = this.catalog.find(p => Array.isArray(p.legacy_aliases) && p.legacy_aliases.includes(sku));
+    if (byAlias) return byAlias;
+    return null;
   }
 
   getProductsByCategory(category) {
@@ -57,6 +62,9 @@ class UniversalPaymentController {
     this.activeCart.addons.forEach(add => {
       total += add.price;
     });
+    if (total <= 0 && this.activeCart.overridePrice > 0) {
+      total = this.activeCart.overridePrice;
+    }
     return total;
   }
 
@@ -96,7 +104,13 @@ class UniversalPaymentController {
    */
   openUniversalPayModal(options = {}) {
     if (options.coreSku) this.setCoreProduct(options.coreSku);
+    if (options.price && Number(options.price) > 0) {
+      this.activeCart.overridePrice = Number(options.price);
+    } else {
+      this.activeCart.overridePrice = null;
+    }
     if (options.domain) this.activeCart.clientDomain = options.domain;
+    if (options.companyName) this.activeCart.entityName = options.companyName;
 
     const modal = document.getElementById('b1UniversalPayModal');
     if (!modal) {
@@ -157,19 +171,38 @@ class UniversalPaymentController {
       orderId: 'ORD-' + Math.random().toString(36).substr(2, 9).toUpperCase(),
       domain: domain,
       email: email,
-      coreSku: this.activeCart.core ? this.activeCart.core.sku : 'B1-CORE-01',
+      coreSku: this.activeCart.core ? this.activeCart.core.sku : 'B1-COR-02',
       totalAmount: total,
       status: 'Awaiting_Payment'
     };
     localStorage.setItem('burn1_last_order', JSON.stringify(verifiedOrder));
 
-    // Route to verified merchant gate
+    // Persist order metadata to intake API before PayPal handoff
+    try {
+      fetch('/api/intake', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          client_domain: domain,
+          entityName: this.activeCart.entityName || domain,
+          contact_email: email,
+          sku: verifiedOrder.coreSku,
+          packageTier: verifiedOrder.coreSku,
+          form_origin: 'universal_pay_modal'
+        })
+      }).catch(() => {});
+    } catch (e) {}
+
+    // Route to verified merchant gate (avoid $0.00 PayPal links)
     if (total === 500.00) {
       window.open('https://www.paypal.com/ncp/payment/5R9U23V7S2J8S', '_blank');
     } else if (total === 50.00 || total === 150.00) {
       window.open('https://www.paypal.com/ncp/payment/J36CK6MGB5U8N', '_blank');
-    } else {
+    } else if (total > 0) {
       window.open(`https://paypal.me/LeonRDarden/${total.toFixed(2)}USD`, '_blank');
+    } else {
+      window.open('https://www.paypal.com/ncp/payment/5R9U23V7S2J8S', '_blank');
     }
 
     this.closeUniversalPayModal();

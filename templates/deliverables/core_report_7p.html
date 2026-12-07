@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BURN-1 Systems — One-Time Evidence Report (7 Sections) — {{ domain }}</title>
+  <style>
+    @page { size: letter; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1e1b2e; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pdf-page { width: 8.5in; height: 11in; overflow: hidden; page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+    .pdf-page:last-child { page-break-after: auto; break-after: auto; }
+    .hdr { height: 0.44in; background: #3B1259; color: #fff; padding: 0 0.45in; display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; font-weight: 700; border-bottom: 2px solid #C0C0C0; }
+    .ftr { margin-top: auto; height: 0.36in; background: #F7F3FB; border-top: 1px solid #D8B4FE; padding: 0 0.45in; display: flex; justify-content: space-between; align-items: center; font-size: 7.5pt; color: #4C1D95; }
+    .body { padding: 0.3in 0.45in; flex: 1; overflow: hidden; }
+    .bar { background: #240E35; color: #fff; padding: 6px 10px; font-weight: 800; font-size: 10pt; margin: 6px 0 10px 0; border-left: 4px solid #C084FC; }
+    table { width: 100%; border-collapse: collapse; font-size: 8.3pt; margin-bottom: 10px; }
+    th { background: #240E35; color: #fff; padding: 5px 7px; text-align: left; }
+    td { padding: 6px 7px; border: 1px solid #E2D9F3; vertical-align: top; }
+    .box { background: #F7F3FB; border: 1px solid #D8B4FE; border-left: 4px solid #3B1259; padding: 10px 12px; font-size: 8.6pt; line-height: 1.45; margin-bottom: 10px; }
+    .mono { font-family: 'Consolas', monospace; font-size: 8pt; }
+  </style>
+</head>
+<body>
+  <section class="pdf-page">
+    <div class="hdr"><span>BURN-1 SYSTEMS // ONE-TIME EVIDENCE REPORT (B1-COR-02)</span><span>{{ domain|upper }}</span></div>
+    <div class="body">
+      <div class="bar">Section 1: Executive Snapshot &amp; Single-Issue Baseline</div>
+      <table>
+        <tbody>
+          <tr><th>Organization</th><td>{{ company_name }}</td><th>Domain</th><td class="mono">{{ domain }}</td></tr>
+          <tr><th>Officer Email</th><td class="mono">{{ contact_email }}</td><th>Issued UTC</th><td class="mono">{{ timestamp_utc }}</td></tr>
+          <tr><th>Readiness Score</th><td><strong>{{ scorecard.overall_score }}% ({{ scorecard.grade }})</strong></td><th>Single-Issue Hash</th><td class="mono">{{ sha256_seal[:24] }}...</td></tr>
+        </tbody>
+      </table>
+      <div class="box"><strong>Scope Note:</strong> This 7-section one-time Outside-In Exposure Audit reports observed perimeter posture and attested MFA/backup baseline without continuous 90-day quarterly rescans or Vault Seal hosting (upgradeable to B1-COR-03).</div>
+    </div>
+    <div class="ftr"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 1 of 7</span></div>
+  </section>
+
+  <section class="pdf-page">
+    <div class="hdr"><span>BURN-1 SYSTEMS // ONE-TIME EVIDENCE REPORT</span><span>{{ domain|upper }}</span></div>
+    <div class="body">
+      <div class="bar">Section 2: Six-Domain Control Matrix (burn1.evidence.v1)</div>
+      <table>
+        <thead><tr><th>Domain</th><th>Weight</th><th>Score</th><th>Basis</th></tr></thead>
+        <tbody>
+          {% for d in scorecard.domains %}
+          <tr><td><strong>{{ d.name }}</strong></td><td>{{ d.weight }}%</td><td><strong>{{ d.score }}%</strong></td><td class="mono">{{ d.basis }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="ftr"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 2 of 7</span></div>
+  </section>
+
+  <section class="pdf-page">
+    <div class="hdr"><span>BURN-1 SYSTEMS // ONE-TIME EVIDENCE REPORT</span><span>{{ domain|upper }}</span></div>
+    <div class="body">
+      <div class="bar">Section 3: Edge Transport, TLS &amp; Header Inspection</div>
+      <table>
+        <tbody>
+          <tr><th>Resolved IP</th><td class="mono">{{ scan.resolved_ip or 'Edge-Routed' }}</td><th>Edge Provider</th><td>{{ scan.providers.edge_waf }}</td></tr>
+          <tr><th>TLS Version &amp; Cipher</th><td class="mono">{{ scan.tls_http.tls_version }} / {{ scan.tls_http.tls_cipher }}</td><th>Issuer</th><td>{{ scan.tls_http.cert_issuer }}</td></tr>
+          <tr><th>HSTS Header</th><td class="mono">{{ scan.tls_http.hsts_header or 'Missing' }}</td><th>CSP</th><td>{{ 'Present' if scan.tls_http.csp_present else 'Missing' }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ftr"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 3 of 7</span></div>
+  </section>
+
+  <section class="pdf-page">
+    <div class="hdr"><span>BURN-1 SYSTEMS // ONE-TIME EVIDENCE REPORT</span><span>{{ domain|upper }}</span></div>
+    <div class="body">
+      <div class="bar">Section 4: Email Authentication &amp; WAN Port Exposure</div>
+      <table>
+        <tbody>
+          <tr><th>Mail Provider</th><td>{{ scan.providers.mail_provider }}</td><th>SPF Record</th><td class="mono">{{ scan.dns_mail.spf_record or 'Not Found' }}</td></tr>
+          <tr><th>DMARC Policy</th><td class="mono">{{ scan.dns_mail.dmarc_policy }}</td><th>DMARC Record</th><td class="mono">{{ scan.dns_mail.dmarc_record or 'None' }}</td></tr>
+          <tr><th>WAN Ports Open</th><td class="mono">{{ scan.ports.open_ports }}</td><th>Critical 3389/445</th><td>{{ 'EXPOSED' if scan.ports.critical_exposed else 'CLOSED' }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ftr"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 4 of 7</span></div>
+  </section>
+
+  <section class="pdf-page">
+    <div class="hdr"><span>BURN-1 SYSTEMS // ONE-TIME EVIDENCE REPORT</span><span>{{ domain|upper }}</span></div>
+    <div class="body">
+      <div class="bar">Section 5: Applicant Attestations (MFA &amp; Backups)</div>
+      <table>
+        <tbody>
+          <tr><th>MFA Attestation</th><td>{{ attestation.mfa_attestation or attestation.mfa_coverage_pct or 'Provided' }}</td></tr>
+          <tr><th>Backup Attestation</th><td>{{ attestation.backup_attestation or attestation.immutable_backup_policy or 'Provided' }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ftr"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 5 of 7</span></div>
+  </section>
+
+  <section class="pdf-page">
+    <div class="hdr"><span>BURN-1 SYSTEMS // ONE-TIME EVIDENCE REPORT</span><span>{{ domain|upper }}</span></div>
+    <div class="body">
+      <div class="bar">Section 6: Prioritized Remediation Roadmap (POA&amp;M)</div>
+      <table>
+        <thead><tr><th>ID</th><th>Priority</th><th>Finding</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for item in poam_items[:4] %}
+          <tr><td class="mono">{{ item.id }}</td><td>{{ item.priority }}</td><td>{{ item.finding }}</td><td>{{ item.action }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="ftr"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 6 of 7</span></div>
+  </section>
+
+  <section class="pdf-page">
+    <div class="hdr"><span>BURN-1 SYSTEMS // ONE-TIME EVIDENCE REPORT</span><span>{{ domain|upper }}</span></div>
+    <div class="body">
+      <div class="bar">Section 7: Single-Issue Hash Record &amp; Legal Disclaimer</div>
+      <div class="box">
+        <div><strong>Single-Issue SHA-256 Digest:</strong> <span class="mono">{{ sha256_seal }}</span></div>
+        <div style="margin-top:6px;">This one-time snapshot is delivered within standard business turnaround up to 5 business days and is subject to https://www.burn-1.com/terms.html.</div>
+      </div>
+    </div>
+    <div class="ftr"><span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span><span>Page 7 of 7</span></div>
+  </section>
+</body>
+</html>

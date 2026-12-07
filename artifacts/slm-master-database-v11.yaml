@@ -1,0 +1,1135 @@
+version: '11.0'
+platform: BURN-1 Systems Autonomous SLM Engine & Enterprise Telemetry Core
+managing_director_and_enterprise_architect: Leon Rondell Darden
+personal_brand_domain: leonrdarden.com
+product_platform_domain: burn-1.com
+authenticated_vault_subdomains: clientname.burn-1.com
+description: Master Unified SLM Database Manifest & Product Operations Database v11.0.
+  Formally links all 47 catalog SKUs across Core Platform, Protocol PLUS, the 4 Subdomain
+  Divisions (Times2, Acid, FreezerBurn, Sizzlean), and Wholesale Syndicate Channels.
+  Enforces deterministic template paths, strict physical page budgets (1, 2, 4, 6,
+  7, 8 pages), the Pre-Flight Page-Count Gate, the NON_CONV_INCOMPLETE intake completeness
+  gate, the Algorithmic SHA-256 Seal ledger, and the 90-day automated rescan lifecycle
+  engine.
+last_updated: '2026-12-07'
+branding_and_public_copy_policy:
+  public_terminology_rules:
+    internal_only_terms:
+    - OSINT
+    - Open Source
+    - OSINT Probe
+    - OSINT FastLane
+    - Human Verified
+    public_facing_replacements:
+      telemetry: Agentless Perimeter Telemetry / Passive Surface Telemetry
+      scan_type: Outside-In Exposure Audit / Non-Intrusive Edge Inspection
+      data_sources: Federal Threat Intelligence & Global Certificate Ledgers
+      evidence_index: Cryptographic Telemetry & Provenance Index
+      turnaround_sla: Lightning-Fast Machine Execution (Standard delivery up to 5
+        business days)
+  trust_authority_model: Algorithmic Authority — Immutable SHA-256 Cryptographic Seal
+    anchored to U.S. Federal Intelligence (CISA KEV, NIST NVD, DNS Zone Registries,
+    Sectigo CT Logs).
+core_pricing_and_product_ladder:
+  direct_client_tiers:
+    free_surface_sweep:
+      price: 0
+      description: 60-second perimeter exposure preview with greyed-out remediation
+        details.
+    one_time_evidence_report:
+      price: 500
+      description: Single-domain external posture snapshot delivering an unsealed
+        7-section evidence PDF.
+    core_verified_binder:
+      price_annual: 1000
+      description: Base anchor tier featuring 4x Quarterly Rescans, Algorithmic SHA-256
+        Seal, and hosted subdomain vault at clientname.burn-1.com.
+  multi_facet_plus_packages:
+    industrial_ot_plus:
+      protocol: protocol-06
+      price_add_on: 750
+      total_annual: 1750
+      standards:
+      - ISA/IEC 62443
+      - NIST SP 800-82 Rev 3
+      - OSHA 1910.119 PSM
+      - SCADA Port Cloaking (Modbus 502, DNP3 20000, SMB 445)
+    professional_services_plus:
+      protocol: protocol-05
+      price_add_on: 500
+      total_annual: 1500
+      standards:
+      - ABA Model Rule 1.6
+      - Out-of-Band Wire Callback Verification
+      - Real Estate Escrow Guard
+      - Title 31 Vendor Due Diligence
+    healthcare_plus:
+      protocol: protocol-01b
+      price_add_on: 500
+      total_annual: 1500
+      standards:
+      - HITRUST CSF v11.9.0 (e1 baseline)
+      - HIPAA § 164.312
+      - FDA 524B SBOM
+      - 6-Zone OR Hotspot Map
+      - WA MHMD Pixel Audits
+    financial_services_plus:
+      protocol: protocol-02b
+      price_add_on: 500
+      total_annual: 1500
+      standards:
+      - NYDFS 23 NYCRR 500.12 Universal MFA
+      - CRI Profile v2.2
+      - EU DORA
+      - SEC 8-K 4-Day Disclosure Readiness
+  gathered_public_evidence_module:
+    mode: Opportunistic & Non-Blocking
+    behavior: Queries available public registers. If data returned cleanly, populates
+      as bonus appendix. If API times out or fails, omits silently with ZERO impact
+      on scan completion.
+dedicated_msp_and_broker_partner_hub:
+  route: /partners
+  offerings:
+    monthly_evidence_delta_digest:
+      price_solo: 29
+      price_portfolio_book: 99
+      price_multi_tenant: 249
+      deliverable: Automated monthly 1-page diff reporting 'What moved this month'
+        vs 'What held steady'.
+    msp_portfolio_5:
+      price_annual: 2500
+      scope: Up to 5 client domains with monthly delta tracking and multi-client reporting.
+    msp_portfolio_15:
+      price_annual: 5000
+      scope: Up to 15 client domains with monthly delta tracking and multi-client
+        reporting.
+    msp_leader_pack_rollup:
+      price_monthly: 500
+      deliverable: Executive multi-tenant dashboard ranking client domains by renewal
+        risk grade (A-F).
+    incident_freeze_retainer:
+      price_standby_monthly: 250
+      price_activation: 750
+      deliverable: Emergency cryptographically hashed export of historical telemetry
+        for breach claims defense.
+intake_flow_architecture:
+  layer_1_pre_flight_preparation_card:
+    description: 1-page preparation checklist presented before intake to compile dates
+      and attestations.
+  layer_2_observed_vs_attested:
+    section_4_observed: 100% Automated Agentless Telemetry (DMARC, TLS 1.3, WAN Ports,
+      CISA KEV) — Zero Customer Effort.
+    section_5_attested: Client-Completed Checklist (OSHA logs, backup test dates,
+      MFA enforcement) with Smart Fallbacks.
+daily_login_sync_engine:
+  script_name: daily_sync.py
+  execution_trigger: Local daily OS startup / login ($0 hosting, zero 24/7 server
+    cost)
+  queues_managed:
+    1: Monthly Evidence Delta Digest Queue (>= 30 days)
+    2: Quarterly Rescan & Badge Update Queue (>= 90 days)
+    3: Incomplete Intake Follow-Up Queue (>= 48 hours)
+    4: MSP Renewal Tracker Alert Queue (<= 90 days to policy expiration)
+    5: CISA KEV & Federal Threat Intelligence Feed Ingestion
+untapped_business_avenues:
+  avenue_f_broker_co_branded_portal:
+    route: /broker-portal
+    description: Free co-branded pre-underwriting audit portal for insurance brokers
+      to issue pre-quote links to clients.
+  avenue_g_rapid_incident_baseline_freeze:
+    price: 750
+    description: 72-Hour CIRCIA & SEC 4-Day rapid baseline freeze snapshot post-incident
+      before remediation alters evidence.
+  avenue_h_ma_due_diligence_packet:
+    price: 1500
+    description: Technical hygiene verification binder for Private Equity buy-side
+      acquisition risk teams.
+  avenue_i_workforce_discount_bundle:
+    description: Bundled tabletop exercises and zero-cost MFA setup guides unlocking
+      15-25% carrier premium discounts.
+routes_and_namespaces:
+  client_vaults: /vault/{client_slug}
+  times2: /times2
+  acid: /acid
+  freezerburn: /freezer
+  sizzlean: /sizzlean
+  partners: /partners
+  broker_portal: /broker-portal
+divisional_visual_dna:
+  core:
+    name: Burn-1 Core Platform
+    colors:
+      primary: '#3B1259'
+      secondary: '#C0C0C0'
+      surface: '#120B18'
+      text: '#FFFFFF'
+    aesthetic: Royal Deep Purple & Platinum Silver Treasury Edition
+  times2:
+    name: Times2 (X²)
+    colors:
+      primary: '#0F172A'
+      accent: '#00E5FF'
+      slate: '#64748B'
+      surface: '#090D16'
+    aesthetic: High-Contrast Mathematical Monochrome & Electric Cyan
+  acid:
+    name: Acid Safety & Industrial OT
+    colors:
+      primary: '#0B0F19'
+      hazard: '#F59E0B'
+      accent: '#39FF14'
+      surface: '#18181B'
+    aesthetic: Industrial Zinc, Corroded Slate & Safety Amber
+  freezerburn:
+    name: FreezerBurn Clinical
+    colors:
+      primary: '#0F172A'
+      frost: '#62E6D0'
+      glass: '#FFFFFF'
+      accent: '#38BDF8'
+    aesthetic: Frosted Daylight Glassmorphism with 3D Ice-Cube Gems
+  sizzlean:
+    name: Sizzlean Field & Real Estate
+    colors:
+      primary: '#111827'
+      gold: '#D97706'
+      silver: '#94A3B8'
+      surface: '#F8FAFC'
+    aesthetic: Minimalist High-Contrast Architectural Slate & Warm Gold Guilloche
+ui_bar_controllers_and_state_machine:
+  unibar:
+    element_id: '#burn1-unibar'
+    scope: Global Persistent Header across all entry routes
+    fields:
+    - domain
+    - sector
+    - policy_renewal_deadline
+    - contact_email
+    event_emitted: burn1:domain-set
+    behavior: Instant state hydration across all child components and tabs.
+  ultra_bar:
+    element_id: '#burn1-ultrabar'
+    scope: Mounted on acid.html, times2.html, sizzlean.html (Prohibited on index,
+      partners, freezer)
+    dimensions:
+      header_box: 160px x 48px (#121418)
+      backbone: 160px fixed width with illuminated status beacon
+      sliding_tray: 680px width, cubic-bezier(0.16, 1, 0.3, 1)
+      workspace: Max height 550px, pure CSS3 component kit
+    steps:
+    - step: 1
+      name: Entity & Domain Vitals
+      status_key: entity_set
+    - step: 2
+      name: Vendor / Field Double-Check
+      status_key: vendor_screened
+    - step: 3
+      name: Control / Condition Attestation
+      status_key: controls_attested
+    - step: 4
+      name: Outside Telemetry & Perimeter Drift
+      status_key: telemetry_verified
+    - step: 5
+      name: Underwriter Rebuttal & Pause Desk Audit
+      status_key: audit_ready
+    - step: 6
+      name: Cryptographic Clearance & PDF Dispatch
+      status_key: sealed_dispatched
+    completeness_gate:
+      rule: Mandatory checklist verification prior to compilation.
+      failure_state: NON_CONV_INCOMPLETE
+      action: Locks compile button, highlights missing fields, halts PDF compilation.
+  omnibar:
+    element_id: '#burn1-omnibar'
+    shortcut: Ctrl+K / Cmd+K
+    function: Global quick-command HUD to jump to SKUs, trigger passive sweeps, or
+      preview deliverables.
+  accordion_panes:
+    class: .burn1-accordion-pane
+    function: Modular expandable evidence drawers (e.g. Acid 10 Safety Panes, Healthcare
+      PLUS modules).
+master_catalog_skus:
+  core_retail:
+  - sku: B1-COR-01
+    name: Free Surface Preview
+    division: Core
+    price: 0
+    cadence: One-Time
+    frameworks:
+    - NIST CSF 2.0 (High-Level)
+    template_path: templates/deliverables/core_preview_1p.html
+    expected_pages: 1
+    seal_type: Unsealed Preview
+    ui_bar_hook: Unibar Domain Scan
+    gate_required_fields:
+    - domain
+    - contact_email
+  - sku: B1-COR-02
+    name: One-Time Evidence Report
+    division: Core
+    price: 500
+    cadence: One-Time
+    frameworks:
+    - NIST CSF 2.0 (6 Domains)
+    - CIS Controls v8.1
+    template_path: templates/deliverables/core_report_7p.html
+    expected_pages: 7
+    seal_type: Single-Issue Hash
+    ui_bar_hook: Unibar / Fast-Lane Checkout
+    gate_required_fields:
+    - domain
+    - company_name
+    - risk_officer_email
+    - mfa_attestation
+    - backup_attestation
+  - sku: B1-COR-03
+    name: Core Evidence Binder (Flagship)
+    division: Core
+    price: 1000
+    cadence: Annual (4x Quarterly Rescans)
+    frameworks:
+    - NIST CSF 2.0
+    - ISO/IEC 27001:2022
+    - Chubb/Travelers Non-Negotiables
+    template_path: templates/deliverables/core_binder_8p.html
+    expected_pages: 8
+    seal_type: Algorithmic SHA-256 Vault Seal
+    ui_bar_hook: Unibar / Master Intake Portal
+    gate_required_fields:
+    - domain
+    - company_name
+    - primary_sector
+    - mfa_coverage_pct
+    - edr_coverage_pct
+    - immutable_backup_policy
+    - ttx_date
+    - baa_registry_pct
+  - sku: B1-COR-04
+    name: Enterprise Portfolio 5
+    division: Core
+    price: 2500
+    cadence: Annual
+    frameworks:
+    - NIST CSF 2.0 Multi-Domain Rollup
+    template_path: templates/deliverables/portfolio5_binder_8p.html
+    expected_pages: 8
+    seal_type: Multi-Domain Master Seal
+    ui_bar_hook: Partners / Multi-Domain Configurator
+    gate_required_fields:
+    - parent_domain
+    - 5_child_domains
+    - corporate_ciso_email
+  - sku: B1-COR-05
+    name: Enterprise Portfolio 15
+    division: Core
+    price: 5000
+    cadence: Annual
+    frameworks:
+    - NIST CSF 2.0 Cross-Portfolio Grid
+    template_path: templates/deliverables/portfolio15_binder_8p.html
+    expected_pages: 8
+    seal_type: Multi-Domain Master Seal
+    ui_bar_hook: Partners / Multi-Domain Configurator
+    gate_required_fields:
+    - parent_domain
+    - 15_child_domains
+    - corporate_ciso_email
+  - sku: B1-COR-06
+    name: Burn-1 Cyber Academy Operator Course
+    division: Core
+    price: 750
+    cadence: One-Time ($500 Net with $250 Binder Credit)
+    frameworks:
+    - Workforce Defense & Underwriter Training
+    template_path: templates/deliverables/academy_cert_1p.html
+    expected_pages: 1
+    seal_type: Academy Verification Badge
+    ui_bar_hook: Academy Gamified Widget
+    gate_required_fields:
+    - student_name
+    - student_email
+    - 8_module_completion_tokens
+  protocol_plus:
+  - sku: B1-ADDON-00
+    name: Base Single-Protocol Translation
+    division: Protocol PLUS
+    price: 250
+    cadence: Add-On
+    frameworks:
+    - Single Framework Statutory Mapping
+    template_path: templates/deliverables/plus_single_overlay.html
+    expected_pages: 2
+    seal_type: PLUS Sub-Seal
+    ui_bar_hook: Ultra Bar Step 3 Accordion
+    gate_required_fields:
+    - selected_framework_id
+    - primary_statute_citation
+  - sku: B1-ADDON-01B
+    name: Healthcare PLUS Protocol
+    division: Protocol PLUS
+    price: 500
+    cadence: Add-On
+    frameworks:
+    - HITRUST CSF v11.9.0 (e1)
+    - HIPAA § 164.312
+    - FDA 524B SBOM
+    - WA MHMD
+    - TX HB300
+    template_path: templates/deliverables/plus_healthcare_01b.html
+    expected_pages: 2
+    seal_type: Clinical Integrity Seal
+    ui_bar_hook: Ultra Bar Step 3 Accordion
+    gate_required_fields:
+    - pacs_dicom_port_status
+    - tracking_pixel_audit_status
+    - baa_vendor_count
+  - sku: B1-ADDON-02B
+    name: Financial Services PLUS Protocol
+    division: Protocol PLUS
+    price: 500
+    cadence: Add-On
+    frameworks:
+    - NYDFS 23 NYCRR 500.12
+    - CRI Profile v2.2
+    - SEC 8-K 4-Day Incident Rule
+    - EU DORA
+    template_path: templates/deliverables/plus_finance_02b.html
+    expected_pages: 2
+    seal_type: Fiduciary Integrity Seal
+    ui_bar_hook: Ultra Bar Step 3 Accordion
+    gate_required_fields:
+    - class_a_company_status
+    - fido2_mfa_coverage
+    - sec_disclosure_officer
+  - sku: B1-ADDON-03B
+    name: Retail & E-Commerce PLUS Protocol
+    division: Protocol PLUS
+    price: 500
+    cadence: Add-On
+    frameworks:
+    - PCI DSS v4.0 (Req 6.4.3 & 11.6.1)
+    - CCPA/CPRA Data Signal
+    - Magecart Script Pinning
+    template_path: templates/deliverables/plus_retail_03b.html
+    expected_pages: 2
+    seal_type: Merchant Script Seal
+    ui_bar_hook: Ultra Bar Step 3 Accordion
+    gate_required_fields:
+    - checkout_iframe_url
+    - script_hash_inventory_count
+    - sri_hash_verified
+  - sku: B1-ADDON-04B
+    name: Defense & Aerospace PLUS Protocol
+    division: Protocol PLUS
+    price: 750
+    cadence: Add-On
+    frameworks:
+    - CMMC 2.0 Level 2
+    - NIST SP 800-171 Rev 2
+    - DFARS 252.204-7012
+    - CIRCIA 72h
+    template_path: templates/deliverables/plus_defense_04b.html
+    expected_pages: 3
+    seal_type: Federal CUI Enclave Seal
+    ui_bar_hook: Ultra Bar Step 3 Accordion
+    gate_required_fields:
+    - cage_code
+    - cui_enclave_boundary
+    - dc3_reporting_coordinator
+  - sku: B1-ADDON-05
+    name: Professional Services & Escrow PLUS
+    division: Protocol PLUS
+    price: 500
+    cadence: Add-On
+    frameworks:
+    - ABA Model Rule 1.6
+    - Wire Callback Verification
+    - Real Estate Escrow Guard
+    - Title 31
+    template_path: templates/deliverables/plus_legal_escrow_05.html
+    expected_pages: 2
+    seal_type: Escrow Shield Seal
+    ui_bar_hook: Ultra Bar Step 3 Accordion
+    gate_required_fields:
+    - wire_callback_policy_active
+    - trust_account_separation
+    - title31_compliance
+  - sku: B1-ADDON-06
+    name: Manufacturing & Industrial OT PLUS
+    division: Protocol PLUS
+    price: 750
+    cadence: Add-On
+    frameworks:
+    - ISA/IEC 62443
+    - NIST SP 800-82 Rev 3
+    - OSHA 1910.119 PSM
+    - SCADA Port Cloaking
+    template_path: templates/deliverables/plus_manufacturing_06.html
+    expected_pages: 3
+    seal_type: Industrial Purdue Shield Seal
+    ui_bar_hook: Ultra Bar Step 3 Accordion
+    gate_required_fields:
+    - modbus_port_502_closed
+    - dnp3_port_20000_closed
+    - purdue_zone_segmentation
+  - sku: B1-ADDON-MULTI
+    name: Multi-Protocol Enterprise Cross-Map Stack
+    division: Protocol PLUS
+    price: 1000
+    cadence: Add-On
+    frameworks:
+    - Harmonized Dual-Regime Cross-Walk
+    template_path: templates/deliverables/plus_multiprotocol_stack.html
+    expected_pages: 4
+    seal_type: Dual-Regime Cryptographic Seal
+    ui_bar_hook: Ultra Bar Step 3 Accordion
+    gate_required_fields:
+    - primary_regime_id
+    - secondary_regime_id
+    - cross_walk_audit_scope
+  times2_division:
+  - sku: B1-TM2-01
+    name: Vendor Double-Check
+    division: Times2
+    price: 99
+    cadence: One-Time
+    frameworks:
+    - Passive Surface Inspection
+    - OFAC SDN Sanctions Screening
+    template_path: templates/deliverables/times2_vendor_receipt_1p.html
+    expected_pages: 1
+    seal_type: Times2 Verification Timestamp
+    ui_bar_hook: Clock 2 Step 1 (Right Ultra Bar)
+    gate_required_fields:
+    - target_vendor_domain
+    - target_vendor_legal_name
+  - sku: B1-TM2-02
+    name: Times2 AI E&O Shift Report Dossier
+    division: Times2
+    price: 150
+    cadence: One-Time
+    frameworks:
+    - Lloyd's Syndicate Q4-AI Clause
+    - Model Inversion Defense
+    - Training Provenance
+    template_path: templates/deliverables/times2_receipt_7p.html
+    expected_pages: 7
+    seal_type: Algorithmic SHA-256 E&O Seal
+    ui_bar_hook: Clock 1 & Clock 2 Dual-Clock Console
+    gate_required_fields:
+    - ai_system_name
+    - model_base_architecture
+    - training_data_provenance
+    - human_oversight_policy
+    - hallucination_filter_active
+  - sku: B1-TM2-03
+    name: Times2 Clearance Ledger
+    division: Times2
+    price: 99
+    cadence: Monthly
+    frameworks:
+    - Up to 50 Vendors Ongoing Drift & Sanctions Watch
+    template_path: templates/deliverables/times2_clearance_ledger_2p.html
+    expected_pages: 2
+    seal_type: Monthly Chain Ledger Seal
+    ui_bar_hook: Times2 Clearance Console
+    gate_required_fields:
+    - vendor_domain_csv_list
+    - alert_webhook_url
+  - sku: B1-TM2-04
+    name: Times2 Annual Threat Ledger & Uniform
+    division: Times2
+    price: 499
+    cadence: Annual
+    frameworks:
+    - Annual State of Retail Risk Dossier & Hardcover Folio
+    template_path: templates/deliverables/times2_annual_folio_12p.html
+    expected_pages: 12
+    seal_type: Annual Archival Seal
+    ui_bar_hook: Times2 Archival Console
+    gate_required_fields:
+    - shipping_address
+    - tee_shirt_size
+    - corporate_domain
+  - sku: B1-TM2-05
+    name: Payment Page Script Clearance
+    division: Times2
+    price: 149
+    cadence: One-Time
+    frameworks:
+    - PCI DSS v4.0 Req 6.4.3 Tamper Attestation
+    template_path: templates/deliverables/times2_script_clearance_2p.html
+    expected_pages: 2
+    seal_type: Subresource Integrity Hash Seal
+    ui_bar_hook: Clock 2 Step 2 (Right Ultra Bar)
+    gate_required_fields:
+    - checkout_url
+    - script_manifest_json
+  - sku: B1-TM2-06
+    name: CCPA/CPRA Pixel Evidence Pack
+    division: Times2
+    price: 199
+    cadence: One-Time
+    frameworks:
+    - State Privacy Regulatory Enforcement Defense
+    template_path: templates/deliverables/times2_pixel_pack_3p.html
+    expected_pages: 3
+    seal_type: Privacy Attestation Seal
+    ui_bar_hook: Clock 2 Step 4 (Right Ultra Bar)
+    gate_required_fields:
+    - portal_url
+    - opt_out_button_selector
+  acid_division:
+  - sku: B1-ACD-01
+    name: Acid Quick Scan
+    division: Acid
+    price: 50
+    cadence: One-Time
+    frameworks:
+    - Rapid Industrial Surface Exposure
+    template_path: templates/deliverables/acid_quickscan_1p.html
+    expected_pages: 1
+    seal_type: Acid Rapid Timestamp
+    ui_bar_hook: Acid Ultra Bar Shelf 1
+    gate_required_fields:
+    - facility_address
+    - facility_domain
+  - sku: B1-ACD-02
+    name: Acid Test Dossier (Flagship)
+    division: Acid
+    price: 99
+    cadence: One-Time
+    frameworks:
+    - OSHA 1910.119 PSM
+    - EPA RMP
+    - ISA/IEC 62443
+    template_path: templates/deliverables/acid_dossier_2p.html
+    expected_pages: 2
+    seal_type: Acid Borosilicate Tube Seal
+    ui_bar_hook: Acid Ultra Bar Hydraulic Console
+    gate_required_fields:
+    - facility_name
+    - facility_domain
+    - hazmat_attestation
+    - safety_manager_email
+  - sku: B1-ACD-03A
+    name: 'Acid Modular Pane: Digital SDS Index'
+    division: Acid
+    price: 49
+    cadence: One-Time
+    frameworks:
+    - OSHA HazCom 1910.1200 Safety Data Sheets
+    template_path: templates/deliverables/acid_pane_sds_1p.html
+    expected_pages: 1
+    seal_type: HazCom Verification Seal
+    ui_bar_hook: Acid Shelf 2 Accordion
+    gate_required_fields:
+    - sds_digital_binders_active
+    - chemical_inventory_count
+  - sku: B1-ACD-03B
+    name: 'Acid Modular Pane: SCADA & PLC Cloaking'
+    division: Acid
+    price: 99
+    cadence: One-Time
+    frameworks:
+    - Purdue Model Level 1-2 Isolation Proof
+    template_path: templates/deliverables/acid_pane_scada_2p.html
+    expected_pages: 2
+    seal_type: OT Cloak Seal
+    ui_bar_hook: Acid Shelf 3 Accordion
+    gate_required_fields:
+    - plc_subnet_cidr
+    - modbus_cloaking_verified
+  - sku: B1-ACD-03C
+    name: 'Acid Modular Pane: AWIA Water Risk & Resilience'
+    division: Acid
+    price: 150
+    cadence: One-Time
+    frameworks:
+    - EPA AWIA Section 2013 Cybersecurity Mandate
+    template_path: templates/deliverables/acid_pane_awia_2p.html
+    expected_pages: 2
+    seal_type: Water Utility Compliance Seal
+    ui_bar_hook: Acid Shelf 4 Accordion
+    gate_required_fields:
+    - pwsid_number
+    - water_feed_isolation_attested
+  - sku: B1-ACD-04
+    name: Monthly Acid Drift Watch
+    division: Acid
+    price: 249
+    cadence: Monthly
+    frameworks:
+    - Continuous Physical Perimeter & EPA Drift Digest
+    template_path: templates/deliverables/acid_drift_watch_2p.html
+    expected_pages: 2
+    seal_type: Monthly Hazard Ledger Seal
+    ui_bar_hook: Acid Subscription Console
+    gate_required_fields:
+    - facility_coordinates
+    - primary_point_of_contact
+  - sku: B1-ACD-05
+    name: 'The Annual Burn: Heavy Industrial Evidence Binder'
+    division: Acid
+    price: 500
+    cadence: Annual
+    frameworks:
+    - Complete Enterprise PSM & Industrial Cyber Folio
+    template_path: templates/deliverables/acid_annual_binder_8p.html
+    expected_pages: 8
+    seal_type: Heavy Industry Cryptographic Seal
+    ui_bar_hook: Acid Annual Master Console
+    gate_required_fields:
+    - plant_director_signature
+    - safety_filing_year
+  freezerburn_division:
+  - sku: B1-FRZ-01
+    name: Freezer Zero-Point Scorecard
+    division: FreezerBurn
+    price: 50
+    cadence: One-Time
+    frameworks:
+    - Clinical Posture Rapid Sweep
+    template_path: templates/deliverables/freezer_scorecard_1p.html
+    expected_pages: 1
+    seal_type: Ice-Cube Rapid Seal
+    ui_bar_hook: Freezer Gem Header Bar
+    gate_required_fields:
+    - clinic_domain
+    - clinic_npi_or_name
+  - sku: B1-FRZ-02
+    name: Healthcare & Posture Snapshot (Flagship)
+    division: FreezerBurn
+    price: 99
+    cadence: One-Time
+    frameworks:
+    - HIPAA Security Rule § 164.312
+    - Patient Portal Pixel Trace
+    template_path: templates/deliverables/freezer_snapshot_2p.html
+    expected_pages: 2
+    seal_type: Clinical 3D Ice-Cube Gem Seal
+    ui_bar_hook: Freezer Daylight Kiosk Console
+    gate_required_fields:
+    - clinic_domain
+    - portal_url
+    - practice_manager_email
+    - baa_attestation
+  - sku: B1-FRZ-03
+    name: Freezer Drift Ledger
+    division: FreezerBurn
+    price: 249
+    cadence: Monthly
+    frameworks:
+    - Clinical Perimeter Drift, Expired Certs, Tracking Pixels
+    template_path: templates/deliverables/freezer_drift_ledger_2p.html
+    expected_pages: 2
+    seal_type: Longitudinal Clinical Seal
+    ui_bar_hook: Freezer Subscription Hub
+    gate_required_fields:
+    - monitoring_domain
+    - escalation_sms_or_email
+  - sku: B1-FRZ-04
+    name: FreezerBurn Clinical Quarterly Binder
+    division: FreezerBurn
+    price: 1000
+    cadence: Quarterly / Annual
+    frameworks:
+    - Full Carrier-Ready Medical Practice Evidence Folio
+    template_path: templates/deliverables/freezer_quarterly_binder_8p.html
+    expected_pages: 8
+    seal_type: Cryptographic Medical Attestation Seal
+    ui_bar_hook: Freezer Enterprise Portal
+    gate_required_fields:
+    - practice_npi
+    - hipaa_security_officer
+    - ehr_vendor_list
+  sizzlean_division:
+  - sku: B1-SIZ-01
+    name: Personal Property 'As-Is' Bill of Sale
+    division: Sizzlean
+    price: 12
+    cadence: One-Time
+    frameworks:
+    - Real Estate As-Is Personal Property Conveyance
+    template_path: templates/deliverables/sizzlean_bill_of_sale_1p.html
+    expected_pages: 1
+    seal_type: Sizzlean Field Stamp
+    ui_bar_hook: Sizzlean Mobile Quick-Doc Drawer
+    gate_required_fields:
+    - seller_name
+    - buyer_name
+    - property_address
+    - item_description
+    - purchase_price
+  - sku: B1-SIZ-02
+    name: Driveway Assignment & Purchase Addendum
+    division: Sizzlean
+    price: 15
+    cadence: One-Time
+    frameworks:
+    - Wholesale Equitable Interest & Contract Assignment
+    template_path: templates/deliverables/sizzlean_assignment_addendum_2p.html
+    expected_pages: 2
+    seal_type: Driveway Contract Seal
+    ui_bar_hook: Sizzlean Mobile Quick-Doc Drawer
+    gate_required_fields:
+    - assignor_name
+    - assignee_name
+    - parcel_apn_or_address
+    - assignment_fee
+    - closing_date
+  - sku: B1-SIZ-03
+    name: Tenant Move-In / Move-Out Condition Slip
+    division: Sizzlean
+    price: 19
+    cadence: One-Time
+    frameworks:
+    - Landlord-Tenant Statutory Deposit Defense
+    template_path: templates/deliverables/sizzlean_move_in_out_slip_2p.html
+    expected_pages: 2
+    seal_type: Condition Attestation Stamp
+    ui_bar_hook: Sizzlean Mobile Quick-Doc Drawer
+    gate_required_fields:
+    - tenant_name
+    - rental_unit_address
+    - meter_readings
+    - inspection_date
+    - landlord_signature
+  - sku: B1-SIZ-04
+    name: MAO Wholesaler Deal Sheet™
+    division: Sizzlean
+    price: 29
+    cadence: One-Time
+    frameworks:
+    - Maximum Allowable Offer & Repair Math
+    template_path: templates/deliverables/sizzlean_mao_deal_sheet_1p.html
+    expected_pages: 1
+    seal_type: Underwriting Formula Seal
+    ui_bar_hook: Sizzlean Ultra Bar Step 2 Calculator
+    gate_required_fields:
+    - target_arv
+    - estimated_repairs
+    - desired_wholesale_fee
+    - seller_asking_price
+  - sku: B1-SIZ-05
+    name: Seller Financing & Wrap Term Sheet
+    division: Sizzlean
+    price: 39
+    cadence: One-Time
+    frameworks:
+    - Owner-Carry Amortization & Default Covenants
+    template_path: templates/deliverables/sizzlean_seller_finance_term_sheet_2p.html
+    expected_pages: 2
+    seal_type: Fiduciary Financing Seal
+    ui_bar_hook: Sizzlean Ultra Bar Step 2 Calculator
+    gate_required_fields:
+    - principal_amount
+    - down_payment
+    - interest_rate
+    - loan_term_months
+    - balloon_maturity_date
+  - sku: B1-SIZ-06
+    name: Commercial Rent Roll & Cap Rate Sizer
+    division: Sizzlean
+    price: 49
+    cadence: One-Time
+    frameworks:
+    - NOI, DSCR & Capitalization Analysis
+    template_path: templates/deliverables/sizzlean_cap_rate_sizer_2p.html
+    expected_pages: 2
+    seal_type: Commercial Underwriting Seal
+    ui_bar_hook: Sizzlean Ultra Bar Step 2 Calculator
+    gate_required_fields:
+    - property_purchase_price
+    - gross_scheduled_income
+    - operating_expenses_annual
+    - current_occupancy_pct
+  - sku: B1-SIZ-07
+    name: Property Condition Photo Attestation Binder
+    division: Sizzlean
+    price: 79
+    cadence: One-Time
+    frameworks:
+    - Mobile Photo Log & Physical Attestation
+    template_path: templates/deliverables/sizzlean_photo_binder_4p.html
+    expected_pages: 4
+    seal_type: Verified Photo Proof Seal
+    ui_bar_hook: Sizzlean Ultra Bar Step 4 Photo Drop
+    gate_required_fields:
+    - property_address
+    - facade_photo_url
+    - electrical_panel_photo_url
+    - hvac_photo_url
+    - roof_photo_url
+    - inspector_attestation
+  - sku: B1-SIZ-08
+    name: Sizzlean Field Due Diligence Dossier™ (Flagship)
+    division: Sizzlean
+    price: 99
+    cadence: One-Time
+    frameworks:
+    - Customer Photo Attestation + Pause Desk Audit
+    template_path: templates/deliverables/sizzlean_due_diligence_dossier_6p.html
+    expected_pages: 6
+    seal_type: Algorithmic SHA-256 Due Diligence Seal
+    ui_bar_hook: Sizzlean Ultra Bar Full Hydraulic Console
+    gate_required_fields:
+    - property_address
+    - parcel_apn
+    - client_photo_bundle
+    - satellite_map_verification
+    - street_view_verification
+    - county_tax_verified
+  - sku: B1-SIZ-09
+    name: Distressed Asset & Land Acquisition Folio
+    division: Sizzlean
+    price: 149
+    cadence: One-Time
+    frameworks:
+    - Parcel Boundary, Easement & Environmental Check
+    template_path: templates/deliverables/sizzlean_land_folio_8p.html
+    expected_pages: 8
+    seal_type: Master Land Due Diligence Seal
+    ui_bar_hook: Sizzlean Ultra Bar Full Hydraulic Console
+    gate_required_fields:
+    - parcel_apn
+    - county_state
+    - legal_description
+    - easement_status
+    - flood_zone_rating
+    - slope_survey_status
+  - sku: B1-SIZ-PRO
+    name: Sizzlean Field Pro Subscription
+    division: Sizzlean
+    price: 49
+    cadence: Monthly
+    frameworks:
+    - Unlimited Micro-Docs + 5 Verified Dossiers/mo
+    template_path: templates/deliverables/sizzlean_pro_monthly_pack.html
+    expected_pages: 6
+    seal_type: Continuous Field Pro Seal
+    ui_bar_hook: Sizzlean Operator Hub
+    gate_required_fields:
+    - subscriber_email
+    - company_license_number
+  - sku: B1-SIZ-WL
+    name: Sizzlean White-Label Syndicate Portal
+    division: Sizzlean
+    price: 199
+    cadence: Monthly
+    frameworks:
+    - Unlimited Docs + 25 Verified Dossiers/mo Co-Branded
+    template_path: templates/deliverables/sizzlean_whitelabel_portal.html
+    expected_pages: 6
+    seal_type: Syndicate Co-Branded Seal
+    ui_bar_hook: Sizzlean Syndicate Management Console
+    gate_required_fields:
+    - syndicate_logo_svg
+    - syndicate_cname
+    - broker_of_record
+  wholesale_and_broker:
+  - sku: B1-WHS-01
+    name: Monthly Evidence Delta Digest (Solo Tier)
+    division: Wholesale / Partners
+    price: 29
+    cadence: Monthly
+    frameworks:
+    - Single Client Domain Diff Reporting
+    template_path: templates/deliverables/partner_delta_solo_1p.html
+    expected_pages: 1
+    seal_type: Monthly Delta Hash
+    ui_bar_hook: Partner Portal Client Manager
+    gate_required_fields:
+    - msp_partner_id
+    - monitored_domain
+  - sku: B1-WHS-02
+    name: Monthly Evidence Delta Digest (Portfolio Book)
+    division: Wholesale / Partners
+    price: 99
+    cadence: Monthly
+    frameworks:
+    - Multi-Domain Digest up to 10 Domains
+    template_path: templates/deliverables/partner_delta_book_3p.html
+    expected_pages: 3
+    seal_type: Book Delta Hash
+    ui_bar_hook: Partner Portal Client Manager
+    gate_required_fields:
+    - msp_partner_id
+    - 10_domain_list
+  - sku: B1-WHS-03
+    name: Monthly Evidence Delta Digest (Multi-Tenant)
+    division: Wholesale / Partners
+    price: 249
+    cadence: Monthly
+    frameworks:
+    - Full Multi-Tenant Practice Monitoring
+    template_path: templates/deliverables/partner_delta_multitenant_5p.html
+    expected_pages: 5
+    seal_type: Multi-Tenant Hash
+    ui_bar_hook: Partner Portal Client Manager
+    gate_required_fields:
+    - msp_partner_id
+    - multi_tenant_api_key
+  - sku: B1-WHS-04
+    name: 'Series II: MSP Portfolio 5 Bond'
+    division: Wholesale / Partners
+    price: 2500
+    cadence: Annual Wholesale ($500/domain/yr)
+    frameworks:
+    - 5 Client Core Binders + White-Label Rights
+    template_path: templates/deliverables/partner_portfolio5_folio_8p.html
+    expected_pages: 8
+    seal_type: MSP Co-Branded Seal
+    ui_bar_hook: Partner Portal Bond Allocator
+    gate_required_fields:
+    - msp_company_name
+    - msp_logo_url
+    - 5_client_domains
+  - sku: B1-WHS-05
+    name: 'Series III: MSP Portfolio 15 Tranche'
+    division: Wholesale / Partners
+    price: 5000
+    cadence: Annual Wholesale ($333/domain/yr)
+    frameworks:
+    - 15 Client Core Binders + White-Label Rights
+    template_path: templates/deliverables/partner_portfolio15_folio_8p.html
+    expected_pages: 8
+    seal_type: MSP Co-Branded Seal
+    ui_bar_hook: Partner Portal Bond Allocator
+    gate_required_fields:
+    - msp_company_name
+    - msp_logo_url
+    - 15_client_domains
+  - sku: B1-WHS-06
+    name: 'Series IV: MSP Leader Pack Rollup'
+    division: Wholesale / Partners
+    price: 500
+    cadence: Monthly
+    frameworks:
+    - vCISO Book-Wide Risk Ranking (A-F) Dashboard
+    template_path: templates/deliverables/partner_leaderpack_dashboard_4p.html
+    expected_pages: 4
+    seal_type: Executive Rollup Seal
+    ui_bar_hook: vCISO Executive Console
+    gate_required_fields:
+    - msp_admin_email
+    - portfolio_risk_weights
+  auxiliary_brainstorms:
+  - sku: B1-AUX-01
+    name: Stand-Alone Treasury OFAC Sanctions Screen
+    division: Auxiliary
+    price: 150
+    cadence: One-Time ($49/mo Recurring)
+    frameworks:
+    - U.S. Treasury OFAC SDN Automated Clearance
+    template_path: templates/deliverables/aux_ofac_screen_1p.html
+    expected_pages: 1
+    seal_type: Treasury Stamp
+    ui_bar_hook: Omnibar Quick Tool
+    gate_required_fields:
+    - entity_legal_name
+    - country_code
+  - sku: B1-AUX-02
+    name: Incident Freeze Retainer
+    division: Auxiliary
+    price: 250
+    cadence: Monthly Standby ($750 Activation Fee)
+    frameworks:
+    - Emergency 72h CIRCIA & SEC 4-Day Telemetry Freeze
+    template_path: templates/deliverables/aux_incident_freeze_4p.html
+    expected_pages: 4
+    seal_type: Emergency Incident Seal
+    ui_bar_hook: Incident Response Hot-Button
+    gate_required_fields:
+    - emergency_incident_officer_phone
+    - retainer_active_token
+  - sku: B1-AUX-03
+    name: Pre-Renewal Readiness Snapshot
+    division: Auxiliary
+    price: 750
+    cadence: One-Time
+    frameworks:
+    - 90-Day Pre-Renewal Underwriter Defensibility Check
+    template_path: templates/deliverables/aux_renewal_snapshot_4p.html
+    expected_pages: 4
+    seal_type: Pre-Renewal Clearance Seal
+    ui_bar_hook: Renewal Countdown Widget
+    gate_required_fields:
+    - current_carrier_name
+    - policy_expiration_date
+    - current_premium_amount
+  - sku: B1-AUX-04
+    name: M&A Buy-Side Technical Due Diligence Packet
+    division: Auxiliary
+    price: 1500
+    cadence: One-Time
+    frameworks:
+    - Private Equity Technical Hygiene & Debt Verification
+    template_path: templates/deliverables/aux_ma_diligence_8p.html
+    expected_pages: 8
+    seal_type: M&A Buy-Side Seal
+    ui_bar_hook: PE Deal Room Ingestion
+    gate_required_fields:
+    - target_acquisition_domain
+    - deal_counsel_email
+customer_operations_and_vault_ledger_schema:
+  sqlite_tables:
+    customers:
+    - client_id TEXT PRIMARY KEY
+    - company_name TEXT NOT NULL
+    - domain TEXT UNIQUE NOT NULL
+    - primary_sector TEXT NOT NULL
+    - risk_officer_email TEXT NOT NULL
+    - phone TEXT
+    - vault_subdomain TEXT NOT NULL
+    - account_status TEXT DEFAULT 'ACTIVE'
+    - created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    orders:
+    - order_id TEXT PRIMARY KEY
+    - client_id TEXT REFERENCES customers(client_id)
+    - sku TEXT NOT NULL
+    - retail_price REAL NOT NULL
+    - billing_cadence TEXT NOT NULL
+    - template_path TEXT NOT NULL
+    - expected_pages INTEGER NOT NULL
+    - actual_pages INTEGER
+    - order_status TEXT DEFAULT 'ISSUED'
+    - created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    sha_seals_registry:
+    - seal_number TEXT PRIMARY KEY
+    - order_id TEXT REFERENCES orders(order_id)
+    - target_domain TEXT NOT NULL
+    - sha256_hash TEXT NOT NULL
+    - seal_type TEXT NOT NULL
+    - issuer_authority TEXT DEFAULT 'BURN-1 Algorithmic Signer & Anergi.io'
+    - verification_identifier TEXT NOT NULL
+    - tamper_status TEXT DEFAULT 'VERIFIED'
+    - issued_timestamp_utc TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    quarterly_rescan_schedule:
+    - schedule_id TEXT PRIMARY KEY
+    - client_id TEXT REFERENCES customers(client_id)
+    - target_domain TEXT NOT NULL
+    - total_scans_allocated INTEGER DEFAULT 4
+    - scans_completed INTEGER DEFAULT 1
+    - scans_remaining INTEGER DEFAULT 3
+    - last_scan_date DATE
+    - next_rescan_date DATE
+    - cadence_days INTEGER DEFAULT 90
+    - lifecycle_state TEXT DEFAULT 'ACTIVE_INTERVAL'
+quarterly_rescan_lifecycle_engine:
+  interval_days: 90
+  total_annual_scans: 4
+  cron_trigger: Daily OS startup script or scheduled server timer
+  state_machine:
+    Day_0: 'Purchase B1-COR-03 ($1,000) -> Baseline Scan executed -> SHA Seal #001
+      stamped -> scans_remaining = 3 -> next_rescan_date = Day_0 + 90'
+    Day_90: 'Worker detects next_rescan_date <= Today -> Runs 16-part outside-in telemetry
+      -> Diff against Day 0 -> Generates Delta Binder -> Stamped SHA Seal #002 ->
+      scans_remaining = 2 -> next_rescan_date = Day_90 + 90'
+    Day_180: 'Worker executes Q2 Rescan -> Stamped SHA Seal #003 -> scans_remaining
+      = 1 -> next_rescan_date = Day_180 + 90'
+    Day_270: 'Worker executes Q3 Rescan -> Stamped SHA Seal #004 -> scans_remaining
+      = 0 -> next_rescan_date = Day_270 + 90 -> Sets notification_sent_flag = 1 (Triggers
+      30-day policy renewal notice)'
+    Day_360: Renewal expiration window opens -> Prompts risk officer to renew Annual
+      Core Subscription

@@ -1595,15 +1595,44 @@
   async function submitDivisionOrder(formData) {
     const divKey = formData.division_origin || getActiveDivisionKey();
     const profile = DIVISION_BOT_PROFILES[divKey] || DIVISION_BOT_PROFILES.freezer;
-    const domain = formData.client_domain || 'client.burn-1.com';
+    const domain = (formData.client_domain || 'client.burn-1.com').trim().toLowerCase();
     const email = formData.contact_email || (ledgerState.user && ledgerState.user.email) || 'exec@burn-1.com';
     const prod = formData.product_type || profile.tiers[0].name;
     const amt = String(formData.amount_paid || '99.00');
+    const divSkuMap = { freezer: 'B1-FRZ-02', acid: 'B1-ACD-02', times2: 'B1-TM2-02', sizzlean: 'B1-SIZ-08' };
+    const sku = formData.sku || divSkuMap[divKey] || 'B1-COR-03';
+
+    try {
+      const apiRes = await fetch('/api/divisions/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          division_origin: divKey,
+          sku,
+          client_domain: domain,
+          contact_email: email,
+          product_type: prod,
+          amount_paid: amt,
+          risk_index_score: formData.risk_index_score || '',
+          attestation: formData.attestation || {},
+          auto_sync: true
+        })
+      });
+      if (apiRes.ok) {
+        const backendData = await apiRes.json();
+        if (backendData && backendData.queued_order) {
+          ledgerState.orders = [backendData.queued_order].concat(ledgerState.orders || []).slice(0, 15);
+          saveLedgerState(ledgerState);
+          return backendData;
+        }
+      }
+    } catch (e) {}
 
     const sha = generateDeterministicSha256(domain + '|' + prod + '|' + new Date().toISOString());
     const ord = {
       order_id: 'ORD-' + divKey.slice(0, 3).toUpperCase() + '-' + Math.floor(100000 + Math.random() * 900000),
       division_origin: divKey,
+      sku,
       client_domain: domain,
       contact_email: email,
       product_type: prod,

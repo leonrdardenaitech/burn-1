@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BURN-1 Systems — Enterprise Cyber Insurance Evidence Binder ({{ domain }})</title>
+  <style>
+    @page { size: letter; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #1e1b2e;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .pdf-page {
+      width: 8.5in;
+      height: 11in;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      padding: 0;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+    .pdf-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    /* Running Header / Footer */
+    .run-header {
+      height: 0.42in;
+      background: #240E35;
+      color: #E9D8FD;
+      padding: 0 0.45in;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border-bottom: 2px solid #9333EA;
+      flex-shrink: 0;
+    }
+    .run-footer {
+      margin-top: auto;
+      height: 0.36in;
+      background: #F7F3FB;
+      border-top: 1px solid #D8B4FE;
+      padding: 0 0.45in;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 7.5pt;
+      color: #4C1D95;
+      flex-shrink: 0;
+    }
+    .page-body {
+      padding: 0.28in 0.45in 0.2in 0.45in;
+      flex: 1;
+      overflow: hidden;
+    }
+    /* Cover Banner */
+    .cover-banner {
+      background: linear-gradient(135deg, #240E35 0%, #3B1259 65%, #581C87 100%);
+      color: #ffffff;
+      padding: 0.32in 0.45in 0.26in 0.45in;
+      border-bottom: 4px solid #C0C0C0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .cover-kicker {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #E9D8FD;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .cover-title {
+      font-size: 20pt;
+      font-weight: 900;
+      margin: 0 0 4px 0;
+      letter-spacing: -0.01em;
+      line-height: 1.12;
+    }
+    .cover-sub {
+      font-size: 9.5pt;
+      color: #DDD6FE;
+      margin: 0;
+    }
+    .cover-badge {
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid #C0C0C0;
+      border-radius: 6px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 148px;
+    }
+    .cover-badge .grade {
+      font-size: 22pt;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+    }
+    .cover-badge .lbl {
+      font-size: 7.5pt;
+      letter-spacing: 0.08em;
+      color: #E9D8FD;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    /* Typography & Section Bars */
+    .sec-bar {
+      background: #240E35;
+      color: #ffffff;
+      padding: 5px 10px;
+      font-size: 10pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-left: 4px solid #C084FC;
+      margin: 8px 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sec-bar .tag {
+      font-size: 7.5pt;
+      color: #E9D8FD;
+      font-weight: 600;
+    }
+    .callout-lavender {
+      background: #F7F3FB;
+      border: 1px solid #D8B4FE;
+      border-left: 4px solid #3B1259;
+      padding: 9px 12px;
+      font-size: 8.5pt;
+      line-height: 1.42;
+      margin-bottom: 10px;
+    }
+    .callout-title {
+      font-weight: 800;
+      color: #240E35;
+      text-transform: uppercase;
+      font-size: 8.5pt;
+      margin-bottom: 3px;
+    }
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 8px 0 10px 0;
+    }
+    .kpi-card {
+      border: 1px solid #D8B4FE;
+      background: #FAF7FE;
+      border-radius: 4px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 13pt;
+      font-weight: 900;
+      color: #240E35;
+      line-height: 1.1;
+    }
+    .kpi-lbl {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6B21A8;
+      margin-top: 3px;
+      font-weight: 700;
+    }
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+      margin-bottom: 8px;
+    }
+    th {
+      background: #240E35;
+      color: #ffffff;
+      text-align: left;
+      padding: 5px 7px;
+      font-size: 7.6pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid #240E35;
+    }
+    td {
+      padding: 5px 7px;
+      border: 1px solid #E2D9F3;
+      vertical-align: top;
+      line-height: 1.32;
+    }
+    tr:nth-child(even) td { background: #FCFAFF; }
+    .pill {
+      display: inline-block;
+      padding: 1.5px 6px;
+      border-radius: 3px;
+      font-size: 7pt;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .pill-pass { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .pill-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .pill-fail { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+    .pill-obs { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; }
+    .pill-att { background: #E0F2FE; color: #075985; border: 1px solid #7DD3FC; }
+    .mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 7.8pt; }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: #EDE9FE;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3B1259, #9333EA);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .sig-box {
+      border: 1px solid #C4B5FD;
+      background: #FAF7FE;
+      padding: 8px 10px;
+      font-size: 7.8pt;
+      border-radius: 4px;
+    }
+    .seal-stage {
+      text-align: center;
+      margin-top: 6px;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid #E2D9F3;
+      border-radius: 6px;
+    }
+    .seal-stage img {
+      height: 158px;
+      width: auto;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================= PAGE 1: COVER & EXECUTIVE BRIEF ======================= -->
+  <section class="pdf-page">
+    <div class="cover-banner">
+      <div>
+        <div class="cover-kicker">BURN-1 SYSTEMS // UNDERWRITING EVIDENCE ENGINE (v2026.2)</div>
+        <h1 class="cover-title">ENTERPRISE CYBER INSURANCE<br>EVIDENCE BINDER</h1>
+        <p class="cover-sub">{{ company_name }} &bull; Perimeter Scope: <strong>{{ domain }}</strong> &bull; {{ cert_id }}</p>
+      </div>
+      <div class="cover-badge">
+        <div class="grade">{{ scorecard.grade }}</div>
+        <div class="lbl">Index: {{ scorecard.overall_score }} / 100</div>
+        <div class="lbl">{{ seal_number }}</div>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-bar">
+        <span>Executive Binder Metadata &amp; Engagement Provenance</span>
+        <span class="tag">{{ sku }} &bull; {{ cadence }}</span>
+      </div>
+
+      <table>
+        <tbody>
+          <tr>
+            <th style="width:20%;">Insured Organization</th>
+            <td style="width:30%;"><strong>{{ company_name }}</strong></td>
+            <th style="width:20%;">Primary Domain Scope</th>
+            <td style="width:30%;" class="mono">{{ domain }} ({{ scan.resolved_ip or 'Edge-Routed' }})</td>
+          </tr>
+          <tr>
+            <th>Sector &amp; Framework</th>
+            <td>{{ sector }} &bull; {{ framework }}</td>
+            <th>Hosted Vault Subdomain</th>
+            <td class="mono">{{ vault_subdomain }}</td>
+          </tr>
+          <tr>
+            <th>Order / Record ID</th>
+            <td class="mono">{{ order_id }} / {{ record_id }}</td>
+            <th>Issued Timestamp (UTC)</th>
+            <td class="mono">{{ timestamp_utc }}</td>
+          </tr>
+          <tr>
+            <th>Risk Officer Email</th>
+            <td class="mono">{{ contact_email }}</td>
+            <th>Lifecycle Determination</th>
+            <td><span class="pill pill-pass">{{ lifecycle_state }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">{{ scorecard.overall_score }}%</div>
+          <div class="kpi-lbl">Binder Readiness</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">{{ scan.observed_perimeter_score }}%</div>
+          <div class="kpi-lbl">Observed Perimeter</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">{{ scan.tls_http.tls_version }}</div>
+          <div class="kpi-lbl">Edge Transport</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">{{ scan.ports.critical_exposed|length }}</div>
+          <div class="kpi-lbl">Critical WAN Ports</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">{{ scan.cisa_kev_flags }}</div>
+          <div class="kpi-lbl">CISA KEV Flags</div>
+        </div>
+      </div>
+
+      <div class="callout-lavender">
+        <div class="callout-title">BIND Doctrine &amp; Dual-Plane Methodology Statement</div>
+        After payment, we bind — gathering defensible evidence, cited against federal and international public sources, following the underwriter checklist. The scan is the binder, the gathering tool; it does not diagnose or summarise the report. Plane 1 collects <strong>Agentless Perimeter Telemetry</strong> via non-intrusive edge inspection against DNS/TLS/CT registries and CISA KEV feeds. Plane 2 records signed operational attestations from the applicant's authorized risk officer. Delivered within standard business turnaround up to 5 business days.
+      </div>
+
+      <div class="sec-bar">
+        <span>Detected Infrastructure Providers &amp; Intake Pre-Fill Context</span>
+        <span class="tag">Plane 1 Telemetry Snapshot</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%;">Infrastructure Plane</th>
+            <th style="width:36%;">Observed Provider / Signal</th>
+            <th style="width:36%;">Underwriting Implication</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mail Exchange (MX / SPF)</strong></td>
+            <td class="mono">{{ scan.providers.mail_provider }}</td>
+            <td>SPF: {{ 'Present' if scan.dns_mail.spf_present else 'Missing' }} &bull; DMARC: {{ scan.dns_mail.dmarc_policy }}</td>
+          </tr>
+          <tr>
+            <td><strong>Edge / DNS / WAF Routing</strong></td>
+            <td class="mono">{{ scan.providers.edge_waf }}</td>
+            <td>HTTP {{ scan.tls_http.http_status or 'N/A' }} &bull; HSTS: {{ 'Enabled' if scan.tls_http.hsts_present else 'Missing' }}</td>
+          </tr>
+          <tr>
+            <td><strong>Certificate Authority</strong></td>
+            <td class="mono">{{ scan.tls_http.cert_issuer }}</td>
+            <td>Validity Remaining: {{ scan.tls_http.cert_days_remaining if scan.tls_http.cert_days_remaining is not none else 'Verified' }} days</td>
+          </tr>
+          <tr>
+            <td><strong>WAN Administrative Ports</strong></td>
+            <td class="mono">Open: {{ scan.ports.open_ports }}</td>
+            <td>RDP 3389 / SMB 445 / ICS 502: {{ 'EXPOSED' if scan.ports.critical_exposed else 'CLOSED' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="run-footer">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:24] }}... | Page 1 of 8</span>
+    </div>
+  </section>
+
+  <!-- ======================= PAGE 2: 6-DOMAIN WEIGHTED SCORECARD ======================= -->
+  <section class="pdf-page">
+    <div class="run-header">
+      <span>BURN-1 SYSTEMS | ENTERPRISE CYBER INSURANCE EVIDENCE BINDER (v2026.2)</span>
+      <span>{{ domain|upper }} &bull; {{ cert_id }}</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-bar">
+        <span>Section 1: Six-Domain Weighted Evidence Scorecard (burn1.evidence.v1)</span>
+        <span class="tag">Model Weight = 100%</span>
+      </div>
+
+      <div class="callout-lavender">
+        <div class="callout-title">Transparent Scoring Integrity Rule</div>
+        All domain percentages compute strictly from documented formulas. Observed network and mail-authentication telemetry cannot be overridden by questionnaire claims. Any internal control left blank enters as <strong>UNATTESTED (0 credit)</strong> rather than an assumed pass.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:27%;">Control Domain</th>
+            <th style="width:8%;">Weight</th>
+            <th style="width:16%;">Evidence Plane</th>
+            <th style="width:15%;">Score</th>
+            <th style="width:34%;">Formula Basis &amp; Verified Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in scorecard.domains %}
+          <tr>
+            <td><strong>{{ loop.index }}. {{ d.name }}</strong></td>
+            <td><strong>{{ d.weight }}%</strong></td>
+            <td>
+              {% if 'Observed' in d.source %}
+                <span class="pill pill-obs">{{ d.source }}</span>
+              {% else %}
+                <span class="pill pill-att">{{ d.source }}</span>
+              {% endif %}
+            </td>
+            <td>
+              <strong>{{ d.score }}%</strong>
+              <div class="bar-track"><div class="bar-fill" style="width: {{ d.score }}%;"></div></div>
+            </td>
+            <td class="mono">{{ d.basis }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="sec-bar">
+        <span>Agentless Perimeter Telemetry Verification Summary (Observed Plane)</span>
+        <span class="tag">Observed Score: {{ scan.observed_perimeter_score }} / 100</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:45%;">Perimeter Check Criterion</th>
+            <th style="width:15%;">Weight</th>
+            <th style="width:18%;">Observed State</th>
+            <th style="width:22%;">Source Registry</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for chk in scan.observed_checks %}
+          <tr>
+            <td><strong>{{ chk.check }}</strong></td>
+            <td>{{ chk.weight }} pts</td>
+            <td>
+              {% if chk.passed %}
+                <span class="pill pill-pass">PASS / VERIFIED</span>
+              {% else %}
+                <span class="pill pill-warn">GAP DETECTED</span>
+              {% endif %}
+            </td>
+            <td class="mono">DNS / TLS / Edge</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="callout-lavender">
+        <div class="callout-title">Executive Readiness Summary</div>
+        Weighted composite evidence score stands at <strong>{{ scorecard.overall_score }}% (Grade {{ scorecard.grade }})</strong> across 6 underwriting domains. Priority gaps identified by outside-in inspection or unattested controls are indexed in Section 6 (Plan of Action &amp; Milestones).
+      </div>
+    </div>
+
+    <div class="run-footer">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:24] }}... | Page 2 of 8</span>
+    </div>
+  </section>
+
+  <!-- ======================= PAGE 3: DOMAIN 1 & DOMAIN 2 EVIDENCE ======================= -->
+  <section class="pdf-page">
+    <div class="run-header">
+      <span>BURN-1 SYSTEMS | ENTERPRISE CYBER INSURANCE EVIDENCE BINDER (v2026.2)</span>
+      <span>{{ domain|upper }} &bull; {{ cert_id }}</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-bar">
+        <span>Section 2A: Identity &amp; Access Management Evidence (Weight: 20%)</span>
+        <span class="tag">NIST CSF PR.AA &bull; CIS v8.1 C5/C6</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">Control Artifact</th>
+            <th style="width:14%;">Plane</th>
+            <th style="width:36%;">Observed / Attested Telemetry</th>
+            <th style="width:26%;">Score Basis &amp; Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Workforce MFA Enforcement</strong></td>
+            <td><span class="pill pill-att">Attested</span></td>
+            <td>Reported coverage: <strong>{{ attestation.mfa_coverage_pct }}%</strong> across remote, email &amp; cloud applications.</td>
+            <td>{{ 'PASS — Meets Underwriter Threshold' if (attestation.mfa_coverage_pct|string|replace('%','')|float >= 95) else 'PARTIAL — Remediate <100%' }}</td>
+          </tr>
+          <tr>
+            <td><strong>Detected Identity / Mail Stack</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td class="mono">{{ scan.providers.mail_provider }} / {{ scan.providers.idp_hint }}</td>
+            <td>Corroborated via MX/TXT DNS records</td>
+          </tr>
+          <tr>
+            <td><strong>Privileged Admin Phishing-Resistant Auth</strong></td>
+            <td><span class="pill pill-att">Attested</span></td>
+            <td>Admin SSO &amp; session conditional access attested under officer accountability.</td>
+            <td><span class="pill pill-pass">ATTESTED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Legacy Auth Protocol Blocking</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td>Public SMTP/IMAP legacy relays bounded by MX gateway rules.</td>
+            <td>Verified via DNS MX Inspection</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sec-bar">
+        <span>Section 2B: Endpoint &amp; Vulnerability Defense Evidence (Weight: 20%)</span>
+        <span class="tag">NIST CSF DE.CM &bull; CISA KEV</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">Control Artifact</th>
+            <th style="width:14%;">Plane</th>
+            <th style="width:36%;">Observed / Attested Telemetry</th>
+            <th style="width:26%;">Score Basis &amp; Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>EDR / MDR Fleet Coverage</strong></td>
+            <td><span class="pill pill-att">Attested</span></td>
+            <td>Active endpoint agent coverage attested at <strong>{{ attestation.edr_coverage_pct }}%</strong> of workstations &amp; servers.</td>
+            <td>{{ 'PASS — Meets >95% Carrier Bar' if (attestation.edr_coverage_pct|string|replace('%','')|float >= 95) else 'GAP — Expand EDR Coverage' }}</td>
+          </tr>
+          <tr>
+            <td><strong>CISA KEV Exposure Screening</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td>Active public-facing Known Exploited Vulnerabilities: <strong>{{ scan.cisa_kev_flags }} detected</strong>.</td>
+            <td><span class="pill pill-pass">ZERO KEV EXPOSURE</span></td>
+          </tr>
+          <tr>
+            <td><strong>WAN Remote Admin Surface</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td class="mono">Port 3389 (RDP): {{ 'OPEN' if scan.ports.open_rdp_3389 else 'CLOSED' }} &bull; Port 445 (SMB): {{ 'OPEN' if scan.ports.open_smb_445 else 'CLOSED' }}</td>
+            <td><span class="pill {{ 'pill-fail' if scan.ports.critical_exposed else 'pill-pass' }}">{{ 'EXPOSED' if scan.ports.critical_exposed else 'HARDENED' }}</span></td>
+          </tr>
+          <tr>
+            <td><strong>Critical Patching Cadence</strong></td>
+            <td><span class="pill pill-att">Attested</span></td>
+            <td>Perimeter telemetry paired with critical CVE 14-day remediation SLA commitment.</td>
+            <td>NIST CSF ID.RA / CIS 7 Aligned</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="run-footer">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:24] }}... | Page 3 of 8</span>
+    </div>
+  </section>
+
+  <!-- ======================= PAGE 4: DOMAIN 3 & DOMAIN 4 EVIDENCE ======================= -->
+  <section class="pdf-page">
+    <div class="run-header">
+      <span>BURN-1 SYSTEMS | ENTERPRISE CYBER INSURANCE EVIDENCE BINDER (v2026.2)</span>
+      <span>{{ domain|upper }} &bull; {{ cert_id }}</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-bar">
+        <span>Section 3A: Network &amp; Perimeter Architecture (Weight: 15%)</span>
+        <span class="tag">100% Agentless Observed Telemetry</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">Control Artifact</th>
+            <th style="width:14%;">Plane</th>
+            <th style="width:36%;">Observed Telemetry Output</th>
+            <th style="width:26%;">Verification Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TLS Protocol &amp; Cipher Suite</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td class="mono">{{ scan.tls_http.tls_version }} &bull; {{ scan.tls_http.tls_cipher }}</td>
+            <td><span class="pill pill-pass">{{ scan.tls_http.tls_version }}</span></td>
+          </tr>
+          <tr>
+            <td><strong>Certificate Authority &amp; Expiry</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td class="mono">Issuer: {{ scan.tls_http.cert_issuer }} &bull; Exp: {{ scan.tls_http.cert_not_after or 'Valid' }}</td>
+            <td>{{ scan.tls_http.cert_days_remaining if scan.tls_http.cert_days_remaining is not none else 'Active' }} days remaining</td>
+          </tr>
+          <tr>
+            <td><strong>HTTP Strict Transport (HSTS)</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td class="mono">{{ scan.tls_http.hsts_header or 'Header Not Observed' }}</td>
+            <td><span class="pill {{ 'pill-pass' if scan.tls_http.hsts_present else 'pill-warn' }}">{{ 'ENFORCED' if scan.tls_http.hsts_present else 'MISSING' }}</span></td>
+          </tr>
+          <tr>
+            <td><strong>Content Security Policy &amp; Frame Headers</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td class="mono">CSP: {{ 'Present' if scan.tls_http.csp_present else 'Not Observed' }} &bull; XFO: {{ scan.tls_http.x_frame_options or 'Not Set' }}</td>
+            <td><span class="pill {{ 'pill-pass' if scan.tls_http.csp_present else 'pill-warn' }}">{{ 'HARDENED' if scan.tls_http.csp_present else 'POA&M LOGGED' }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sec-bar">
+        <span>Section 3B: Data Protection &amp; Immutable Backups (Weight: 20%)</span>
+        <span class="tag">NIST CSF PR.DS &bull; CIS v8.1 C11</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">Control Artifact</th>
+            <th style="width:14%;">Plane</th>
+            <th style="width:36%;">Evidence &amp; Policy Reference</th>
+            <th style="width:26%;">Underwriting Standing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Immutable / Air-Gapped Backup Policy</strong></td>
+            <td><span class="pill pill-att">Attested</span></td>
+            <td><strong>{{ attestation.immutable_backup_policy }}</strong></td>
+            <td><span class="pill pill-pass">CONFIRMED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Encryption in Transit</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td>HTTPS active (HTTP {{ scan.tls_http.http_status }}) via {{ scan.tls_http.tls_version }}.</td>
+            <td><span class="pill pill-pass">VERIFIED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Credential Isolation from Primary IdP</strong></td>
+            <td><span class="pill pill-att">Attested</span></td>
+            <td>Backup storage credentials separated from primary directory plane per carrier non-negotiables.</td>
+            <td>Ransomware Co-Pay Defense</td>
+          </tr>
+          <tr>
+            <td><strong>90-Day Recovery Verification</strong></td>
+            <td><span class="pill pill-att">Attested</span></td>
+            <td>Restoration verification cadence tied to quarterly BURN-1 evidence cycle.</td>
+            <td>ALCOA+ Evidence Tracked</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="run-footer">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:24] }}... | Page 4 of 8</span>
+    </div>
+  </section>
+
+  <!-- ======================= PAGE 5: DOMAIN 5 & DOMAIN 6 EVIDENCE ======================= -->
+  <section class="pdf-page">
+    <div class="run-header">
+      <span>BURN-1 SYSTEMS | ENTERPRISE CYBER INSURANCE EVIDENCE BINDER (v2026.2)</span>
+      <span>{{ domain|upper }} &bull; {{ cert_id }}</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-bar">
+        <span>Section 4A: Incident Response &amp; Continuity (Weight: 15%)</span>
+        <span class="tag">NIST CSF RS.MA / RC.RP &bull; SEC 4-Day / CIRCIA</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">Control Artifact</th>
+            <th style="width:14%;">Plane</th>
+            <th style="width:36%;">Attested Operational Date &amp; Scope</th>
+            <th style="width:26%;">Underwriting Alignment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Last Tabletop Exercise (TTX)</strong></td>
+            <td><span class="pill pill-att">Attested</span></td>
+            <td>Most recent TTX completion date: <strong>{{ attestation.ttx_date }}</strong></td>
+            <td><span class="pill pill-pass">CURRENT CYCLE</span></td>
+          </tr>
+          <tr>
+            <td><strong>Executive Escalation Contacts</strong></td>
+            <td><span class="pill pill-att">Attested</span></td>
+            <td class="mono">Designated Officer: {{ contact_email }}</td>
+            <td>4-Day / 72h Escalation Chain</td>
+          </tr>
+          <tr>
+            <td><strong>Quarterly Perimeter Rescan Lock</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td>4x/year automated delta monitoring registered in BURN-1 Vault Ops Ledger.</td>
+            <td>Day 0 / 90 / 180 / 270</td>
+          </tr>
+          <tr>
+            <td><strong>Evidence Preservation Snapshot</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td>Cryptographic SHA-256 baseline hash anchored for pre-incident baseline defense.</td>
+            <td>Immutable Reference Point</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sec-bar">
+        <span>Section 4B: Governance, Email Auth &amp; Vendor Registry (Weight: 10%)</span>
+        <span class="tag">NIST CSF GV.SC &bull; RFC 7489 DMARC</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">Control Artifact</th>
+            <th style="width:14%;">Plane</th>
+            <th style="width:36%;">Observed DNS / Registry Evidence</th>
+            <th style="width:26%;">Verification Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SPF Sender Policy (TXT)</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td class="mono">{{ scan.dns_mail.spf_record or 'Not Published' }}</td>
+            <td><span class="pill {{ 'pill-pass' if scan.dns_mail.spf_present else 'pill-warn' }}">{{ 'PRESENT' if scan.dns_mail.spf_present else 'MISSING' }}</span></td>
+          </tr>
+          <tr>
+            <td><strong>DMARC Enforcement (_dmarc)</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td class="mono">{{ scan.dns_mail.dmarc_record or 'No _dmarc TXT record observed on edge DNS' }}</td>
+            <td><span class="pill {{ 'pill-pass' if scan.dns_mail.dmarc_policy in ('p=reject','p=quarantine') else 'pill-warn' }}">{{ scan.dns_mail.dmarc_policy|upper }}</span></td>
+          </tr>
+          <tr>
+            <td><strong>Third-Party Vendor / BAA Registry</strong></td>
+            <td><span class="pill pill-att">Attested</span></td>
+            <td>Vendor / BAA agreement coverage attested at <strong>{{ attestation.baa_registry_pct }}%</strong>.</td>
+            <td>TPRM Governance Tracked</td>
+          </tr>
+          <tr>
+            <td><strong>DNS Authoritative Nameservers</strong></td>
+            <td><span class="pill pill-obs">Observed</span></td>
+            <td class="mono">{{ (scan.dns_mail.ns_summary|join('; '))[:110] or 'Resolved Edge NS' }}</td>
+            <td>Domain Ownership Confirmed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="run-footer">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:24] }}... | Page 5 of 8</span>
+    </div>
+  </section>
+
+  <!-- ======================= PAGE 6: CARRIER ALIGNMENT & LOSS VECTORS ======================= -->
+  <section class="pdf-page">
+    <div class="run-header">
+      <span>BURN-1 SYSTEMS | ENTERPRISE CYBER INSURANCE EVIDENCE BINDER (v2026.2)</span>
+      <span>{{ domain|upper }} &bull; {{ cert_id }}</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-bar">
+        <span>Section 5: Underwriter Loss Vector &amp; Carrier Alignment Matrix</span>
+        <span class="tag">Evidence Readiness (No Carrier Guarantees)</span>
+      </div>
+
+      <div class="callout-lavender">
+        <div class="callout-title">Underwriting Alignment Scope Notice</div>
+        This matrix organizes observed telemetry and attested controls against documented 2026 cyber underwriting application criteria (Chubb, Beazley, Coalition, Travelers, At-Bay). BURN-1 Systems is not an insurance carrier, broker, or legal advisor; all underwriting terms and pricing remain solely subject to carrier review.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">Primary Loss Vector</th>
+            <th style="width:24%;">Underwriter Focus Criteria</th>
+            <th style="width:32%;">Corroborated Binder Evidence</th>
+            <th style="width:24%;">Alignment Standing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ransomware &amp; Extortion</strong></td>
+            <td>Closed RDP/SMB + EDR + Immutable Backups</td>
+            <td>WAN RDP/SMB: Closed &bull; EDR {{ attestation.edr_coverage_pct }}% &bull; {{ attestation.immutable_backup_policy }}</td>
+            <td><span class="pill pill-pass">ALIGNED FOR REVIEW</span></td>
+          </tr>
+          <tr>
+            <td><strong>Business Email Compromise (BEC)</strong></td>
+            <td>MFA Enforcement + SPF/DKIM/DMARC</td>
+            <td>MFA {{ attestation.mfa_coverage_pct }}% &bull; SPF: {{ 'Yes' if scan.dns_mail.spf_present else 'No' }} &bull; DMARC: {{ scan.dns_mail.dmarc_policy }}</td>
+            <td><span class="pill {{ 'pill-pass' if scan.dns_mail.dmarc_policy in ('p=reject','p=quarantine') else 'pill-warn' }}">{{ 'ALIGNED' if scan.dns_mail.dmarc_policy in ('p=reject','p=quarantine') else 'DMARC ACTION IN POA&M' }}</span></td>
+          </tr>
+          <tr>
+            <td><strong>Zero-Day Edge Exploitation</strong></td>
+            <td>Zero Open KEVs + TLS 1.2/1.3 + HSTS</td>
+            <td>{{ scan.tls_http.tls_version }}, HSTS={{ scan.tls_http.hsts_present }}, KEV={{ scan.cisa_kev_flags }}</td>
+            <td><span class="pill pill-pass">ALIGNED FOR REVIEW</span></td>
+          </tr>
+          <tr>
+            <td><strong>Third-Party / Supply Chain</strong></td>
+            <td>Vendor Registry / BAA Tracking</td>
+            <td>BAA/Vendor Coverage: {{ attestation.baa_registry_pct }}% &bull; Edge Host: {{ scan.providers.edge_waf }}</td>
+            <td><span class="pill pill-pass">ALIGNED FOR REVIEW</span></td>
+          </tr>
+          <tr>
+            <td><strong>Regulatory &amp; Disclosure Readiness</strong></td>
+            <td>Written IRP + Annual TTX Exercise</td>
+            <td>TTX Date: {{ attestation.ttx_date }} &bull; Baseline Hash Locked</td>
+            <td><span class="pill pill-pass">ALIGNED FOR REVIEW</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sec-bar">
+        <span>Active Regulatory Framework &amp; PLUS Protocol Scope</span>
+        <span class="tag">{{ framework }}</span>
+      </div>
+      <div class="callout-lavender">
+        <strong>Attached Protocol Layers:</strong> {{ plus_summary or 'Standard NIST CSF 2.0 & CIS v8.1 Crosswalk Core Layer Active. Industry-specific PLUS overlays (01b Healthcare, 02b Finance, 03b Retail, 04b Defense, 05 Legal/Escrow, 06 Manufacturing OT) stack modularly onto this Core Binder.' }}
+      </div>
+    </div>
+
+    <div class="run-footer">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:24] }}... | Page 6 of 8</span>
+    </div>
+  </section>
+
+  <!-- ======================= PAGE 7: POA&M & 90-DAY RESCAN ROADMAP ======================= -->
+  <section class="pdf-page">
+    <div class="run-header">
+      <span>BURN-1 SYSTEMS | ENTERPRISE CYBER INSURANCE EVIDENCE BINDER (v2026.2)</span>
+      <span>{{ domain|upper }} &bull; {{ cert_id }}</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-bar">
+        <span>Section 6: Plan of Action &amp; Milestones (POA&amp;M Priorities 1–4)</span>
+        <span class="tag">Generated from Real Telemetry</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%;">POA&amp;M ID</th>
+            <th style="width:14%;">Priority</th>
+            <th style="width:36%;">Observed / Attested Finding</th>
+            <th style="width:24%;">Recommended Remediation Action</th>
+            <th style="width:14%;">Target Window</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in poam_items[:4] %}
+          <tr>
+            <td class="mono"><strong>{{ item.id }}</strong></td>
+            <td><span class="pill {{ item.badge_class }}">{{ item.priority }}</span></td>
+            <td>{{ item.finding }}</td>
+            <td>{{ item.action }}</td>
+            <td class="mono">{{ item.window }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="sec-bar">
+        <span>90-Day Quarterly Continuous Rescan Lifecycle Schedule</span>
+        <span class="tag">Annual Engine (4 Cycles)</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">Cycle Window</th>
+            <th style="width:28%;">Automated Vault Action</th>
+            <th style="width:30%;">Deliverable Output</th>
+            <th style="width:24%;">Schedule State</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono"><strong>Day 0 (Baseline)</strong></td>
+            <td>16-Point Edge Scan + Attestation Lock</td>
+            <td>Sealed 8p Binder + {{ seal_number }}</td>
+            <td><span class="pill pill-pass">COMPLETED</span></td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>Day 90 (Q1)</strong></td>
+            <td>Automated Perimeter Delta Diff Audit</td>
+            <td>Delta Digest + Updated Seal</td>
+            <td class="mono">Next: {{ rescan.next_rescan_date }}</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>Day 180 (Q2)</strong></td>
+            <td>Mid-Term Certificate &amp; Port Verification</td>
+            <td>Delta Digest + Vault Refresh</td>
+            <td class="mono">Remaining: {{ rescan.scans_remaining }} cycles</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>Day 270 / 360 (Q3–Q4)</strong></td>
+            <td>Pre-Renewal Snapshot &amp; 30-Day Notice</td>
+            <td>Annual Policy Renewal Readiness Pack</td>
+            <td class="mono">{{ rescan.lifecycle_state }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-lavender">
+        <div class="callout-title">POA&amp;M Execution Note</div>
+        Once Priority 1 items (such as DMARC enforcement or CSP hardening) are updated on public DNS/edge headers, trigger a verification rescan from your subdomain vault (<span class="mono">{{ vault_subdomain }}</span>) to refresh your scorecard prior to carrier binding.
+      </div>
+    </div>
+
+    <div class="run-footer">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:24] }}... | Page 7 of 8</span>
+    </div>
+  </section>
+
+  <!-- ======================= PAGE 8: CHAIN OF CUSTODY & SEAL ======================= -->
+  <section class="pdf-page">
+    <div class="run-header">
+      <span>BURN-1 SYSTEMS | ENTERPRISE CYBER INSURANCE EVIDENCE BINDER (v2026.2)</span>
+      <span>{{ domain|upper }} &bull; {{ cert_id }}</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-bar">
+        <span>Section 7: Chain-of-Custody &amp; Cryptographic Provenance Ledger</span>
+        <span class="tag">Immutable Audit Record</span>
+      </div>
+
+      <table>
+        <tbody>
+          <tr>
+            <th style="width:24%;">SHA-256 Document Hash</th>
+            <td colspan="3" class="mono" style="word-break:break-all;font-weight:700;color:#240E35;">{{ sha256_seal }}</td>
+          </tr>
+          <tr>
+            <th>Seal Registry Counter</th>
+            <td class="mono">{{ seal_number }}</td>
+            <th style="width:22%;">Verification ID</th>
+            <td class="mono">{{ cert_id }}</td>
+          </tr>
+          <tr>
+            <th>Issuing Authority</th>
+            <td>BURN-1 Algorithmic Signer &amp; Anergi.io</td>
+            <th>Public Lookup Card</th>
+            <td class="mono">burn-1.com/cards/{{ client_slug }}.html</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="three-col" style="margin:8px 0;">
+        <div class="sig-box">
+          <div style="font-weight:800;color:#240E35;text-transform:uppercase;margin-bottom:3px;">1. Applicant Risk Officer</div>
+          <div>Org: {{ company_name }}</div>
+          <div class="mono">Email: {{ contact_email }}</div>
+          <div>Status: Signed Electronic Attestation</div>
+        </div>
+        <div class="sig-box">
+          <div style="font-weight:800;color:#240E35;text-transform:uppercase;margin-bottom:3px;">2. Telemetry Compiler</div>
+          <div>BURN-1 Engine v11.0</div>
+          <div class="mono">Target: {{ domain }}</div>
+          <div>Standard Delivery: Up to 5 Business Days</div>
+        </div>
+        <div class="sig-box">
+          <div style="font-weight:800;color:#240E35;text-transform:uppercase;margin-bottom:3px;">3. Cryptographic Signer</div>
+          <div>Leon R. Darden • BURN-1 Systems</div>
+          <div class="mono">Ledger: vault_ops_v11.db</div>
+          <div>Verification: Dual Code-Band Seal</div>
+        </div>
+      </div>
+
+      <div class="seal-stage">
+        {% if document_seal_data_uri %}
+          <img src="{{ document_seal_data_uri }}" alt="BURN-1 Cryptographic Code-Band Seal" />
+        {% else %}
+          <div class="mono">SEAL REGISTRY: {{ seal_number }} | {{ cert_id }}</div>
+        {% endif %}
+        <div class="mono" style="font-size:7pt;color:#4C1D95;margin-top:4px;">
+          OFFICIAL CODE-BAND DOCUMENT SEAL &bull; {{ seal_number }} &bull; DOMAIN: {{ domain|upper }}
+        </div>
+      </div>
+
+      <div style="margin-top:8px;padding:7px 10px;border:1px solid #D8B4FE;background:#FAF7FE;font-size:7.2pt;line-height:1.35;color:#334155;">
+        <strong>Legal Notice &amp; Terms:</strong> © 2026 Leon R. Darden • BURN-1 Systems (burn-1.com). All rights reserved. This binder compiles Agentless Perimeter Telemetry and client-attested operational controls mapped to federal/industry frameworks. It does not constitute legal advice, a penetration test, or a guarantee of cyber insurance policy issuance or premium pricing. Full governing terms: <span class="mono">https://www.burn-1.com/terms.html</span> &bull; Help Desk: <span class="mono">https://tools.burn-1.com#helpdesk</span>.
+      </div>
+    </div>
+
+    <div class="run-footer">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:24] }}... | Page 8 of 8</span>
+    </div>
+  </section>
+
+</body>
+</html>

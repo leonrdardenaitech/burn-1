@@ -872,8 +872,20 @@
   </footer>
 
   <!-- RESIDENT PERSONA BOT & COSMO SIGN-IN -->
-  <!-- cosmo-widget.js removed (consolidated into universal-bot-controller) -->
-  <!-- division-bots.js removed (consolidated into universal-bot-controller) -->
+  <!-- Single Bot Rule: keep universal-bot-controller visible; expose lightweight API bridge for Burn1DivisionEngine -->
+  <script>
+    window.Burn1DivisionEngine = window.Burn1DivisionEngine || {
+      async submitOrder(formData) {
+        const res = await fetch('/api/divisions/intake', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ division_origin: 'freezer', sku: 'B1-FRZ-02', ...formData, auto_sync: true })
+        });
+        if (!res.ok) throw new Error('Division intake HTTP ' + res.status);
+        return await res.json();
+      }
+    };
+  </script>
 
   <!-- INTERACTIVE CONTROLS & LOGIC -->
   <script>

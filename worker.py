@@ -246,6 +246,8 @@ def enqueue_division_order(payload: dict) -> dict:
         "payment_status": payload.get("payment_status", "Completed"),
         "processed_status": "false",
         "risk_index_score": str(payload.get("risk_index_score", "")),
+        "sku": payload.get("sku", ""),
+        "attestation": payload.get("attestation") or {},
         "ordinance_citations": "",
         "sha256_seal": "",
         "vault_url": "",
@@ -366,6 +368,29 @@ def process_pending_queue(target_division: str = "all", remote_endpoint: str = "
 
             sub_prefix = domain.split(".")[0]
             vault_url = f"https://{div_origin}.burn-1.com/vault/{row.get('order_id', sub_prefix)}"
+
+            # Delegate canonical PDF/Seal/Ops DB build to burn1_deliverable_engine when complete
+            div_default_skus = {"freezer": "B1-FRZ-02", "acid": "B1-ACD-02", "times2": "B1-TM2-02", "sizzlean": "B1-SIZ-08"}
+            v11_sku = row.get("sku") or div_default_skus.get(div_origin, "B1-COR-03")
+            compiled_engine_res = None
+            try:
+                from burn1_deliverable_engine import compile_deliverable
+                compiled_engine_res = compile_deliverable(
+                    sku=v11_sku,
+                    domain=domain,
+                    customer_info={
+                        "company_name": f"{div_origin.upper()} Client ({domain})",
+                        "primary_sector": div_origin.capitalize(),
+                        "risk_officer_email": row.get("contact_email", "client@burn-1.com"),
+                    },
+                    attestation_payload=row.get("attestation") or {},
+                    send_email=False,
+                )
+                if compiled_engine_res.get("status") == "SUCCESS":
+                    sha256_seal = compiled_engine_res["sha256_seal"]
+                    vault_url = compiled_engine_res["receipt"]["deliverables"]["sealed_binder_pdf_url"]
+            except Exception as eng_err:
+                print(f"[!] Canonical engine notice for {domain}: {eng_err}")
 
             row["risk_index_score"] = str(scan_result["score"])
             row["ordinance_citations"] = scan_result["citations"]

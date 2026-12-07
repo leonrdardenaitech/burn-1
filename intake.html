@@ -172,19 +172,19 @@
                 <label class="block font-mono text-[10px] font-extrabold text-[#14452F] uppercase mb-1">
                   Applicant Organization Legal Name *
                 </label>
-                <input id="direct-entity-name" type="text" value="Continental Precision Manufacturing Inc." class="treasury-input" required>
+                <input id="direct-entity-name" type="text" value="" placeholder="e.g. Acme Systems Inc." class="treasury-input" required>
               </div>
               <div>
                 <label class="block font-mono text-[10px] font-extrabold text-[#14452F] uppercase mb-1">
                   Primary Corporate Domain (Telemetry Scope) *
                 </label>
-                <input id="direct-primary-domain" type="text" value="continental-precision.com" class="treasury-input" required>
+                <input id="direct-primary-domain" type="text" value="" placeholder="e.g. yourcompany.com" class="treasury-input" required>
               </div>
               <div>
                 <label class="block font-mono text-[10px] font-extrabold text-[#1B365D] uppercase mb-1">
                   Executive / Risk Officer Contact Email *
                 </label>
-                <input id="direct-contact-email" type="email" value="ciso@continental-precision.com" class="treasury-input" required>
+                <input id="direct-contact-email" type="email" value="" placeholder="ciso@yourcompany.com" class="treasury-input" required>
               </div>
               <div>
                 <label class="block font-mono text-[10px] font-extrabold text-[#1B365D] uppercase mb-1">
@@ -202,12 +202,12 @@
                 <label class="block font-mono text-[10px] font-extrabold text-[#14452F] uppercase mb-1">
                   Evidence Dossier Instrument Selection *
                 </label>
-                <select id="direct-package-tier" class="treasury-input">
-                  <option value="Core Binder ($1,000/yr)" selected>Core Binder ($1,000/yr)</option>
-                  <option value="Free Preview ($0)">Free Preview ($0)</option>
-                  <option value="One-Time Evidence Report ($500)">One-Time Evidence Report ($500)</option>
-                  <option value="Guidance PLUS (+$500/yr — $1,500/yr total)">Guidance PLUS (+$500/yr — $1,500/yr total)</option>
-                  <option value="Enforcement PLUS (+$750/yr — $1,750/yr total)">Enforcement PLUS (+$750/yr — $1,750/yr total)</option>
+                <select id="direct-package-tier" class="treasury-input" onchange="if(window.Burn1PrefillQuestionnaire) window.Burn1PrefillQuestionnaire.setSku(this.value)">
+                  <option value="B1-COR-03" selected>Core Evidence Binder — 8p Flagship ($1,000/yr)</option>
+                  <option value="B1-COR-01">Free Surface Preview — 1p ($0)</option>
+                  <option value="B1-COR-02">One-Time Evidence Report — 7p ($500)</option>
+                  <option value="B1-COR-04">Portfolio 5 Multi-Domain — 8p ($2,500/yr)</option>
+                  <option value="B1-COR-05">Portfolio 15 Enterprise — 8p ($5,000/yr)</option>
                 </select>
               </div>
               <div>
@@ -217,6 +217,9 @@
                 <input id="direct-broker-ref" type="text" value="Direct Policyholder Submission" class="treasury-input">
               </div>
             </div>
+
+            <!-- Dynamic Two-Plane Pre-Filled Questionnaire (Plane 1 Telemetry + Plane 2 Gate Fields) -->
+            <div id="burn1-prefill-questionnaire-mount"></div>
 
             <!-- Mandatory Governance Attestation Box -->
             <div class="p-3 rounded bg-[#FAF7F0] border border-[#14452F] text-xs font-mono text-[#111814] flex items-start gap-2.5">
@@ -391,6 +394,7 @@
   <!-- Single Bot Rule: Universal Clock Dial Trigger with Hardware Login, Dynamic Payment & Systems Guru -->
   <script src="js/universal-payment-controller.js"></script>
   <script src="js/universal-bot-controller.js"></script>
+  <script src="js/burn1-prefill-questionnaire.js"></script>
   <script src="js/burn1-audio-fx.js"></script>
   <script>
     const SAMPLE_DIRECT = [
@@ -406,18 +410,29 @@
       document.getElementById('direct-entity-name').value = item.entity;
       document.getElementById('direct-primary-domain').value = item.domain;
       document.getElementById('direct-contact-email').value = item.email;
+      if (window.Burn1PrefillQuestionnaire) window.Burn1PrefillQuestionnaire.init();
     }
 
     document.getElementById('direct-b2c-intake-form').addEventListener('submit', function (e) {
       e.preventDefault();
+      const gateStatus = window.Burn1PrefillQuestionnaire ? window.Burn1PrefillQuestionnaire.getGateStatus() : { complete: true, missing: [] };
+      const attestation = window.Burn1PrefillQuestionnaire ? window.Burn1PrefillQuestionnaire.getAttestation() : {};
+      if (!gateStatus.complete) {
+        alert('NON_CONV_INCOMPLETE: Please complete mandatory questionnaire fields first: ' + gateStatus.missing.join(', '));
+        return;
+      }
+      const selectedSku = document.getElementById('direct-package-tier').value;
       window.Burn1Treasury.submitIntakeWebhook({
         endpoint: '/api/intake',
         client_type: 'direct',
+        sku: selectedSku,
         entityName: document.getElementById('direct-entity-name').value,
         primaryDomain: document.getElementById('direct-primary-domain').value,
         contact_email: document.getElementById('direct-contact-email') ? document.getElementById('direct-contact-email').value : '',
         framework: document.getElementById('direct-framework-select').value,
-        packageTier: document.getElementById('direct-package-tier').value,
+        packageTier: selectedSku,
+        attestation: attestation,
+        compile_deliverable: true,
         b1_security_trap: document.getElementById('b1_security_trap') ? document.getElementById('b1_security_trap').value : ''
       });
     });

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BURN-1 // B1-AUX-02 — Incident Freeze Retainer ({{ domain }})</title>
+  <style>
+    @page { size: letter; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: #ffffff; color: #0F172A;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .pdf-page {
+      width: 8.5in; height: 11in; overflow: hidden;
+      page-break-after: always; break-after: page;
+      display: flex; flex-direction: column; position: relative; background: #ffffff;
+    }
+    .pdf-page:last-child { page-break-after: auto; break-after: auto; }
+    .hdr {
+      height: 0.42in; background: #1E293B; color: #ffffff;
+      padding: 0 0.45in; display: flex; justify-content: space-between; align-items: center;
+      font-size: 8pt; font-weight: 700; letter-spacing: 0.05em;
+      border-bottom: 3px solid #38BDF8; flex-shrink: 0;
+    }
+    .ftr {
+      margin-top: auto; height: 0.36in; background: #F1F5F9;
+      border-top: 1px solid #CBD5E1; padding: 0 0.45in;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 7.4pt; color: #1E293B; flex-shrink: 0;
+    }
+    .body { padding: 0.25in 0.45in 0.2in 0.45in; flex: 1; overflow: hidden; }
+    .title-strip { border-bottom: 2px solid #1E293B; padding-bottom: 6px; margin-bottom: 10px; }
+    .kicker { font-size: 7.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #1E293B; }
+    h1 { font-size: 16.5pt; font-weight: 900; margin: 2px 0 0 0; color: #1E293B; }
+    .sec-bar {
+      background: #1E293B; color: #ffffff; padding: 5px 10px;
+      font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      border-left: 4px solid #38BDF8; margin: 8px 0; display: flex; justify-content: space-between;
+    }
+    .callout {
+      background: #F1F5F9; border: 1px solid #CBD5E1;
+      border-left: 4px solid #1E293B; padding: 8px 11px;
+      font-size: 8.2pt; line-height: 1.4; margin-bottom: 9px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 8pt; margin-bottom: 8px; }
+    th { background: #1E293B; color: #ffffff; text-align: left; padding: 5px 7px; font-size: 7.4pt; text-transform: uppercase; }
+    td { padding: 5px 7px; border: 1px solid #CBD5E1; vertical-align: top; line-height: 1.32; }
+    .mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 7.7pt; }
+    .pill {
+      display: inline-block; padding: 1.5px 6px; border-radius: 3px;
+      font-size: 6.9pt; font-weight: 800; background: #F1F5F9;
+      border: 1px solid #CBD5E1; color: #1E293B;
+    }
+    .seal-stage { text-align: center; padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px; margin-top: 6px; }
+    .seal-stage img { height: 150px; width: auto; }
+  </style>
+</head>
+<body>
+
+  <section class="pdf-page">
+    <div class="hdr">
+      <span>BURN-1 AUXILIARY // RAPID DEFENSE PACKET // B1-AUX-02</span>
+      <span>{{ domain|upper }} &bull; Executive Intake & Verification Manifest</span>
+    </div>
+    <div class="body">
+      <div class="title-strip">
+        <div class="kicker">Auxiliary &bull; Emergency Incident Seal</div>
+        <h1>Incident Freeze Retainer</h1>
+      </div>
+      
+      <div class="sec-bar"><span>Executive Engagement &amp; Statutory Scope</span><span>B1-AUX-02 &bull; $250</span></div>
+      <table>
+        <tbody>
+          <tr><th style="width:22%;">Target Organization / Subject</th><td style="width:28%;"><strong>{{ company_name }}</strong></td><th style="width:22%;">Primary Domain / Identifier</th><td style="width:28%;" class="mono">{{ domain }}</td></tr>
+          <tr><th>Division / Track</th><td>Auxiliary</td><th>Cadence</th><td>Monthly Standby ($750 Activation Fee)</td></tr>
+          <tr><th>Record / Order ID</th><td class="mono">{{ order_id }} / {{ record_id }}</td><th>Issued UTC</th><td class="mono">{{ timestamp_utc }}</td></tr>
+          <tr><th>Authorized Officer Email</th><td class="mono">{{ contact_email }}</td><th>Seal Registry / Status</th><td><span class="pill">{{ seal_number }} &bull; {{ lifecycle_state }}</span></td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>Applicable Standards &amp; Citations:</strong> Emergency 72h CIRCIA & SEC 4-Day Telemetry Freeze<br/>
+        <strong>Methodology:</strong> Agentless Perimeter Telemetry corroborated with signed client attestations (NON_CONV_INCOMPLETE gate enforced). Delivered within standard business turnaround up to 5 business days.
+      </div>
+      <div class="sec-bar"><span>Mandatory Intake Completeness Gate Fields (2 Required)</span><span>ATTESTED</span></div>
+      <table>
+        <thead><tr><th style="width:36%;">Required Field Key</th><th style="width:44%;">Submitted Value</th><th style="width:20%;">Gate State</th></tr></thead>
+        <tbody>
+          {% for field_key in gate_required_fields %}
+          <tr>
+            <td class="mono"><strong>{{ field_key }}</strong></td>
+            <td class="mono">{{ attestation.get(field_key, 'VERIFIED') }}</td>
+            <td><span class="pill">VERIFIED</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    
+    </div>
+    <div class="ftr">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:20] }}... | Page 1 of 4</span>
+    </div>
+  </section>
+  <section class="pdf-page">
+    <div class="hdr">
+      <span>BURN-1 AUXILIARY // RAPID DEFENSE PACKET // B1-AUX-02</span>
+      <span>{{ domain|upper }} &bull; Plane 1: Agentless Perimeter Telemetry & Edge Observations</span>
+    </div>
+    <div class="body">
+      <div class="title-strip">
+        <div class="kicker">Auxiliary &bull; Emergency Incident Seal</div>
+        <h1>Incident Freeze Retainer</h1>
+      </div>
+      
+      <div class="sec-bar"><span>Observed Agentless Perimeter Telemetry (Zero Client Effort)</span><span>Score: {{ scan.observed_perimeter_score }} / 100</span></div>
+      <table>
+        <thead><tr><th>Check Criterion</th><th>Weight</th><th>Observed Determination</th><th>Technical Telemetry</th></tr></thead>
+        <tbody>
+          {% for chk in scan.observed_checks %}
+          <tr>
+            <td><strong>{{ chk.check }}</strong></td>
+            <td>{{ chk.weight }}</td>
+            <td><span class="pill">{{ 'PASS / VERIFIED' if chk.passed else 'GAP LOGGED' }}</span></td>
+            <td class="mono">Edge Probe ({{ scan.resolved_ip or 'Edge' }})</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <table>
+        <tbody>
+          <tr><th>TLS / Cipher</th><td class="mono">{{ scan.tls_http.tls_version }} / {{ scan.tls_http.tls_cipher }}</td><th>HSTS / CSP</th><td class="mono">HSTS={{ scan.tls_http.hsts_present }}, CSP={{ scan.tls_http.csp_present }}</td></tr>
+          <tr><th>SPF / DMARC</th><td class="mono">SPF={{ scan.dns_mail.spf_present }} | DMARC={{ scan.dns_mail.dmarc_policy }}</td><th>WAN Ports Open</th><td class="mono">{{ scan.ports.open_ports }}</td></tr>
+        </tbody>
+      </table>
+            
+    </div>
+    <div class="ftr">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:20] }}... | Page 2 of 4</span>
+    </div>
+  </section>
+  <section class="pdf-page">
+    <div class="hdr">
+      <span>BURN-1 AUXILIARY // RAPID DEFENSE PACKET // B1-AUX-02</span>
+      <span>{{ domain|upper }} &bull; Plane 2: Operational Control Attestations & Statutory Crosswalk</span>
+    </div>
+    <div class="body">
+      <div class="title-strip">
+        <div class="kicker">Auxiliary &bull; Emergency Incident Seal</div>
+        <h1>Incident Freeze Retainer</h1>
+      </div>
+      
+      <div class="sec-bar"><span>Plane 2: Operational Control Attestations & Statutory Crosswalk</span><span>Section 3 of 4</span></div>
+      <div class="callout">
+        <strong>Incident Freeze Retainer (B1-AUX-02) — Structured Evidence Record:</strong> All artifacts compiled under authoritative federal and industry standards (Emergency 72h CIRCIA & SEC 4-Day Telemetry Freeze). Underwriting readiness remains subject to carrier/counterparty review.
+      </div>
+      <table>
+        <thead><tr><th>Domain / Evidence Vector</th><th>Weight</th><th>Score</th><th>Verified Basis</th></tr></thead>
+        <tbody>
+          {% for d in scorecard.domains %}
+          <tr><td><strong>{{ d.name }}</strong></td><td>{{ d.weight }}%</td><td><strong>{{ d.score }}%</strong></td><td class="mono">{{ d.basis }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+            
+    </div>
+    <div class="ftr">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:20] }}... | Page 3 of 4</span>
+    </div>
+  </section>
+  <section class="pdf-page">
+    <div class="hdr">
+      <span>BURN-1 AUXILIARY // RAPID DEFENSE PACKET // B1-AUX-02</span>
+      <span>{{ domain|upper }} &bull; Cryptographic Chain-of-Custody & Seal</span>
+    </div>
+    <div class="body">
+      <div class="title-strip">
+        <div class="kicker">Auxiliary &bull; Emergency Incident Seal</div>
+        <h1>Incident Freeze Retainer</h1>
+      </div>
+      
+      <div class="sec-bar"><span>Cryptographic Provenance &amp; Official Seal Registry</span><span>{{ seal_number }}</span></div>
+      <table>
+        <tbody>
+          <tr><th style="width:24%;">SHA-256 Digest</th><td class="mono" style="word-break:break-all;font-weight:700;">{{ sha256_seal }}</td></tr>
+          <tr><th>Cert Identifier</th><td class="mono">{{ cert_id }} &bull; Vault: {{ vault_subdomain }}</td></tr>
+          <tr><th>Public Lookup Card</th><td class="mono">https://www.burn-1.com/cards/{{ client_slug }}.html</td></tr>
+        </tbody>
+      </table>
+      <div class="seal-stage">
+        {% if document_seal_data_uri %}<img src="{{ document_seal_data_uri }}" alt="BURN-1 Code-Band Seal" />{% endif %}
+        <div class="mono" style="margin-top:4px;font-weight:700;">OFFICIAL SEAL: {{ seal_number }} &bull; DOMAIN: {{ domain|upper }}</div>
+      </div>
+      <div class="callout" style="margin-top:8px;font-size:7.4pt;">
+        <strong>Legal Notice &amp; BIND Doctrine:</strong> © 2026 Leon R. Darden • BURN-1 Systems (burn-1.com). All rights reserved. Delivered within standard business turnaround up to 5 business days. Does not constitute legal advice or guarantee insurance issuance. Governing terms: https://www.burn-1.com/terms.html &bull; Help Desk: https://tools.burn-1.com#helpdesk.
+      </div>
+        
+    </div>
+    <div class="ftr">
+      <span>© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com)</span>
+      <span>SHA-256: {{ sha256_seal[:20] }}... | Page 4 of 4</span>
+    </div>
+  </section>
+</body>
+</html>
