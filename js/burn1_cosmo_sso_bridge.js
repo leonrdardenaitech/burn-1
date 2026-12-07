@@ -404,7 +404,12 @@
           headers.Authorization = `Bearer ${session.jwt}`;
         }
 
-        const response = await fetch(`${getDropletOrigin()}${endpointPath}`, {
+        const origin = getDropletOrigin();
+        const normalizedPath = origin.endsWith('/api') && endpointPath.startsWith('/api/')
+          ? endpointPath.slice(4)
+          : endpointPath;
+
+        const response = await fetch(`${origin}${normalizedPath}`, {
           method: 'POST',
           headers,
           body: JSON.stringify(state),

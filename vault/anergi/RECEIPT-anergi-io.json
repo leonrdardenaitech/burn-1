@@ -1,0 +1,25 @@
+{
+  "event": "burn1.deliverable.completed",
+  "payment_status": "PAID_VERIFIED",
+  "lifecycle_state": "APPROVED_SEALED",
+  "order_id": "ORD-ANERGI-REQ-e6fd3729",
+  "record_id": "REQ-e6fd3729",
+  "cert_id": "CERT-ANERGI-REQ-e6fd3729",
+  "company_name": "Anergi Cybersecurity & IT Infrastructure",
+  "client_domain": "anergi.io",
+  "industry": "IT and Infrastructure",
+  "tier_selected": "B1-CORE-02",
+  "framework": "NIST_CSF_2.0",
+  "recipient_email": "leonrdarden@gmail.com",
+  "timestamp_utc": "2026-12-07T06:21:18.538544+00:00",
+  "sha256_seal": "a299892bd3de7ebacea51d3f4461bf1ee590af8ef384a522eafd6834b69df298",
+  "deliverables": {
+    "directory_card_url": "https://www.burn-1.com/cards/anergi.html",
+    "vault_subdomain": "https://anergi.burn-1.com",
+    "sealed_binder_pdf_url": "https://www.burn-1.com/vault/anergi/EBINDER-anergi-io-SEALED.pdf",
+    "sealed_binder_html_url": "https://www.burn-1.com/vault/anergi/EBINDER-anergi-io-SEALED.html",
+    "online_digital_seal_url": "https://www.burn-1.com/assets/seals/anergi-io-online-seal.jpg",
+    "document_digital_seal_url": "https://www.burn-1.com/assets/seals/anergi-io-document-seal.jpg"
+  },
+  "webhook_endpoint": "http://129.212.176.154/api/intake"
+}
