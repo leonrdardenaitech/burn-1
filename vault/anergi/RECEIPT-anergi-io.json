@@ -18,8 +18,8 @@
     "vault_subdomain": "https://anergi.burn-1.com",
     "sealed_binder_pdf_url": "https://www.burn-1.com/vault/anergi/EBINDER-anergi-io-SEALED.pdf",
     "sealed_binder_html_url": "https://www.burn-1.com/vault/anergi/EBINDER-anergi-io-SEALED.html",
-    "online_digital_seal_url": "https://www.burn-1.com/vault/anergi/anergi-io-online-seal-v2.jpg",
-    "document_digital_seal_url": "https://www.burn-1.com/vault/anergi/anergi-io-document-seal-v2.jpg"
+    "online_digital_seal_url": "https://www.burn-1.com/vault/anergi/anergi-io-online-seal-v2.jpg?v=REQ-e6fd3729",
+    "document_digital_seal_url": "https://www.burn-1.com/vault/anergi/anergi-io-document-seal-v2.jpg?v=REQ-e6fd3729"
   },
   "webhook_endpoint": "http://129.212.176.154/api/intake"
 }
