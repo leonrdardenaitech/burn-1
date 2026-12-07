@@ -325,13 +325,28 @@
         URL.revokeObjectURL(url);
     };
 
-    // Auto Init PayPal in target containers if present
+    let step9PaypalRendered = false;
+
+    window.Burn1InitPayPalStep9 = function() {
+        if (step9PaypalRendered) return;
+        const ppEl = document.getElementById('paypal-button-container');
+        if (!ppEl) return;
+        step9PaypalRendered = true;
+        renderPayPalButtonsInTarget('paypal-button-container');
+    };
+
+    // Auto Init PayPal in target containers if visible (defer collapsed Step 9 container)
     document.addEventListener('DOMContentLoaded', () => {
         if (document.getElementById('burn1-paypal-buttons')) {
             renderPayPalButtonsInTarget('burn1-paypal-buttons');
         }
-        if (document.getElementById('paypal-button-container')) {
-            renderPayPalButtonsInTarget('paypal-button-container');
+        const ppEl = document.getElementById('paypal-button-container');
+        if (ppEl) {
+            const stepWrap = ppEl.closest('.step-container');
+            if (stepWrap && !stepWrap.classList.contains('active')) {
+                return;
+            }
+            window.Burn1InitPayPalStep9();
         }
     });
 
