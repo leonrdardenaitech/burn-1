@@ -653,6 +653,31 @@
             "destination": "/",
             "permanent": false,
             "source": "/downloads/(.*)"
+        },
+        {
+            "source": "/:path(.*).mp4",
+            "destination": "https://media.burn-1.com/:path.mp4",
+            "permanent": false
+        },
+        {
+            "source": "/:path(.*).mp3",
+            "destination": "https://media.burn-1.com/:path.mp3",
+            "permanent": false
+        },
+        {
+            "source": "/:path(.*).gif",
+            "destination": "https://media.burn-1.com/:path.gif",
+            "permanent": false
+        },
+        {
+            "source": "/:path(.*).webm",
+            "destination": "https://media.burn-1.com/:path.webm",
+            "permanent": false
+        },
+        {
+            "source": "/:path(.*).wav",
+            "destination": "https://media.burn-1.com/:path.wav",
+            "permanent": false
         }
     ]
 }

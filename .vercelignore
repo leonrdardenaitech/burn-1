@@ -1,0 +1,22 @@
+# Heavy media offloaded to Cloudflare R2 (https://media.burn-1.com)
+*.mp4
+*.MP4
+*.mp3
+*.MP3
+*.gif
+*.GIF
+*.webm
+*.wav
+
+# Non-web folders and backend scripts (not served by Vercel)
+downloads/
+gumroad-packages/
+templates/
+scripts/
+backups/
+*.py
+*.db
+*.sqlite3
+*.xlsx
+*.csv
+.env
