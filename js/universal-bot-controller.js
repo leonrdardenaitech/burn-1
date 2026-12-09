@@ -402,10 +402,10 @@
     },
     sample: {
       text: "Yes — here is a sealed sample binder. Would you like me to take you to that page?",
-      navUrl: "samples.html",
-      navLabel: "Samples & CIS Vault",
+      navUrl: "https://sites.google.com/view/sample-burn-1-com/home",
+      navLabel: "Sample Hub",
       pills: [
-        { label: "Yes, Open Samples Vault", nav: "samples.html" },
+        { label: "Yes, Open Sample Hub", nav: "https://sites.google.com/view/sample-burn-1-com/home" },
         { label: "How do I start?", topic: "signup" }
       ]
     },

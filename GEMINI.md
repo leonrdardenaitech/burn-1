@@ -64,3 +64,14 @@ Never guess file locations, SKU prices, page counts, or template paths. All 52 p
 - **Mandatory Commercial Footer**: Copyright `© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com). All rights reserved.`, legal disclaimer + `terms.html`, `https://tools.burn-1.com#helpdesk`, and collapsible sitemap.
 - **Cloudflare 1-Year Static Media Cache (`vercel.json`)**: After `git push`, wait >=45s before fetching new image URLs and bust caches with `?v=<record_id>`.
 - **Cloudflare R2 Media Rule (Mandatory)**: ALL new media assets (images, slides, videos, audio, web-facing media) MUST be uploaded to Cloudflare R2 bucket `burn1-media` (`https://media.burn-1.com/...`) via `scripts/upload_to_r2.py` and referenced via absolute `https://media.burn-1.com/...` URLs. Never commit new media binaries to Git or Vercel/Firebase hosting payloads; add local staging media directories to `.vercelignore` and `.gitignore`.
+
+---
+
+## 5. Golden Rule — Orchestrator Mode & Local Agent Swarm (Token Preservation)
+
+- **Orchestrator Role (Elephant)**: The primary coding model runs in **Orchestrator Mode** — responsible only for architecture decisions, governance enforcement, final verification, and deployment sign-off.
+- **Delegate Routine Work to Local Agents / SLMs (Goldfish)**: To preserve cloud tokens, offload repetitive scans, file sweeps, log parsing, CSS/copy verification, and draft generation to the local stack whenever available:
+  - **Hermes** (`C:\Users\Leonr\AppData\Local\hermes\hermes-agent\venv\Scripts\hermes.exe`) — operations foreman & automated verification worker
+  - **OpenCode** (`C:\Users\Leonr\AppData\Roaming\npm\opencode.ps1`) & **FreeLLM / Local SLM Pool** (`http://localhost:8080/v1`, **Ollama**) — rapid disposable code/text checks
+  - **Mausbot Workers**, **Colab MCP**, and **Agent OS** — parallel verification & specialized batch tasks
+- Keep Goldfish scratch state isolated from `GEMINI.md` and production ledgers per the Elephant-Goldfish Model.

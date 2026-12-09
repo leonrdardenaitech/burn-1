@@ -174,36 +174,6 @@
             "destination": "/sizzlean"
         },
         {
-            "source": "/",
-            "has": [
-                {
-                    "type": "host",
-                    "value": "^samples\\.burn-1\\.com$"
-                }
-            ],
-            "destination": "/samples.html"
-        },
-        {
-            "source": "/samples",
-            "has": [
-                {
-                    "type": "host",
-                    "value": "^samples\\.burn-1\\.com$"
-                }
-            ],
-            "destination": "/samples.html"
-        },
-        {
-            "source": "/(.*)",
-            "has": [
-                {
-                    "type": "host",
-                    "value": "^samples\\.burn-1\\.com$"
-                }
-            ],
-            "destination": "/samples.html"
-        },
-        {
             "source": "/sizzlean",
             "has": [
                 {
@@ -562,10 +532,6 @@
         {
             "source": "/sizzlean",
             "destination": "/sizzlean.html"
-        },
-        {
-            "source": "/samples",
-            "destination": "/samples.html"
         }
     ],
     "redirects": [
@@ -662,7 +628,39 @@
             "has": [
                 {
                     "type": "host",
-                    "value": "^(?!(www|directory|phase25|tool|tools|inklife|freezer|acid|times2|sizzlean|samples)\\.)(?<subdomain>[a-zA-Z0-9-]+)\\.burn-1\\.com$"
+                    "value": "^sample\\.burn-1\\.com$"
+                }
+            ],
+            "destination": "https://sites.google.com/view/sample-burn-1-com/home",
+            "permanent": false
+        },
+        {
+            "source": "/(.*)",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "^sample\\.burn-1\\.com$"
+                }
+            ],
+            "destination": "https://sites.google.com/view/sample-burn-1-com/home",
+            "permanent": false
+        },
+        {
+            "source": "/samples",
+            "destination": "https://sites.google.com/view/sample-burn-1-com/home",
+            "permanent": false
+        },
+        {
+            "source": "/samples.html",
+            "destination": "https://sites.google.com/view/sample-burn-1-com/home",
+            "permanent": false
+        },
+        {
+            "source": "/",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "^(?!(www|directory|phase25|tool|tools|inklife|freezer|acid|times2|sizzlean|sample|samples)\\.)(?<subdomain>[a-zA-Z0-9-]+)\\.burn-1\\.com$"
                 }
             ],
             "destination": "/cards/:subdomain",
