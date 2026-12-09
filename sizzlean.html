@@ -1,539 +1,1585 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIZZLEAN (sizzlean.burn-1.com) — Minimalist Guilloche Line-Art &amp; White-Label MSP Catalog</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIZZLEAN // Real Estate &amp; Field PDFs On The Go — sizzlean.burn-1.com</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0D12',
+            slateArch: '#111827',
+            gunmetal: '#151B26',
+            steel: '#1E2738',
+            steelBorder: '#2D3A50',
+            amberFire: '#F59E0B',
+            ember: '#EA580C',
+            warmGold: '#D97706',
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
   <style>
-    :root {
-      --sz-bg: #0c1210;
-      --sz-emerald: #10b981;
-      --sz-gold: #f5d061;
-      --accent-blue: #38bdf8;
-      --text-main: #ffffff;
-      --text-muted: #94a3b8;
-      --font-sans: 'Inter', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
+    html { font-size: 16px; transition: font-size 0.2s ease; }
+    html.big-text-mode { font-size: 19px; }
+
     body {
-      font-family: var(--font-sans);
-      background-color: var(--sz-bg);
-      color: #f8fafc;
+      background-color: #090C11;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* =========================================================================
+       LAYER 1: DEEP GUILLOCHE & CHARCOAL SLATE PARALLAX BACKDROP
+       ========================================================================= */
+    .parallax-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -20;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #090C11;
+    }
+    .parallax-guilloche-img {
+      position: absolute;
+      top: -10%;
+      left: -4%;
+      width: 108%;
+      height: 125%;
+      background-image: url('assets/sizzlean/sizzlean_guilloche_bg.jpg');
+      background-size: cover;
+      background-position: center center;
+      opacity: 0.42;
+      will-change: transform;
+      transform: translate3d(0, 0, 0) scale(1.04);
+    }
+    .parallax-circuit-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.16;
       background-image:
-        repeating-radial-gradient(circle at 0 0, transparent 0, #0c1210 14px),
-        repeating-linear-gradient(rgba(16, 185, 129, 0.04), rgba(16, 185, 129, 0.04));
+        linear-gradient(rgba(217, 119, 6, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217, 119, 6, 0.12) 1px, transparent 1px);
+      background-size: 64px 64px;
     }
-    /* Minimalist Guilloche Line-Art Card */
-    .guilloche-card {
+    .parallax-scrim {
+      position: absolute;
+      inset: 0;
       background:
-        linear-gradient(180deg, rgba(20, 32, 27, 0.94) 0%, rgba(11, 18, 15, 0.98) 100%);
-      border: 1.5px solid rgba(16, 185, 129, 0.45);
-      outline: 1px dashed rgba(245, 208, 97, 0.35);
+        radial-gradient(circle at 25% 15%, rgba(217, 119, 6, 0.16), transparent 52%),
+        linear-gradient(180deg, rgba(9, 12, 17, 0.62) 0%, rgba(17, 24, 39, 0.78) 55%, rgba(9, 12, 17, 0.94) 100%);
+    }
+
+    /* Architectural Panels & Glowing CTA */
+    .metal-panel {
+      background: linear-gradient(165deg, rgba(21, 27, 38, 0.90) 0%, rgba(12, 16, 24, 0.94) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid #2D3A50;
+      box-shadow: 0 24px 55px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .guilloche-frame {
+      border: 1.5px solid rgba(217, 119, 6, 0.55);
+      outline: 1px solid rgba(245, 208, 97, 0.25);
       outline-offset: -6px;
-      border-radius: 16px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .guilloche-card:hover {
-      transform: translateY(-4px) scale(1.01);
-      box-shadow: 0 18px 40px rgba(16, 185, 129, 0.22);
+
+    @keyframes goldHalo {
+      0%, 100% { box-shadow: 0 0 26px rgba(245, 158, 11, 0.55), 0 0 60px rgba(217, 119, 6, 0.28), inset 0 1px 0 rgba(255,255,255,0.45); }
+      50% { box-shadow: 0 0 42px rgba(245, 158, 11, 0.92), 0 0 85px rgba(234, 88, 12, 0.45), inset 0 1px 0 rgba(255,255,255,0.65); }
     }
-    /* Format & Style Mode: Paper Print PDF Preview Mode */
-    body.mode-paper .catalog-item-preview {
-      background: #f4efe0 !important;
-      color: #111814 !important;
-      border: 2px double #14452f !important;
+    .btn-fire {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 55%, #EA580C 100%);
+      color: #090C11;
+      box-shadow: 0 0 28px -4px rgba(245, 158, 11, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
     }
-    /* GEMINI.md Mandatory Brand Title & TM CSS */
-    .brand-title {
-      font-family: var(--font-sans, inherit);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main, #ffffff);
-      display: inline-flex;
-      align-items: baseline;
+    .btn-fire:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 0 38px -2px rgba(245, 158, 11, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
-    .flip-f {
-      display: inline-block;
-      transform: scaleX(-1);
-      margin-right: 1px;
+    .btn-fire-glow {
+      animation: goldHalo 2.6s ease-in-out infinite;
     }
-    .brand-tm {
-      font-family: var(--font-mono, monospace);
-      font-size: 0.55em;
+
+    .ultra-input {
+      background-color: rgba(9, 12, 17, 0.92);
+      border: 1.5px solid #334155;
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ultra-input:focus {
+      outline: none;
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+
+    /* Horizontal Accordion Flex */
+    .acc-pane { transition: flex-grow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease; }
+    @media (min-width: 1024px) {
+      .acc-pane.is-expanded { flex: 5 1 0%; }
+      .acc-pane.is-collapsed { flex: 1 1 0%; min-width: 132px; }
+    }
+
+    .doc-thumb { transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease; }
+    .doc-thumb:hover { transform: translateY(-2px); border-color: #F59E0B; }
+    .doc-thumb.is-selected {
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45), 0 12px 28px -6px rgba(217, 119, 6, 0.48);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.18) 0%, rgba(19, 23, 32, 0.96) 65%);
+    }
+
+    /* Layer 3 Sticky Gallery Plane */
+    .parallax-sticky-card {
+      position: sticky;
+      top: 5.5rem;
+    }
+    .parallax-offset {
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    /* Metallic Live Clipboard & Crisp Guilloche Paper */
+    .clipboard-bezel {
+      background: linear-gradient(180deg, rgba(30, 39, 56, 0.96) 0%, rgba(15, 20, 30, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      border: 3px solid #3B4761;
+      border-radius: 22px;
+      box-shadow: 0 30px 70px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .clipboard-clasp {
+      background: linear-gradient(180deg, #CBD5E1 0%, #64748B 48%, #1E293B 100%);
+      border: 2px solid #E2E8F0;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72), inset 0 2px 3px rgba(255, 255, 255, 0.6);
+    }
+    .guilloche-paper {
+      background: #FFFFFF;
+      color: #0F172A;
+      position: relative;
+      border-radius: 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .guilloche-inner {
+      border: 2.5px solid #0F172A;
+      outline: 1.5px solid #D97706;
+      outline-offset: -6px;
+      position: relative;
+    }
+    .paper-edit-active .editable-section {
+      background-color: #FFFBEB;
+      border-color: #F59E0B !important;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+    .paper-input {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 6px;
+      color: #0F172A;
       font-weight: 700;
-      color: var(--accent-blue, #38bdf8);
-      vertical-align: super;
-      line-height: 0;
-      margin-left: 2px;
-      margin-right: 4px;
+      padding: 6px 10px;
+      width: 100%;
     }
-    .tm-notice {
-      font-family: var(--font-mono, monospace);
-      font-size: 0.75rem;
-      color: var(--text-muted, #94a3b8);
-      margin-top: 0.5rem;
+    .paper-input:focus { outline: none; border-color: #D97706; background: #FFFFFF; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Strict 8.5" x 11" Letter Print Lock */
+    @media print {
+      @page { size: letter portrait; margin: 0; }
+      html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; font-size: 14px !important; }
+      .no-print, .parallax-stage { display: none !important; }
+      #stage3Wrap { display: block !important; margin: 0 !important; padding: 0 !important; }
+      #clipboardBezel { background: #FFFFFF !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+      #clipboardPaper {
+        width: 8.5in !important; min-height: 11in !important; max-height: 11in !important;
+        margin: 0 !important; padding: 0.36in !important; box-shadow: none !important;
+        border-radius: 0 !important; overflow: hidden !important;
+        page-break-after: always; break-after: page;
+      }
+      .paper-input { border: none !important; background: transparent !important; padding: 0 !important; }
     }
   </style>
 </head>
-<body data-division="sizzlean" class="min-h-screen flex flex-col">
 
-  <!-- UNIVERSAL SIGN-IN & DIVISION HEADER -->
-  <header class="sticky top-0 z-40 bg-[#0c1210]/95 backdrop-blur-md border-b-2 border-emerald-500/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center gap-3">
-      <a href="index.html" class="flex items-center gap-3">
-        <img src="assets/divisions/show_this_logo_on_clothes_24c03a3b.jpg" alt="Sizzlean Apparel &amp; Brand Logo" class="w-11 h-11 rounded-xl object-cover border-2 border-emerald-400">
+<body data-division="sizzlean" class="antialiased selection:bg-amberFire selection:text-obsidian pb-24">
+
+  <!-- LAYER 1: FIXED DEEP GUILLOCHE & ARCHITECTURAL SLATE PARALLAX BACKDROP -->
+  <div class="parallax-stage" aria-hidden="true">
+    <div id="parallaxBgLayer" class="parallax-guilloche-img"></div>
+    <div class="parallax-circuit-grid"></div>
+    <div class="parallax-scrim"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastContainer" class="no-print fixed top-20 right-4 z-[100] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- LAYER 4: FIXED TOP BAR -->
+  <header class="no-print sticky top-0 z-40 bg-obsidian/92 backdrop-blur-md border-b-2 border-warmGold/45 shadow-2xl">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-11 h-11 rounded-xl btn-fire flex items-center justify-center shrink-0" title="Back to Burn-1 Systems">
+          <i class="fa-solid fa-file-signature text-lg text-obsidian"></i>
+        </a>
         <div>
-          <div class="text-sm sm:text-base font-black tracking-tight text-white uppercase" style="font-family:'Cinzel',serif;">
-            SIZZLEAN <span class="text-emerald-400">// DIVISION 5</span>
+          <div class="font-display font-extrabold text-3xl tracking-wider leading-none text-white">
+            SIZZ<span class="text-amberFire">LEAN</span>
+            <span class="hidden sm:inline-block ml-2 px-2 py-0.5 rounded bg-warmGold/20 border border-warmGold/60 font-mono text-[10px] text-amberFire align-middle uppercase">Verified Print Studio</span>
           </div>
-          <div class="text-[11px] font-mono text-slate-400 font-bold uppercase tracking-widest">
-            sizzlean.burn-1.com • Guilloche Line-Art &amp; White-Label MSP Catalog
+          <div class="font-mono text-[11px] font-bold tracking-widest text-slate-300 uppercase">
+            Real Estate &amp; Field PDFs On The Go • sizzlean.burn-1.com
           </div>
         </div>
-      </a>
+      </div>
 
-      <nav class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
-        <a href="freezer.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-bold">
-          <i class="fa-solid fa-snowflake text-sky-400 mr-1"></i> FreezerBurn
-        </a>
-        <a href="acid.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-bold">
-          <i class="fa-solid fa-flask-vial text-lime-400 mr-1"></i> Acid
-        </a>
-        <a href="times2.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-bold">
-          <i class="fa-solid fa-clock-rotate-left text-indigo-400 mr-1"></i> Times2
-        </a>
-        <a href="sizzlean.html" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold shadow-[0_0_15px_rgba(16,185,129,0.5)]">
-          <i class="fa-solid fa-fire-flame-curved mr-1"></i> Sizzlean
-        </a>
-        <a href="directory.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/50 font-bold">
-          <i class="fa-solid fa-compass mr-1"></i> Directory
-        </a>
-        <a href="msp-intake.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/50 font-bold">
-          <i class="fa-solid fa-network-wired mr-1"></i> MSP Intake
-        </a>
-        <a href="broker-portal.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-indigo-300 border border-indigo-500/50 font-bold">
-          <i class="fa-solid fa-building-columns mr-1"></i> Broker Portal
-        </a>
-        <button
-          type="button"
-          onclick="window.Burn1UnifiedHub && window.Burn1UnifiedHub.openTab('payment')"
-          class="px-3.5 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-900 text-emerald-400 font-mono text-xs font-black border-2 border-emerald-400 cursor-pointer"
-        >
-          <i class="fa-solid fa-layer-group mr-1"></i> Binder Bot &amp; Payment Hub
-        </button>
+      <!-- Ecosystem Divisions Nav -->
+      <nav aria-label="Ecosystem Navigation" class="hidden xl:flex items-center gap-1.5 font-mono text-xs">
+        <a href="index.html" class="px-2.5 py-1.5 rounded-lg bg-gunmetal hover:border-amberFire text-slate-300 border border-steelBorder font-bold">Burn-1 Home</a>
+        <a href="central-hub.html" class="px-2.5 py-1.5 rounded-lg bg-gunmetal hover:border-amberFire text-slate-300 border border-steelBorder font-bold">Central Hub</a>
+        <a href="freezer.html" class="px-2.5 py-1.5 rounded-lg bg-gunmetal hover:border-sky-400 text-slate-300 border border-steelBorder font-bold">FreezerBurn</a>
+        <a href="acid.html" class="px-2.5 py-1.5 rounded-lg bg-gunmetal hover:border-lime-400 text-slate-300 border border-steelBorder font-bold">Acid</a>
+        <a href="times2.html" class="px-2.5 py-1.5 rounded-lg bg-gunmetal hover:border-indigo-400 text-slate-300 border border-steelBorder font-bold">Times2</a>
+        <a href="sizzlean.html" class="px-2.5 py-1.5 rounded-lg bg-amberFire text-obsidian font-extrabold">Sizzlean</a>
       </nav>
+
+      <!-- Workflow Pills + 10-Ft Mode + Operator Sign In -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="hidden md:flex items-center gap-1 bg-gunmetal/90 p-1 rounded-xl border border-steelBorder">
+          <button id="stepPill1" onclick="jumpToStage(1)" class="px-2.5 py-1 rounded-lg font-display font-extrabold text-sm tracking-wider uppercase bg-amberFire text-obsidian cursor-pointer transition">Overview</button>
+          <button id="stepPill2" onclick="jumpToStage(2)" class="px-2.5 py-1 rounded-lg font-display font-bold text-sm tracking-wider uppercase text-slate-300 hover:text-white cursor-pointer transition">Select Doc</button>
+          <button id="stepPill3" onclick="jumpToStage(3)" class="px-2.5 py-1 rounded-lg font-display font-bold text-sm tracking-wider uppercase text-slate-300 hover:text-white cursor-pointer transition">Live Sheet</button>
+          <button id="stepPill4" onclick="jumpToStage(4)" class="px-2.5 py-1 rounded-lg font-display font-bold text-sm tracking-wider uppercase text-slate-300 hover:text-white cursor-pointer transition">Checkout</button>
+        </div>
+        <button id="bigTextBtn" onclick="toggleBigText()" class="px-3 py-2 rounded-xl bg-steel hover:bg-slate-700 border border-slate-500 text-white font-display font-extrabold text-sm tracking-wide cursor-pointer transition">
+          10-FT TEXT
+        </button>
+        <button id="headerSignBadge" onclick="openSignInModal()" class="px-3 py-2 rounded-xl bg-gunmetal hover:border-amberFire border border-warmGold/60 text-amberFire font-mono text-xs font-bold uppercase cursor-pointer transition">
+          SIGN IN / CREDITS
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-1 space-y-10">
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-12">
 
-    <!-- SIZZLEAN HERO BANNER (sizzlean_Hero.jpg — CATALOG: Sizzling Themes + Lean Prices, NO RAW UI KIT IMAGE) -->
-    <section class="guilloche-card p-6 sm:p-10 space-y-6">
-      <div class="rounded-2xl overflow-hidden border-2 border-emerald-400/80 shadow-2xl relative bg-black">
-        <img
-          src="assets/divisions/sizzlean_Hero.jpg"
-          alt="Sizzlean Catalog: Sizzling Themes + Lean Prices ($12 Case Brief, Chronology, Forensic Log, Evidence File, Summary Report)"
-          class="w-full h-auto max-h-[420px] object-cover"
-        >
-        <div class="absolute bottom-3 right-4 px-4 py-1.5 rounded-full bg-slate-950/90 border-2 border-emerald-400 text-emerald-300 font-mono text-xs font-black shadow-lg flex items-center gap-2 backdrop-blur-md">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981] animate-pulse"></span>
-          <span>SIZZLING THEMES + LEAN PRICES // $12 MICRO-WINDOWS &amp; ACADEMY CREDITS</span>
-        </div>
-      </div>
+    <!-- =========================================================================
+         INITIAL AD HERO (COMMERCIAL, ZERO INTERNAL JARGON) + WORKSPACE SHELL
+         ========================================================================= -->
+    <section id="stage1And4Wrap" class="no-print space-y-10">
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400 font-mono text-xs font-bold text-emerald-400 uppercase">
-            <i class="fa-solid fa-layer-group"></i> Minimalist Guilloche Line-Art + Compression Layer &amp; Executive Reporting
-          </span>
-          <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight" style="font-family:'Cinzel',serif;">
-            $12 Micro-Windows, $49 Executive Briefs™ &amp; Academy Credit Funnel.
-          </h1>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Switch seamlessly between physical <strong>Paper Print Guilloche PDFs</strong> and interactive <strong>Digital Web Dashboards</strong>. Trigger zero-backend <strong>$12 Micro-Windows</strong> (Case Brief, Chronology, Forensic Log), unlock the flagship <strong>$49 Sizzlean Executive Brief™</strong> or <strong>$149 Board Pack™</strong>, or redeem <strong>Earned Academy Credits</strong> directly inside the Centered Ultra Bar below.
-          </p>
-          <p class="text-xs font-mono text-emerald-300 bg-black/70 border border-emerald-500/40 p-3 rounded-xl">
-            <strong>BIND Doctrine:</strong> After payment, we bind — gathering defensible evidence, cited against federal and international public sources, following the underwriter checklist. The scan is the binder, the gathering tool. It does not diagnose or summarise the report. Delivered within standard business turnaround up to 5 business days.
-          </p>
+      <!-- COMMERCIAL AD HERO -->
+      <div id="heroStartCard" class="space-y-10">
+        <div class="metal-panel guilloche-frame rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amberFire/15 border border-amberFire/60 text-amberFire font-mono text-xs font-extrabold uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-amberFire animate-pulse"></span>
+                For Real Estate Investors, Wholesalers, Landlords &amp; Field Reps
+              </div>
 
-          <!-- Format & Style Selector -->
-          <div class="pt-2">
-            <div class="font-mono text-[11px] font-bold uppercase text-emerald-400 mb-2">FORMAT &amp; STYLE SELECTOR:</div>
-            <div class="inline-flex rounded-xl bg-black/60 p-1.5 border border-emerald-500/40 gap-2">
-              <button
-                id="btn-mode-digital"
-                type="button"
-                onclick="setSizzleanFormat('digital')"
-                class="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-mono text-xs font-extrabold cursor-pointer transition-all"
-              >
-                <i class="fa-solid fa-display mr-1"></i> Digital Web Dashboard
-              </button>
-              <button
-                id="btn-mode-paper"
-                type="button"
-                onclick="setSizzleanFormat('paper')"
-                class="px-4 py-2 rounded-lg bg-transparent text-slate-300 hover:text-white font-mono text-xs font-bold cursor-pointer transition-all"
-              >
-                <i class="fa-solid fa-file-pdf mr-1"></i> Paper Print Guilloche PDF
-              </button>
+              <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight uppercase text-white leading-[0.95]">
+                Close &amp; Print Deal PDFs <span class="text-amberFire">Right From the Driveway.</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                Stop waiting days for attorney drafts or fighting clunky spreadsheets on your phone. Pick a single-purpose Bill of Sale, Wholesale Assignment, MAO Deal Sheet, Move-In Condition Slip, or Seller-Finance Wrap—stamp your logo, lock in the math, and print a signed Letter PDF in moments.
+              </p>
+
+              <!-- Glowing Filter CTA that opens & filters straight into the Studio Bar & Live Clipboard -->
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <button id="startUltraBtn" onclick="startWorkflow(true)" class="btn-fire btn-fire-glow px-7 sm:px-10 py-4 sm:py-5 rounded-2xl font-display font-extrabold text-2xl sm:text-3xl tracking-wider uppercase cursor-pointer">
+                  <i class="fa-solid fa-bolt mr-2"></i> Open Print Studio &amp; Deals &rarr;
+                </button>
+                <a href="#sizzleanShowcase" class="px-5 py-3.5 rounded-xl bg-obsidian/80 hover:border-amberFire border border-steelBorder text-slate-200 font-mono text-xs font-bold uppercase tracking-wider transition">
+                  See Sample Docs ↓
+                </a>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-steelBorder/80 font-mono text-xs">
+                <div><div class="text-amberFire font-extrabold text-base">$12 – $49</div><div class="text-slate-400">Instant Field PDFs</div></div>
+                <div><div class="text-amberFire font-extrabold text-base">$79 – $149</div><div class="text-slate-400">Verified Desk Audits</div></div>
+                <div><div class="text-emerald-400 font-extrabold text-base">Up to 5 PDFs</div><div class="text-slate-400">Academy Credit Cap (No Subs)</div></div>
+                <div><div class="text-emerald-400 font-extrabold text-base">SHA-256</div><div class="text-slate-400">Stamped At Checkout</div></div>
+              </div>
             </div>
-            <div id="format-readout" class="font-mono text-[11px] text-slate-400 mt-2">
-              Active Output Mode: <strong class="text-emerald-400">Digital Web Dashboard (Interactive Telemetry View)</strong>
+
+            <!-- Right Ad Visual: Sealed Gold Guilloche Preview -->
+            <div class="lg:col-span-5 overflow-hidden rounded-2xl">
+              <div class="space-y-3 parallax-offset" data-speed="0.03">
+                <div class="rounded-2xl overflow-hidden border-2 border-warmGold/70 shadow-2xl bg-slateArch relative">
+                  <img src="assets/sizzlean/slide_01.jpg" alt="Sizzlean Guilloche Sealed Document Sample" class="w-full h-auto object-cover" />
+                  <div class="bg-gradient-to-t from-obsidian via-obsidian/85 to-transparent px-3 py-2 flex items-center justify-between font-mono text-[11px] text-slate-200">
+                    <span><i class="fa-solid fa-stamp text-amberFire mr-1.5"></i>Co-Branded Header + Seal</span>
+                    <span class="text-emerald-400 font-bold">8.5 × 11 LETTER</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- PURE CSS REAL ESTATE / ACADEMY CREDIT FUNNEL DECK (REPLACING RAW UI KIT PICTURE) -->
-        <div class="lg:col-span-5">
-          <div class="p-5 rounded-2xl bg-black/75 border-2 border-emerald-500/50 space-y-4 shadow-xl">
-            <div class="flex items-center justify-between border-b border-emerald-500/30 pb-2.5">
-              <span class="font-mono text-xs font-black text-emerald-400 uppercase">
-                <i class="fa-solid fa-graduation-cap mr-1"></i> ACADEMY CREDIT FUNNEL
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 font-mono text-[10px] font-black">
-                2 CREDITS ($50 VALUE)
-              </span>
+        <!-- =====================================================================
+             LAYER 2 & LAYER 3: 4-LAYER PARALLAX SHOWCASE (SLIDES 5, 6, 7, 9, 10)
+             ===================================================================== -->
+        <div id="sizzleanShowcase" class="space-y-10">
+          <!-- Layer 2: Base Plane — Product Lineup Cards from Slides 5 & 6 -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <div class="metal-panel rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-extrabold uppercase text-amberFire">On-Site Legal &amp; Property Slips ($12 – $19)</span>
+                <button onclick="quickFilterLaunch('invoices', 'B1-SIZ-01')" class="px-3 py-1.5 rounded-lg btn-fire font-mono text-xs font-extrabold uppercase cursor-pointer">
+                  Load Into Clipboard &rarr;
+                </button>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-warmGold/45">
+                <img src="assets/sizzlean/slide_05.jpg" alt="Bills of Sale, Driveway Assignment &amp; Move-In/Out Slips" class="w-full h-auto object-cover" />
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <button onclick="quickFilterLaunch('invoices', 'B1-SIZ-01')" class="py-2 px-2 rounded-lg bg-obsidian border border-steelBorder hover:border-amberFire text-left cursor-pointer transition">
+                  <div class="font-mono text-[10px] text-amberFire font-bold">B1-SIZ-01 • $12</div>
+                  <div class="text-xs font-bold text-white truncate">Bill of Sale (1p)</div>
+                </button>
+                <button onclick="quickFilterLaunch('invoices', 'B1-SIZ-02')" class="py-2 px-2 rounded-lg bg-obsidian border border-steelBorder hover:border-amberFire text-left cursor-pointer transition">
+                  <div class="font-mono text-[10px] text-amberFire font-bold">B1-SIZ-02 • $15</div>
+                  <div class="text-xs font-bold text-white truncate">Assignment (2p)</div>
+                </button>
+                <button onclick="quickFilterLaunch('checklists', 'B1-SIZ-03')" class="py-2 px-2 rounded-lg bg-obsidian border border-steelBorder hover:border-amberFire text-left cursor-pointer transition">
+                  <div class="font-mono text-[10px] text-amberFire font-bold">B1-SIZ-03 • $19</div>
+                  <div class="text-xs font-bold text-white truncate">Move-In/Out (2p)</div>
+                </button>
+              </div>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Real estate and facility risk managers complete free modules in the <a href="academy.html" class="text-emerald-400 underline font-bold">BURN-1 Academy</a> to earn <strong>Academy Credits</strong>, then redeem them inside the Centered Ultra Bar below to unlock <strong>$12 Micro-Windows</strong> or discount flagship dossiers.
+
+            <div class="metal-panel rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-extrabold uppercase text-amberFire">Live Deal Evaluators &amp; Financing ($29 – $49)</span>
+                <button onclick="quickFilterLaunch('realestate', 'B1-SIZ-04')" class="px-3 py-1.5 rounded-lg btn-fire font-mono text-xs font-extrabold uppercase cursor-pointer">
+                  Open Calculator &rarr;
+                </button>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-warmGold/45">
+                <img src="assets/sizzlean/slide_06.jpg" alt="MAO Deal Sheet, Seller Financing Wrap &amp; Cap Rate Sizer" class="w-full h-auto object-cover" />
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <button onclick="quickFilterLaunch('realestate', 'B1-SIZ-04')" class="py-2 px-2 rounded-lg bg-obsidian border border-amberFire/70 hover:bg-steel text-left cursor-pointer transition">
+                  <div class="font-mono text-[10px] text-amberFire font-bold">B1-SIZ-04 • $29</div>
+                  <div class="text-xs font-bold text-white truncate">MAO Deal Sheet</div>
+                </button>
+                <button onclick="quickFilterLaunch('realestate', 'B1-SIZ-05')" class="py-2 px-2 rounded-lg bg-obsidian border border-steelBorder hover:border-amberFire text-left cursor-pointer transition">
+                  <div class="font-mono text-[10px] text-amberFire font-bold">B1-SIZ-05 • $39</div>
+                  <div class="text-xs font-bold text-white truncate">Seller Wrap (2p)</div>
+                </button>
+                <button onclick="quickFilterLaunch('realestate', 'B1-SIZ-06')" class="py-2 px-2 rounded-lg bg-obsidian border border-steelBorder hover:border-amberFire text-left cursor-pointer transition">
+                  <div class="font-mono text-[10px] text-amberFire font-bold">B1-SIZ-06 • $49</div>
+                  <div class="text-xs font-bold text-white truncate">Cap Rate Sizer</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 3: Mid-Depth Sticky Showcase — Physical Printed PDFs, Pause Audit & White-Label -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 lg:sticky lg:top-24 metal-panel guilloche-frame rounded-2xl p-6 space-y-4">
+              <div class="font-mono text-xs font-extrabold uppercase tracking-wider text-amberFire">
+                Two Ways To Close: Instant Print vs. Pause Desk Audit
+              </div>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl uppercase text-white leading-tight">
+                Your Field Photos + Our Remote Parcel Proof.
+              </h2>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Need a Bill of Sale or MAO sheet in the driveway? Print it right away. Buying out-of-state or underwriting land? Select a <strong>Verified Dossier ($79–$149)</strong>: you upload 4–6 job-site photos and signed seller promises, our Desk Audit pauses briefly to capture satellite roof views, Street View curb access, and public parcel checks, then seals one print-ready binder.
+              </p>
+              <div class="space-y-2 font-mono text-xs bg-obsidian/90 p-3.5 rounded-xl border border-steelBorder">
+                <div class="text-emerald-400 font-bold"><i class="fa-solid fa-check mr-1.5"></i>One-Off PDFs ($12–$149): Eligible for Academy Credits (up to 5 per order)</div>
+                <div class="text-slate-400"><i class="fa-solid fa-ban mr-1.5 text-amberFire"></i>Monthly Plans ($49/mo Pro &amp; $199/mo White-Label): Excluded from Academy credits</div>
+              </div>
+              <button onclick="startWorkflow(true)" class="btn-fire w-full py-3.5 rounded-xl font-display font-extrabold text-2xl tracking-wider uppercase cursor-pointer">
+                Start Customizing Your PDF &rarr;
+              </button>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+              <div class="metal-panel rounded-2xl p-4 space-y-2 overflow-hidden">
+                <div class="font-mono text-xs font-bold text-amberFire uppercase">Guilloche Print Lock &amp; SHA-256 Chain of Custody</div>
+                <div class="overflow-hidden rounded-xl border border-steelBorder">
+                  <img src="assets/sizzlean/slide_10.jpg" alt="Strict Letter Page Budget &amp; SHA-256 Seal Layout" class="w-full" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="metal-panel rounded-2xl p-4 space-y-2 overflow-hidden">
+                  <div class="font-mono text-xs font-bold text-amberFire uppercase">Printed 2-Page &amp; Multi-Page Formats</div>
+                  <img src="assets/sizzlean/slide_07.jpg" alt="Two-Page Guilloche Brief Layout" class="w-full rounded-xl border border-steelBorder" />
+                </div>
+                <div class="metal-panel rounded-2xl p-4 space-y-2 overflow-hidden">
+                  <div class="font-mono text-xs font-bold text-amberFire uppercase">White-Label Brokerage Co-Branding</div>
+                  <img src="assets/sizzlean/slide_09.jpg" alt="White-Label Brokerage &amp; Syndicate Portal" class="w-full rounded-xl border border-steelBorder" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIM ACTIVE SESSION BAR (WHEN STUDIO IS OPEN) -->
+      <div id="heroCompactBar" class="hidden metal-panel rounded-xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 border-warmGold/60">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-md bg-amberFire text-obsidian font-mono text-xs font-extrabold uppercase">STUDIO ACTIVE</span>
+          <span class="font-display font-extrabold text-xl tracking-wide text-white uppercase">FIELD DOCUMENT SELECTOR &amp; LIVE CLIPBOARD</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="compactOrderSummary" class="font-mono text-sm font-bold text-amberFire bg-obsidian/90 px-3 py-1.5 rounded-lg border border-steelBorder">1 DOC • $29</span>
+          <button onclick="completeToProductReady()" class="btn-fire px-4 py-1.5 rounded-lg font-display font-extrabold text-lg tracking-wider uppercase cursor-pointer">
+            REVIEW &amp; CHECKOUT &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- COLLAPSED "PRODUCT READY" CARD + STEP 7/8 HANDOFF -->
+      <div id="productReadyCard" class="hidden metal-panel rounded-2xl p-6 sm:p-10 max-w-4xl mx-auto border-2 border-emerald-400 shadow-[0_0_55px_-10px_rgba(16,185,129,0.5)] space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-steelBorder pb-5">
+          <div class="space-y-1">
+            <span class="inline-block px-4 py-1.5 rounded-xl bg-emerald-500 text-obsidian font-display font-extrabold text-2xl sm:text-3xl tracking-wider uppercase">
+              ORDER READY — PRE-SELECTED FOR CHECKOUT
+            </span>
+            <p class="font-mono text-xs sm:text-sm font-bold text-amberFire uppercase pt-1">
+              Algorithmic Cryptographic SHA-256 Seal will be stamped upon purchase completion.
             </p>
-            <div class="grid grid-cols-2 gap-2.5 font-mono text-[11px]">
-              <div class="p-2.5 rounded-xl bg-slate-950 border border-emerald-500/40">
-                <div class="text-slate-400 text-[10px]">IMPULSE MICRO-TOOLS</div>
-                <div class="text-amber-300 font-black mt-0.5">$12 INSTANT PDF</div>
+          </div>
+          <div class="text-right">
+            <div class="font-mono text-xs font-bold text-slate-400 uppercase">GRAND TOTAL (<span id="readyTotalQty">1</span> DOCS)</div>
+            <div id="readyGrandTotal" class="font-mono font-extrabold text-4xl sm:text-5xl text-amberFire tabular-nums">$29.00</div>
+            <div id="readyCreditNote" class="hidden font-mono text-xs font-bold text-emerald-400"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="font-mono text-xs font-bold text-slate-400 uppercase tracking-wider">ITEMIZED FIELD PACKET</div>
+          <div id="readyItemizedList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div id="teleportBanner" class="hidden bg-obsidian border-2 border-amberFire rounded-xl p-4 space-y-2">
+          <div class="flex items-center gap-2.5 font-display font-extrabold text-2xl text-amberFire uppercase">
+            <span class="w-3 h-3 rounded-full bg-amberFire animate-ping"></span>
+            OPENING SECURE CHECKOUT &amp; PDF VAULT...
+          </div>
+          <div class="font-mono text-xs text-slate-300 break-all" id="teleportUrlDisplay"></div>
+          <a id="teleportFallbackLink" href="#" class="inline-block font-mono text-xs font-bold text-emerald-400 underline hover:text-emerald-300">
+            Click here if checkout did not open automatically &rarr;
+          </a>
+        </div>
+
+        <button onclick="teleportToStep7()" class="btn-fire btn-fire-glow w-full py-5 px-6 rounded-2xl font-display font-extrabold text-3xl sm:text-4xl tracking-wider uppercase cursor-pointer">
+          PROCEED TO SECURE CHECKOUT &rarr;
+        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <button onclick="editInUltraBar()" class="py-3.5 px-4 rounded-xl bg-steel hover:bg-slate-700 border-2 border-amberFire/60 text-white font-display font-extrabold text-xl tracking-wider uppercase cursor-pointer transition">
+            &larr; EDIT DOCUMENTS
+          </button>
+          <button onclick="printDraftPdf()" class="py-3.5 px-4 rounded-xl bg-obsidian hover:bg-steel border-2 border-steelBorder text-amberFire font-display font-extrabold text-xl tracking-wider uppercase cursor-pointer transition">
+            <i class="fa-solid fa-print mr-1"></i> PRINT DRAFT 8.5&times;11
+          </button>
+          <button onclick="resetToStart()" class="py-3.5 px-4 rounded-xl bg-obsidian hover:bg-steel border-2 border-steelBorder text-slate-300 hover:text-white font-display font-extrabold text-xl tracking-wider uppercase cursor-pointer transition">
+            START OVER ↺
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         DOCUMENT FILTER BAR (REVEALED ON CTA CLICK)
+         ========================================================================= -->
+    <section id="stage2Wrap" class="no-print hidden space-y-4">
+      <div class="metal-panel rounded-2xl p-4 sm:p-5 space-y-4 border-warmGold/55">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-steelBorder pb-3">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-sm font-bold">
+            <span class="text-amberFire">SIZZLEAN</span>
+            <span class="text-slate-500">&gt;</span>
+            <span id="crumbPane" class="text-white uppercase">REAL ESTATE PDFs</span>
+            <span class="text-slate-500">&gt;</span>
+            <span id="crumbTemplate" class="text-amberFire">MAO Wholesaler Deal Sheet™ (B1-SIZ-04)</span>
+          </div>
+          <span class="font-mono text-xs font-bold text-emerald-400 uppercase">
+            <i class="fa-solid fa-shield-halved mr-1"></i> Strict Letter Layout Lock
+          </span>
+        </div>
+
+        <!-- Horizontal Input Strip -->
+        <div class="bg-obsidian/85 border border-steelBorder rounded-xl p-3.5 sm:p-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+            <div class="lg:col-span-2">
+              <div class="font-display font-extrabold text-xl tracking-wider uppercase text-amberFire leading-tight">OPERATOR</div>
+              <div class="font-mono text-[11px] font-bold text-slate-400 uppercase">STAMPED ON PDF</div>
+            </div>
+            <div class="lg:col-span-3">
+              <input id="inputName" type="text" oninput="syncFromPane1()" placeholder="Your Full Name / Agent" class="ultra-input w-full px-3.5 py-2.5 text-base" />
+            </div>
+            <div class="lg:col-span-3">
+              <input id="inputCompany" type="text" oninput="syncFromPane1()" placeholder="Company / Brokerage LLC" class="ultra-input w-full px-3.5 py-2.5 text-base" />
+            </div>
+            <div class="lg:col-span-3">
+              <input id="inputAddress" type="text" oninput="syncFromPane1()" placeholder="Property Address / APN / Parcel" class="ultra-input w-full px-3.5 py-2.5 text-base" />
+            </div>
+            <div class="lg:col-span-1">
+              <button id="pane1SignBtn" onclick="openSignInModal()" class="btn-fire w-full py-2.5 px-3 rounded-xl font-display font-extrabold text-base tracking-wide uppercase cursor-pointer whitespace-nowrap">
+                Credits
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 4-Pane Category Accordion -->
+        <div id="accordionContainer" class="flex flex-col lg:flex-row gap-3 items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         LIVE CLIPBOARD & PAPER PRINT WORKSPACE
+         ========================================================================= -->
+    <section id="stage3Wrap" class="hidden pt-5">
+      <div id="clipboardBezel" class="clipboard-bezel max-w-[980px] mx-auto px-4 sm:px-8 pt-10 pb-6 relative">
+        <div class="no-print clipboard-clasp w-48 sm:w-56 h-12 rounded-xl absolute -top-6 left-1/2 -translate-x-1/2 flex items-center justify-center">
+          <div class="w-16 h-4 rounded-full bg-obsidian/75 border border-slate-400/60"></div>
+        </div>
+
+        <!-- CRISP WHITE LETTER-PROPORTIONED GUILLOCHE PAPER SHEET -->
+        <div id="clipboardPaper" class="guilloche-paper p-5 sm:p-7">
+          <div class="guilloche-inner p-5 sm:p-7 space-y-5">
+            <svg class="w-7 h-7 text-amber-700 absolute top-2 left-2 pointer-events-none" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16V2h14M6 12V6h6"/></svg>
+            <svg class="w-7 h-7 text-amber-700 absolute top-2 right-2 pointer-events-none" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 16V2H12M22 12V6h-6"/></svg>
+            <svg class="w-7 h-7 text-amber-700 absolute bottom-2 left-2 pointer-events-none" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12v14h14M6 16v6h6"/></svg>
+            <svg class="w-7 h-7 text-amber-700 absolute bottom-2 right-2 pointer-events-none" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 12v14H12M22 16v6h-6"/></svg>
+
+            <!-- Paper Header -->
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-slate-900 pb-4">
+              <div class="space-y-1.5 flex-1 min-w-[240px]">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="clipCopyBadge" class="font-mono text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded bg-amber-600 text-white uppercase">COPY 1 OF 1 — B1-SIZ-04</span>
+                  <span id="clipPricePill" class="font-mono text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded bg-slate-900 text-amber-400">$29</span>
+                  <span id="clipPagesPill" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-300">STRICT 1P LETTER</span>
+                  <span id="clipCreditEligPill" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300">CREDIT ELIGIBLE</span>
+                </div>
+                <h2 id="clipDocTitle" class="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-wide text-slate-900 leading-tight">
+                  MAO WHOLESALER DEAL SHEET™
+                </h2>
               </div>
-              <div class="p-2.5 rounded-xl bg-slate-950 border border-emerald-500/40">
-                <div class="text-slate-400 text-[10px]">EXECUTIVE / BOARD</div>
-                <div class="text-emerald-400 font-black mt-0.5">$49 BRIEF / $149 PACK</div>
+
+              <!-- Logo Stamp Upload -->
+              <div class="flex flex-col items-end gap-1.5">
+                <label class="w-36 h-20 rounded-lg border-2 border-dashed border-slate-400 hover:border-amber-600 bg-slate-50 flex flex-col items-center justify-center cursor-pointer overflow-hidden relative transition">
+                  <input id="logoFileInput" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(this)" />
+                  <img id="clipLogoImg" src="" alt="Uploaded Logo" class="hidden w-full h-full object-contain p-1.5" />
+                  <div id="clipLogoPlaceholder" class="text-center px-2">
+                    <div class="font-mono text-sm font-extrabold text-slate-800">UPLOAD LOGO</div>
+                    <div class="text-[11px] font-semibold text-amber-700">Click to Stamp</div>
+                  </div>
+                </label>
+                <div class="no-print flex items-center gap-2 text-[11px] font-mono font-bold">
+                  <button type="button" onclick="loadSampleCrest()" class="text-amber-700 hover:underline cursor-pointer">Sample Crest</button>
+                  <span class="text-slate-300">|</span>
+                  <button type="button" onclick="clearLogo()" class="text-slate-500 hover:text-red-600 cursor-pointer">Clear</button>
+                </div>
               </div>
             </div>
-            <button type="button" onclick="document.getElementById('sizzlean-ultra-bar-mount').scrollIntoView({behavior:'smooth'})" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-black uppercase tracking-wider cursor-pointer transition-all">
-              Open Centered Ultra Bar (&lt; &gt; Chevrons) →
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- UNDER HERO: LEON'S CENTERED ACCORDION ULTRA BAR FOR SIZZLEAN (< and > CHEVRON BROWSER) -->
-    <div id="sizzlean-ultra-bar-mount" data-ultrabar-division="sizzlean" data-ultrabar-layout="centered"></div>
-
-    <!-- NETFLIX-STYLE CATALOG ROW 0: $12 LEAN PRICE FORENSIC & CASE DOSSIERS (FROM sizzlean_Hero.jpg) -->
-    <section class="space-y-4">
-      <div class="flex justify-between items-end">
-        <div>
-          <span class="font-mono text-xs font-extrabold uppercase text-amber-300">ROW 00 // SIZZLING THEMES + LEAN PRICES ($12 EACH)</span>
-          <h2 class="text-2xl font-black text-white uppercase" style="font-family:'Cinzel',serif;">$12 Forensic &amp; Underwriting Evidence Dossiers</h2>
-        </div>
-        <span class="font-mono text-xs text-slate-400">From the Sizzlean Hero Catalog</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div class="guilloche-card catalog-item-preview p-4 flex flex-col justify-between">
-          <div>
-            <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono text-[10px] font-bold">LEAN PRICE // $12</span>
-            <h3 class="text-base font-black mt-2" style="font-family:'Cinzel',serif;">Case Brief Dossier</h3>
-            <p class="text-xs opacity-80 mt-1">Executive perimeter incident &amp; posture summary formatted for legal &amp; carrier review.</p>
-          </div>
-          <button type="button" onclick="selectSizzleanOffer('Sizzlean Case Brief Dossier ($12)', '12.00')" class="mt-4 w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-mono text-xs font-black uppercase cursor-pointer">
-            Select $12 Brief →
-          </button>
-        </div>
-
-        <div class="guilloche-card catalog-item-preview p-4 flex flex-col justify-between">
-          <div>
-            <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono text-[10px] font-bold">LEAN PRICE // $12</span>
-            <h3 class="text-base font-black mt-2" style="font-family:'Cinzel',serif;">Chronology Ledger</h3>
-            <p class="text-xs opacity-80 mt-1">Timestamped remediation &amp; patch verification timeline with SHA-256 chain of custody.</p>
-          </div>
-          <button type="button" onclick="selectSizzleanOffer('Sizzlean Chronology Ledger ($12)', '12.00')" class="mt-4 w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-mono text-xs font-black uppercase cursor-pointer">
-            Select $12 Chronology →
-          </button>
-        </div>
-
-        <div class="guilloche-card catalog-item-preview p-4 flex flex-col justify-between">
-          <div>
-            <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono text-[10px] font-bold">LEAN PRICE // $12</span>
-            <h3 class="text-base font-black mt-2" style="font-family:'Cinzel',serif;">Forensic Log Binder</h3>
-            <p class="text-xs opacity-80 mt-1">Outside-In DNS, TLS, and WAN port telemetry log formatted in high-contrast Guilloche.</p>
-          </div>
-          <button type="button" onclick="selectSizzleanOffer('Sizzlean Forensic Log Binder ($12)', '12.00')" class="mt-4 w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-mono text-xs font-black uppercase cursor-pointer">
-            Select $12 Forensic Log →
-          </button>
-        </div>
-
-        <div class="guilloche-card catalog-item-preview p-4 flex flex-col justify-between">
-          <div>
-            <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono text-[10px] font-bold">LEAN PRICE // $12</span>
-            <h3 class="text-base font-black mt-2" style="font-family:'Cinzel',serif;">Evidence File Packet</h3>
-            <p class="text-xs opacity-80 mt-1">Statutory citation packet mapped to NIST CSF 2.0, CISA KEV, and carrier checklists.</p>
-          </div>
-          <button type="button" onclick="selectSizzleanOffer('Sizzlean Evidence File Packet ($12)', '12.00')" class="mt-4 w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-mono text-xs font-black uppercase cursor-pointer">
-            Select $12 Evidence File →
-          </button>
-        </div>
-
-        <div class="guilloche-card catalog-item-preview p-4 flex flex-col justify-between">
-          <div>
-            <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono text-[10px] font-bold">LEAN PRICE // $12</span>
-            <h3 class="text-base font-black mt-2" style="font-family:'Cinzel',serif;">Summary Report</h3>
-            <p class="text-xs opacity-80 mt-1">Board-ready 2-page posture attestation summary with Algorithmic Cryptographic SHA-256 Seal.</p>
-          </div>
-          <button type="button" onclick="selectSizzleanOffer('Sizzlean Summary Report ($12)', '12.00')" class="mt-4 w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-mono text-xs font-black uppercase cursor-pointer">
-            Select $12 Summary →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- NETFLIX-STYLE CATALOG ROW 1: FREE LEGAL & COMMERCIAL TEMPLATES -->
-    <section class="space-y-4">
-      <div class="flex justify-between items-end">
-        <div>
-          <span class="font-mono text-xs font-extrabold uppercase text-emerald-400">ROW 01 // ZERO-COST PUBLIC VAULT</span>
-          <h2 class="text-2xl font-black text-white uppercase" style="font-family:'Cinzel',serif;">Free Guilloche Templates &amp; Instruments</h2>
-        </div>
-        <span class="font-mono text-xs text-slate-400">Instant Print PDF or Web View</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="guilloche-card catalog-item-preview p-5 flex flex-col justify-between">
-          <div>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">FREE // $0</span>
-            <h3 class="text-lg font-black mt-2" style="font-family:'Cinzel',serif;">Master Commercial Contract Template</h3>
-            <p class="text-xs opacity-80 mt-1">Mutual NDA, SLA governance, and cyber indemnification schedule bordered with fine Guilloche line-art.</p>
-          </div>
-          <button
-            type="button"
-            onclick="selectSizzleanOffer('Free Master Commercial Contract Template ($0)', '0.00')"
-            class="mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-extrabold uppercase cursor-pointer"
-          >
-            Generate Free Contract →
-          </button>
-        </div>
-
-        <div class="guilloche-card catalog-item-preview p-5 flex flex-col justify-between">
-          <div>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">FREE // $0</span>
-            <h3 class="text-lg font-black mt-2" style="font-family:'Cinzel',serif;">Asset &amp; Domain Title Transfer</h3>
-            <p class="text-xs opacity-80 mt-1">Chain-of-custody certificate for hardware, IP blocks, and domain ownership transfers with SHA-256 hash slot.</p>
-          </div>
-          <button
-            type="button"
-            onclick="selectSizzleanOffer('Free Asset & Domain Title Transfer ($0)', '0.00')"
-            class="mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-extrabold uppercase cursor-pointer"
-          >
-            Generate Title Transfer →
-          </button>
-        </div>
-
-        <div class="guilloche-card catalog-item-preview p-5 flex flex-col justify-between">
-          <div>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">FREE // $0</span>
-            <h3 class="text-lg font-black mt-2" style="font-family:'Cinzel',serif;">UCC Commercial Bill of Sale</h3>
-            <p class="text-xs opacity-80 mt-1">Standardized commercial bill of sale with warranty attestation and dual-signatory Guilloche watermark.</p>
-          </div>
-          <button
-            type="button"
-            onclick="selectSizzleanOffer('Free UCC Commercial Bill of Sale ($0)', '0.00')"
-            class="mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-extrabold uppercase cursor-pointer"
-          >
-            Generate Bill of Sale →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- NETFLIX-STYLE CATALOG ROW 2: PAID WHITE-LABEL MSP KITS ($250-$500/MO) + CHECKOUT -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-7 space-y-4">
-        <div>
-          <span class="font-mono text-xs font-extrabold uppercase text-amber-300">ROW 02 // PARTNER SYNDICATION</span>
-          <h2 class="text-2xl font-black text-white uppercase" style="font-family:'Cinzel',serif;">White-Label MSP Compliance Kits ($250–$500/mo)</h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div class="guilloche-card catalog-item-preview p-5 flex flex-col justify-between border-2 border-emerald-400">
-            <div>
-              <span class="font-mono text-[10px] font-extrabold text-emerald-400 uppercase">MSP PARTNER KIT // TIER 1</span>
-              <h3 class="text-xl font-black mt-1" style="font-family:'Cinzel',serif;">White-Label MSP Compliance Kit</h3>
-              <div class="text-3xl font-black text-emerald-400 my-2">$250<span class="text-xs font-normal">/mo</span></div>
-              <p class="text-xs opacity-80">Co-branded NIST CSF 2.0 &amp; carrier readiness binders for up to 5 client domains in Paper PDF + Web Dashboard formats.</p>
+            <!-- Section 1: Party & Property Header -->
+            <div class="editable-section border border-slate-300 rounded-lg p-4 space-y-3 transition">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                <span class="font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-700">SECTION 1: PROPERTY &amp; OPERATOR HEADER</span>
+                <button type="button" onclick="toggleEditMode()" class="no-print text-slate-500 hover:text-amber-700 font-bold text-sm cursor-pointer">✎ Edit</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div>
+                  <label class="block font-mono text-xs font-extrabold text-slate-700 uppercase">OPERATOR / PREPARER</label>
+                  <input id="clipName" type="text" oninput="syncFromClipboard()" placeholder="Your full name..." class="paper-input py-2 mt-0.5 text-base" />
+                </div>
+                <div>
+                  <label class="block font-mono text-xs font-extrabold text-slate-700 uppercase">COMPANY / BROKERAGE</label>
+                  <input id="clipCompany" type="text" oninput="syncFromClipboard()" placeholder="Company LLC..." class="paper-input py-2 mt-0.5 text-base" />
+                </div>
+                <div>
+                  <label class="block font-mono text-xs font-extrabold text-slate-700 uppercase">PROPERTY ADDRESS / APN / PARCEL</label>
+                  <input id="clipAddress" type="text" oninput="syncFromClipboard()" placeholder="Street address or APN..." class="paper-input py-2 mt-0.5 text-base" />
+                </div>
+                <div>
+                  <label class="block font-mono text-xs font-extrabold text-slate-700 uppercase">LOCAL SIGNING DATE</label>
+                  <div id="clipIssueDate" class="font-mono font-bold text-base text-slate-900 py-2">—</div>
+                </div>
+              </div>
             </div>
-            <button
-              type="button"
-              onclick="selectSizzleanOffer('White-Label MSP Compliance Kit ($250/mo)', '250.00')"
-              class="mt-4 w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-black uppercase cursor-pointer"
-            >
-              Select $250/mo MSP Kit
-            </button>
-          </div>
 
-          <div class="guilloche-card catalog-item-preview p-5 flex flex-col justify-between border-2 border-amber-400">
-            <div>
-              <span class="font-mono text-[10px] font-extrabold text-amber-300 uppercase">MSP SYNDICATE // TIER 2</span>
-              <h3 class="text-xl font-black mt-1" style="font-family:'Cinzel',serif;">Executive Scorecard Bundle</h3>
-              <div class="text-3xl font-black text-amber-300 my-2">$500<span class="text-xs font-normal">/mo</span></div>
-              <p class="text-xs opacity-80">Full 15-domain White-Label MSP Syndicate bundle with automated 5-minute `worker.py` drift seals and custom Guilloche crests.</p>
+            <!-- Section 2: SKU Dynamic Calculator / Checklist / Field Photos -->
+            <div class="editable-section border border-slate-300 rounded-lg p-4 space-y-3 transition">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                <span id="clipSection2Label" class="font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-700">SECTION 2: DEAL WORKSPACE</span>
+                <button type="button" onclick="toggleEditMode()" class="no-print text-slate-500 hover:text-amber-700 font-bold text-sm cursor-pointer">✎ Edit</button>
+              </div>
+              <div id="clipDynamicBody"></div>
             </div>
-            <button
-              type="button"
-              onclick="selectSizzleanOffer('White-Label Executive Scorecard Bundle ($500/mo)', '500.00')"
-              class="mt-4 w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-mono text-xs font-black uppercase cursor-pointer"
-            >
-              Select $500/mo Bundle
+
+            <!-- Section 3: SHA-256 Attestation Seal Slot -->
+            <div class="editable-section border-2 border-slate-900 rounded-lg p-4 bg-slate-50 space-y-3 relative">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 pb-2">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-shield-halved text-amber-700"></i>
+                  <span class="font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900">
+                    BURN-1 ALGORITHMIC CRYPTOGRAPHIC SHA-256 SEAL
+                  </span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded bg-amber-100 border border-amber-500 text-amber-900 font-mono text-[11px] font-extrabold uppercase">
+                  STAMPED AT CHECKOUT
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                <div>
+                  <div class="text-slate-600 font-bold uppercase">DELIVERY &amp; VERIFICATION:</div>
+                  <div id="clipDeliveryStatus" class="text-slate-900 font-extrabold mt-0.5">INSTANT DOWNLOAD &amp; PRINT READY AT CHECKOUT</div>
+                </div>
+                <div>
+                  <div class="text-slate-600 font-bold uppercase">CRYPTOGRAPHIC SEAL SLOT:</div>
+                  <div class="text-amber-800 font-extrabold mt-0.5">[SHA-256 SEAL EMBEDDED UPON CHECKOUT COMPLETION]</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+                <div>
+                  <div id="clipSigLine" class="font-display font-bold text-xl text-slate-900 border-b-2 border-slate-900 pb-0.5 min-h-[28px]">—</div>
+                  <div class="font-mono text-[10px] font-bold text-slate-600 uppercase mt-1">AUTHORIZED SIGNATURE (PREPARER / ENTITY)</div>
+                </div>
+                <div>
+                  <div id="clipUtcStamp" class="font-mono font-bold text-xs text-slate-900 border-b-2 border-slate-900 pb-1.5 min-h-[28px]">—</div>
+                  <div class="font-mono text-[10px] font-bold text-slate-600 uppercase mt-1">LOCAL SIGNING TIMESTAMP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Clipboard Controls Dock -->
+        <div class="no-print mt-5 bg-obsidian/95 border-2 border-steelBorder rounded-xl p-4 space-y-3.5 shadow-inner">
+          <div id="copyTabsStrip" class="hidden flex flex-wrap items-center gap-2 pb-2.5 border-b border-steelBorder"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button id="editModeBtn" onclick="toggleEditMode()" class="px-4 py-2.5 rounded-xl bg-steel hover:bg-slate-700 border-2 border-slate-500 text-white font-display font-extrabold text-xl tracking-wider uppercase cursor-pointer transition">
+                ✎ EDIT
+              </button>
+              <button type="button" onclick="printDraftPdf()" title="Print draft 8.5x11 PDF preview" class="px-3.5 py-2.5 rounded-xl bg-obsidian hover:bg-steel border-2 border-steelBorder text-amberFire font-display font-extrabold text-lg tracking-wider uppercase cursor-pointer transition">
+                <i class="fa-solid fa-print"></i> DRAFT PDF
+              </button>
+            </div>
+
+            <div class="flex items-center bg-gunmetal border-2 border-amberFire/70 rounded-xl p-1 gap-1.5">
+              <button onclick="removeCurrentCopy()" aria-label="Decrease Quantity" class="w-11 h-11 rounded-lg bg-steel hover:bg-red-600 text-white font-mono font-extrabold text-2xl flex items-center justify-center cursor-pointer transition">−</button>
+              <div class="px-3 text-center">
+                <div class="font-mono text-[10px] font-bold text-slate-400 uppercase leading-none">QTY</div>
+                <div id="qtyDisplay" class="font-mono font-extrabold text-2xl text-amberFire tabular-nums leading-tight">1</div>
+              </div>
+              <button onclick="duplicateCurrentCopy()" aria-label="Increase Quantity" class="w-11 h-11 rounded-lg btn-fire font-mono font-extrabold text-2xl flex items-center justify-center cursor-pointer">+</button>
+            </div>
+
+            <div class="flex items-center bg-gunmetal border-2 border-steelBorder rounded-xl p-1 gap-1.5">
+              <button onclick="flipCopy(-1)" aria-label="Previous Copy" class="w-10 h-10 rounded-lg bg-steel hover:bg-amberFire hover:text-obsidian text-white font-mono font-extrabold text-xl flex items-center justify-center cursor-pointer transition">&lt;</button>
+              <div id="docFlipperLabel" class="px-3 font-mono font-extrabold text-sm sm:text-base text-white uppercase tabular-nums whitespace-nowrap">DOC 1 OF 1</div>
+              <button onclick="flipCopy(1)" aria-label="Next Copy" class="w-10 h-10 rounded-lg bg-steel hover:bg-amberFire hover:text-obsidian text-white font-mono font-extrabold text-xl flex items-center justify-center cursor-pointer transition">&gt;</button>
+            </div>
+
+            <div class="flex-1 min-w-[200px] space-y-1">
+              <div class="flex items-center justify-between font-mono text-xs sm:text-sm font-extrabold">
+                <span class="text-slate-300">READY: <span id="previewPctText" class="text-amberFire">25%</span></span>
+                <span id="dockSubtotalText" class="text-emerald-400 tabular-nums">1 DOC • $29</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-steel overflow-hidden border border-steelBorder">
+                <div id="previewProgressBar" class="h-full rounded-full bg-gradient-to-r from-amberFire to-emerald-400 transition-all duration-300" style="width: 25%"></div>
+              </div>
+              <div id="dockCreditRuleHint" class="font-mono text-[10px] text-slate-400">Academy credits apply up to 5 one-off PDFs (subscriptions excluded).</div>
+            </div>
+
+            <button onclick="completeToProductReady()" class="btn-fire px-5 py-3 rounded-xl font-display font-extrabold text-xl sm:text-2xl tracking-wider uppercase cursor-pointer">
+              COMPLETE &amp; CHECKOUT &rarr;
             </button>
           </div>
         </div>
       </div>
-
-      <!-- Sizzlean Dispatch Form -->
-      <div class="lg:col-span-5 guilloche-card p-6 space-y-4">
-        <div class="font-mono text-xs font-extrabold uppercase text-emerald-400">SIZZLEAN QUEUE &amp; DELIVERABLE COMPILER</div>
-        <h3 class="text-xl font-black text-white" style="font-family:'Cinzel',serif;">Compile &amp; Bind Selection</h3>
-        <form id="sizzlean-order-form" class="space-y-3">
-          <div>
-            <label class="block font-mono text-[11px] font-bold uppercase text-slate-300 mb-1">Partner / Client Domain *</label>
-            <input id="sz-domain" type="text" required placeholder="e.g. vanguard-msp.io" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-emerald-500/50 font-mono text-xs text-white">
-          </div>
-          <div>
-            <label class="block font-mono text-[11px] font-bold uppercase text-slate-300 mb-1">Partner Email *</label>
-            <input id="sz-email" type="email" required placeholder="partner@vanguard-msp.io" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-emerald-500/50 font-mono text-xs text-white">
-          </div>
-          <div>
-            <label class="block font-mono text-[11px] font-bold uppercase text-slate-300 mb-1">Selected Catalog Item</label>
-            <input id="sz-product" type="text" readonly value="White-Label MSP Compliance Kit ($250/mo)" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-950/60 border border-emerald-400 font-mono text-xs font-bold text-emerald-300">
-            <input id="sz-amount" type="hidden" value="250.00">
-          </div>
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-black uppercase tracking-widest shadow-lg cursor-pointer">
-            <i class="fa-solid fa-file-signature mr-1.5"></i> Compile via worker.py →
-          </button>
-        </form>
-        <div id="sz-receipt" class="hidden mt-3 p-3 rounded-xl bg-black border border-emerald-400 font-mono text-xs text-emerald-300 space-y-1"></div>
-      </div>
     </section>
-
   </main>
 
-  <!-- BURN-1.COM COMMERCIAL FOOTER: ALL RIGHTS RESERVED, LEGAL DISCLAIMER, TOOLS/HELPDESK & HIDDEN SITEMAP -->
-  <footer class="footer-legal max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 border-t border-slate-800 text-xs text-slate-400">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div class="max-w-2xl">
-        <p class="font-bold text-white">© 2026 Leon R. Darden • BURN-1 Systems (burn-1.com). All rights reserved.</p>
-        <p class="tm-notice text-[11px] text-slate-400 mt-1">
-          <strong>Legal Disclaimer:</strong> BURN-1 Systems provides Agentless Perimeter Telemetry, Outside-In Exposure Audits, and Algorithmic Cryptographic SHA-256 Seal evidence binders. Assessments and templates are informational governance instruments and do not constitute formal legal counsel or an insurance carrier underwriting guarantee. <a href="terms.html" class="underline font-bold text-emerald-400 hover:text-white">Terms, Privacy &amp; Legal Disclaimer</a>.
-        </p>
+  <!-- Academy Credit & Operator Sign-In Modal -->
+  <div id="signInModal" class="no-print hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="metal-panel rounded-2xl max-w-md w-full p-6 sm:p-7 space-y-5 border-warmGold/70">
+      <div class="flex items-center justify-between border-b border-steelBorder pb-3">
+        <h3 class="font-display font-extrabold text-3xl uppercase text-amberFire">ACADEMY CREDITS &amp; SIGN IN</h3>
+        <button onclick="closeSignInModal()" class="text-slate-400 hover:text-white font-bold text-xl cursor-pointer">✕</button>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-3 font-mono">
-        <a href="https://tools.burn-1.com#helpdesk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 border border-emerald-400/60 text-emerald-400 hover:text-white transition-all shadow-sm">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]"></span>
-          <span>Help Desk &amp; Escalations: <strong class="text-white underline decoration-emerald-400">tools.burn-1.com</strong></span>
-        </a>
-        <a href="mailto:hello@burn-1.com?subject=Sizzlean%20Division%20Direct%20Inquiry" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-300 hover:border-emerald-400 hover:text-white font-bold transition-all">
-          <i class="fa-solid fa-envelope text-emerald-400"></i> Direct Contact
-        </a>
+      <div class="space-y-4">
+        <div>
+          <label class="block font-mono text-xs font-bold text-slate-300 uppercase mb-1">ACCOUNT EMAIL OR CLIENT ID</label>
+          <input id="modalClientId" type="text" placeholder="you@company.com or B1-..." class="ultra-input w-full px-3.5 py-2.5 font-mono text-base" />
+        </div>
+        <label class="flex items-start justify-between gap-3 bg-obsidian p-3.5 rounded-xl border-2 border-emerald-500/45 cursor-pointer">
+          <div>
+            <div class="font-bold text-sm text-white">Apply Earned Academy Credits (-$50 cap)</div>
+            <div class="font-mono text-[11px] text-emerald-400 mt-0.5">Applies strictly to up to 5 one-off PDFs per order.</div>
+            <div class="font-mono text-[10px] text-amber-300 mt-0.5">Monthly subscriptions ($49/mo Pro &amp; $199/mo White-Label) are excluded.</div>
+          </div>
+          <input id="modalCreditsToggle" type="checkbox" class="w-6 h-6 accent-emerald-400 cursor-pointer shrink-0 mt-1" />
+        </label>
       </div>
+      <button onclick="submitSignIn()" class="btn-fire w-full py-3.5 rounded-xl font-display font-extrabold text-2xl tracking-wider uppercase cursor-pointer">
+        APPLY &amp; CONTINUE &rarr;
+      </button>
     </div>
-    <!-- Hidden Sitemap Text (Expandable + Screen-Reader/SEO Indexed) -->
-    <details class="mt-4 pt-3 border-t border-slate-800/80 text-[10px] font-mono text-slate-500">
-      <summary class="cursor-pointer hover:text-slate-300 select-none">BURN-1.com Ecosystem Sitemap Index</summary>
-      <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-        <a href="index.html" class="underline">Home (burn-1.com)</a> •
-        <a href="central-hub.html" class="underline">Central Hub</a> •
-        <a href="directory.html" class="underline">Evidence Showcase Directory</a> •
-        <a href="fast-lane.html" class="underline">Fast Lane</a> •
-        <a href="freezer.html" class="underline">FreezerBurn (freezer.burn-1.com)</a> •
-        <a href="acid.html" class="underline">Acid Division (acid.burn-1.com)</a> •
-        <a href="times2.html" class="underline">Times2 (times2.burn-1.com)</a> •
-        <a href="sizzlean.html" class="underline">Sizzlean (sizzlean.burn-1.com)</a> •
-        <a href="partners.html" class="underline">MSP Partners</a> •
-        <a href="broker-portal.html" class="underline">Broker Portal</a> •
-        <a href="msp-intake.html" class="underline">MSP Intake</a> •
-        <a href="intake.html" class="underline">Direct Intake</a> •
-        <a href="academy.html" class="underline">Operator Academy</a> •
-        <a href="tools.html" class="underline">Tools &amp; Help Desk (tools.burn-1.com)</a> •
-        <a href="terms.html" class="underline">Terms &amp; Legal Disclaimer</a> •
-        <a href="sitemap.xml" class="underline">XML Sitemap</a>
-      </div>
-    </details>
-    <div class="sr-only">
-      BURN-1 Systems Sitemap: burn-1.com, freezer.burn-1.com, acid.burn-1.com, times2.burn-1.com, sizzlean.burn-1.com, tools.burn-1.com, central-hub.html, directory.html, partners.html, broker-portal.html, fast-lane.html, academy.html, terms.html.
-    </div>
-  </footer>
+  </div>
 
-  
-    <!-- UNIVERSAL PAYMENT & TRI-BOT CONTROLLER & AUDIO FX -->
-  <script src="js/universal-payment-controller.js"></script>
-  <script src="js/universal-bot-controller.js"></script>
-  <script src="js/burn1-audio-fx.js"></script>
   <script>
-    window.Burn1DivisionEngine = window.Burn1DivisionEngine || {
-      async submitOrder(formData) {
-        try {
-          const res = await fetch('/api/divisions/intake', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ division_origin: 'sizzlean', sku: 'B1-SIZ-08', ...formData, auto_sync: true })
-          });
-          if (res.ok) return await res.json();
-        } catch (e) {}
-        return {
-          status: 'QUEUED_LOCAL',
-          queued_order: {
-            order_id: 'ORD-SIZ-' + Math.floor(100000 + Math.random() * 900000),
-            sha256_seal: 'PENDING_BACKEND_SEAL'
-          }
-        };
+    // 1. CANONICAL 11-SKU SIZZLEAN CATALOG (v11 MATCHED)
+    const ACCORDION_PANES = [
+      {
+        id: 'invoices',
+        label: 'BILLS OF SALE & ASSIGNMENTS',
+        shortLabel: 'CONTRACTS & SLIPS',
+        items: [
+          { sku: 'B1-SIZ-01', shortName: 'BILL OF SALE', title: "Personal Property 'As-Is' Bill of Sale", price: 12, billing: '', pages: '1P', mode: 'bill', isMonthly: false },
+          { sku: 'B1-SIZ-02', shortName: 'ASSIGNMENT', title: 'Driveway Assignment & Purchase Addendum', price: 15, billing: '', pages: '2P', mode: 'bill', isMonthly: false }
+        ]
+      },
+      {
+        id: 'checklists',
+        label: 'CONDITION CHECKLISTS & BINDERS',
+        shortLabel: 'CHECKLISTS & PHOTOS',
+        items: [
+          { sku: 'B1-SIZ-03', shortName: 'MOVE-IN/OUT', title: 'Tenant Move-In / Move-Out Condition Slip', price: 19, billing: '', pages: '2P', mode: 'checklist', isMonthly: false },
+          { sku: 'B1-SIZ-07', shortName: 'PHOTO BINDER', title: 'Property Condition Photo Attestation Binder', price: 79, billing: '', pages: '4P', mode: 'checklist', isMonthly: false, pauseAudit: true }
+        ]
+      },
+      {
+        id: 'realestate',
+        label: 'REAL ESTATE CALCULATORS & DOSSIERS',
+        shortLabel: 'REAL ESTATE PDFs',
+        items: [
+          { sku: 'B1-SIZ-04', shortName: 'MAO SHEET', title: 'MAO Wholesaler Deal Sheet™', price: 29, billing: '', pages: '1P', mode: 'mao', hot: true, isMonthly: false },
+          { sku: 'B1-SIZ-05', shortName: 'SELLER WRAP', title: 'Seller Financing & Wrap Term Sheet', price: 39, billing: '', pages: '2P', mode: 'wrap', isMonthly: false },
+          { sku: 'B1-SIZ-06', shortName: 'CAP RATE', title: 'Commercial Rent Roll & Cap Rate Sizer', price: 49, billing: '', pages: '2P', mode: 'cap', isMonthly: false },
+          { sku: 'B1-SIZ-08', shortName: 'FIELD DOSSIER', title: 'Sizzlean Field Due Diligence Dossier™', price: 99, billing: '', pages: '6P', mode: 'checklist', isMonthly: false, pauseAudit: true },
+          { sku: 'B1-SIZ-09', shortName: 'LAND FOLIO', title: 'Distressed Asset & Land Acquisition Folio', price: 149, billing: '', pages: '8P', mode: 'checklist', isMonthly: false, pauseAudit: true }
+        ]
+      },
+      {
+        id: 'mgamsp',
+        label: 'PRO & WHITE-LABEL PORTALS',
+        shortLabel: 'WHITE-LABEL SUBS',
+        items: [
+          { sku: 'B1-SIZ-PRO', shortName: 'FIELD PRO', title: 'Sizzlean Field Pro (Monthly)', price: 49, billing: '/mo', pages: '6P', mode: 'wl', isMonthly: true },
+          { sku: 'B1-SIZ-WL', shortName: 'WHITE-LABEL', title: 'White-Label Syndicate Portal (Monthly)', price: 199, billing: '/mo', pages: '6P', mode: 'wl', isMonthly: true }
+        ]
       }
-    };
-  </script>
-  <script>
-    let currentSizzleanFormat = 'Digital Web Dashboard';
-    function setSizzleanFormat(mode) {
-      const btnDig = document.getElementById('btn-mode-digital');
-      const btnPap = document.getElementById('btn-mode-paper');
-      const readout = document.getElementById('format-readout');
-      if (mode === 'paper') {
-        document.body.classList.add('mode-paper');
-        currentSizzleanFormat = 'Paper Print Guilloche PDF';
-        btnPap.className = 'px-4 py-2 rounded-lg bg-amber-400 text-slate-950 font-mono text-xs font-extrabold cursor-pointer transition-all';
-        btnDig.className = 'px-4 py-2 rounded-lg bg-transparent text-slate-300 hover:text-white font-mono text-xs font-bold cursor-pointer transition-all';
-        readout.innerHTML = 'Active Output Mode: <strong class="text-amber-300">Paper Print Guilloche PDF (High-Contrast Parchment Sheet)</strong>';
-      } else {
-        document.body.classList.remove('mode-paper');
-        currentSizzleanFormat = 'Digital Web Dashboard';
-        btnDig.className = 'px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-mono text-xs font-extrabold cursor-pointer transition-all';
-        btnPap.className = 'px-4 py-2 rounded-lg bg-transparent text-slate-300 hover:text-white font-mono text-xs font-bold cursor-pointer transition-all';
-        readout.innerHTML = 'Active Output Mode: <strong class="text-emerald-400">Digital Web Dashboard (Interactive Telemetry View)</strong>';
-      }
+    ];
+
+    const ALL_SKUS = ACCORDION_PANES.flatMap(p => p.items.map(i => ({ ...i, paneId: p.id, paneLabel: p.shortLabel })));
+
+    function createCopyState(skuObj, seedName = '', seedCompany = '') {
+      return {
+        id: 'COPY-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+        sku: skuObj.sku,
+        name: seedName,
+        company: seedCompany,
+        address: '',
+        logoDataUrl: '',
+        photos: [],
+        data: {
+          mao: { arv: 325000, rule: 70, repairs: 45000, fee: 15000 },
+          wrap: { price: 270000, down: 30000, rate: 6.0, term: 30, balloonYrs: 5 },
+          cap: { price: 1000000, gsi: 144000, expenses: 46000, occupancy: 95 },
+          bill: { seller: '', buyer: '', items: 'Detached Storage Shed, Appliances & Fixtures (As-Is)', amount: 1500, closingDate: '2026-12-20' },
+          checklist: {
+            roof: true, electrical: true, hvac: true, plumbing: true,
+            accessOk: true, clearTitle: true, vacantReady: true, utilitiesOn: false,
+            fixturesIncluded: true, pauseAudit: !!skuObj.pauseAudit,
+            promisesNote: ''
+          },
+          wl: { brokerage: seedCompany || 'Your Brokerage LLC', license: 'STATE-LIC #...', subdomain: 'deals.yourfirm.com' }
+        }
+      };
     }
 
-    function selectSizzleanOffer(name, amount) {
-      document.getElementById('sz-product').value = name + ' [' + currentSizzleanFormat + ']';
-      document.getElementById('sz-amount').value = amount;
-      document.getElementById('sz-domain').focus();
+    let currentStage = 1;
+    let activePaneId = 'realestate';
+    let orderDeck = [createCopyState(ALL_SKUS.find(s => s.sku === 'B1-SIZ-04'))];
+    let activeCopyIdx = 0;
+    let isSignedIn = false;
+    let creditsApplied = false;
+    let editMode = false;
+
+    const getActiveCopy = () => orderDeck[activeCopyIdx] || orderDeck[0];
+    const getSkuMeta = (sku) => ALL_SKUS.find(s => s.sku === sku) || ALL_SKUS[0];
+    const fmtUSD = (n) => ((Number(n) || 0) < 0 ? '-$' : '$') + Math.abs(Math.round(Number(n) || 0)).toLocaleString('en-US');
+
+    function showToast(msg, tone = 'amber') {
+      const c = document.getElementById('toastContainer');
+      const d = document.createElement('div');
+      const cls = tone === 'green' ? 'border-emerald-400 text-emerald-300' : 'border-amberFire text-amberFire';
+      d.className = `pointer-events-auto bg-obsidian/95 border-2 ${cls} px-5 py-3 rounded-xl shadow-2xl font-display font-extrabold text-xl tracking-wide uppercase`;
+      d.textContent = msg;
+      c.appendChild(d);
+      setTimeout(() => d.remove(), 2600);
     }
 
-    document.getElementById('sizzlean-order-form').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      const res = await window.Burn1DivisionEngine.submitOrder({
-        client_domain: document.getElementById('sz-domain').value.trim(),
-        contact_email: document.getElementById('sz-email').value.trim(),
-        product_type: document.getElementById('sz-product').value,
-        amount_paid: document.getElementById('sz-amount').value,
-        risk_index_score: '98'
+    // Parallax depth handler (Layer 1 background + Layer 3 offset blocks)
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY || 0;
+      const bg = document.getElementById('parallaxBgLayer');
+      if (bg) bg.style.transform = `translate3d(0, ${Math.round(-y * 0.12)}px, 0) scale(1.04)`;
+      document.querySelectorAll('.parallax-offset').forEach((el) => {
+        const sp = parseFloat(el.dataset.speed || '0.04');
+        el.style.transform = `translate3d(0, ${Math.round(-y * sp)}px, 0)`;
       });
-      const box = document.getElementById('sz-receipt');
-      box.classList.remove('hidden');
-      box.innerHTML = `
-        <div class="text-white font-bold">✓ SIZZLEAN DELIVERABLE COMPILED (${res.queued_order.order_id})</div>
-        <div>FORMAT: ${currentSizzleanFormat}</div>
-        <div class="break-all">SHA-256 SEAL: ${res.queued_order.sha256_seal || 'ISSUED_BY_WORKER'}</div>
-      `;
+    }, { passive: true });
+
+    function toggleBigText() {
+      document.documentElement.classList.toggle('big-text-mode');
+      const on = document.documentElement.classList.contains('big-text-mode');
+      const btn = document.getElementById('bigTextBtn');
+      btn.textContent = on ? '10-FT TEXT: ON' : '10-FT TEXT';
+      btn.className = on
+        ? 'px-3 py-2 rounded-xl bg-amberFire border border-amber-200 text-obsidian font-display font-extrabold text-sm tracking-wide cursor-pointer transition'
+        : 'px-3 py-2 rounded-xl bg-steel hover:bg-slate-700 border border-slate-500 text-white font-display font-extrabold text-sm tracking-wide cursor-pointer transition';
+    }
+
+    function updateStepPills(step) {
+      currentStage = step;
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById(`stepPill${i}`);
+        if (!el) continue;
+        el.className = i === step
+          ? 'px-2.5 py-1 rounded-lg font-display font-extrabold text-sm tracking-wider uppercase bg-amberFire text-obsidian cursor-pointer transition'
+          : 'px-2.5 py-1 rounded-lg font-display font-bold text-sm tracking-wider uppercase text-slate-300 hover:text-white cursor-pointer transition';
+      }
+    }
+
+    function jumpToStage(step) {
+      if (step === 1) resetToStart();
+      else if (step === 2) {
+        if (currentStage === 1 || currentStage === 4) startWorkflow(false);
+        updateStepPills(2);
+        document.getElementById('stage2Wrap').scrollIntoView({ behavior: 'smooth' });
+      } else if (step === 3) {
+        if (currentStage === 1 || currentStage === 4) startWorkflow(false);
+        updateStepPills(3);
+        document.getElementById('stage3Wrap').scrollIntoView({ behavior: 'smooth' });
+      } else if (step === 4) {
+        completeToProductReady();
+      }
+    }
+
+    function startWorkflow(notify = true) {
+      document.getElementById('heroStartCard').classList.add('hidden');
+      document.getElementById('productReadyCard').classList.add('hidden');
+      document.getElementById('teleportBanner').classList.add('hidden');
+      const hc = document.getElementById('heroCompactBar');
+      const s2 = document.getElementById('stage2Wrap');
+      const s3 = document.getElementById('stage3Wrap');
+      hc.classList.remove('hidden');
+      s2.classList.remove('hidden');
+      s3.classList.remove('hidden');
+      gsap.fromTo([hc, s2, s3], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.06, ease: 'power2.out' });
+      updateStepPills(2);
+      if (notify) showToast('FIELD PDF STUDIO & LIVE CLIPBOARD OPEN', 'amber');
+    }
+
+    function quickFilterLaunch(paneId, sku) {
+      startWorkflow(false);
+      activePaneId = paneId;
+      selectOrSwitchSku(sku);
+      document.getElementById('stage2Wrap').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderAccordion() {
+      const container = document.getElementById('accordionContainer');
+      const activeCopy = getActiveCopy();
+
+      container.innerHTML = ACCORDION_PANES.map(pane => {
+        const isExp = pane.id === activePaneId;
+        if (isExp) {
+          return `
+            <div class="acc-pane is-expanded bg-obsidian/90 border-2 border-amberFire rounded-xl p-3.5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2 bg-gradient-to-r from-amberFire to-ember text-obsidian px-3.5 py-2 rounded-lg">
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-extrabold text-xl tracking-wider uppercase">${pane.label}</span>
+                  <span class="font-mono text-xs font-extrabold bg-obsidian/20 px-2 py-0.5 rounded uppercase">ACTIVE</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="scrollPaneThumbs(-1)" aria-label="Previous" class="w-8 h-8 rounded bg-obsidian/20 hover:bg-obsidian/40 font-mono font-extrabold text-base flex items-center justify-center cursor-pointer">&lt;</button>
+                  <button onclick="scrollPaneThumbs(1)" aria-label="Next" class="w-8 h-8 rounded bg-obsidian/20 hover:bg-obsidian/40 font-mono font-extrabold text-base flex items-center justify-center cursor-pointer">&gt;</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+                ${pane.items.map(item => {
+                  const isSel = activeCopy.sku === item.sku;
+                  const countInDeck = orderDeck.filter(c => c.sku === item.sku).length;
+                  return `
+                    <div class="doc-thumb ${isSel ? 'is-selected' : ''} bg-gunmetal border-2 border-steelBorder rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+                      <button onclick="selectOrSwitchSku('${item.sku}')" class="text-left w-full space-y-2 cursor-pointer">
+                        <div class="flex items-start justify-between gap-2">
+                          <div class="space-y-1">
+                            ${item.isMonthly ? '<span class="inline-block px-2 py-0.5 rounded bg-slate-800 border border-slate-600 text-slate-300 font-mono text-[9px] font-bold uppercase">NO CREDITS (SUB)</span>' : '<span class="inline-block px-2 py-0.5 rounded bg-emerald-950 border border-emerald-500/40 text-emerald-300 font-mono text-[9px] font-bold uppercase">CREDITS OK</span>'}
+                            ${item.pauseAudit ? '<span class="inline-block ml-1 px-2 py-0.5 rounded bg-amber-950 border border-amber-500/50 text-amber-300 font-mono text-[9px] font-bold uppercase">PAUSE AUDIT</span>' : ''}
+                          </div>
+                          <div class="text-right shrink-0">
+                            ${item.hot ? '<span class="inline-block px-2 py-0.5 rounded bg-ember text-white font-display font-extrabold text-xs tracking-wider uppercase mb-1">POPULAR</span><br/>' : ''}
+                            <span class="font-mono font-extrabold text-2xl text-amberFire tabular-nums">$${item.price}${item.billing}</span>
+                          </div>
+                        </div>
+                        <div>
+                          <div class="font-mono text-xs font-bold text-slate-400 flex items-center justify-between">
+                            <span>${item.sku} • ${item.pages}</span>
+                            ${countInDeck > 0 ? `<span class="text-emerald-400">IN ORDER: ${countInDeck}</span>` : ''}
+                          </div>
+                          <div class="font-display font-extrabold text-xl leading-tight text-white uppercase mt-0.5">${item.title}</div>
+                        </div>
+                      </button>
+                      <button onclick="addSkuToOrder('${item.sku}')" class="w-full py-1.5 px-3 rounded-lg bg-obsidian hover:bg-amberFire hover:text-obsidian border border-amberFire/60 text-amberFire font-mono text-xs font-extrabold uppercase cursor-pointer transition">
+                        + ADD COPY TO ORDER
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <button onclick="expandPane('${pane.id}')" class="acc-pane is-collapsed bg-gunmetal/90 hover:bg-steel border-2 border-steelBorder hover:border-amberFire/70 rounded-xl p-4 flex lg:flex-col items-center justify-between gap-2 text-left lg:text-center cursor-pointer">
+              <div class="space-y-1">
+                <div class="font-mono text-xs font-bold text-amberFire uppercase">${pane.items.length} ITEMS</div>
+                <div class="font-display font-extrabold text-lg tracking-wide uppercase text-white leading-tight">${pane.shortLabel}</div>
+              </div>
+              <span class="w-9 h-9 rounded-lg bg-obsidian border border-steelBorder flex items-center justify-center font-mono font-extrabold text-amberFire text-lg">&gt;</span>
+            </button>
+          `;
+        }
+      }).join('');
+    }
+
+    function expandPane(paneId) { activePaneId = paneId; renderAccordion(); }
+
+    function scrollPaneThumbs(dir) {
+      const pane = ACCORDION_PANES.find(p => p.id === activePaneId);
+      if (!pane) return;
+      const idx = pane.items.findIndex(i => i.sku === getActiveCopy().sku);
+      const next = pane.items[(idx + dir + pane.items.length) % pane.items.length];
+      selectOrSwitchSku(next.sku);
+    }
+
+    function selectOrSwitchSku(sku) {
+      const existingIdx = orderDeck.findIndex(c => c.sku === sku);
+      if (existingIdx !== -1) {
+        activeCopyIdx = existingIdx;
+        syncClipboardUI();
+        showToast(`EDITING COPY #${existingIdx + 1} (${sku})`, 'amber');
+        return;
+      }
+      const cur = getActiveCopy();
+      const meta = getSkuMeta(sku);
+      const updated = createCopyState(meta, cur.name, cur.company);
+      updated.address = cur.address;
+      updated.logoDataUrl = cur.logoDataUrl;
+      orderDeck[activeCopyIdx] = updated;
+      syncClipboardUI();
+      showToast(`SWITCHED TO ${meta.shortName} (${meta.sku})`, 'amber');
+    }
+
+    function addSkuToOrder(sku) {
+      const meta = getSkuMeta(sku);
+      const cur = getActiveCopy();
+      const newCopy = createCopyState(meta, cur.name, cur.company);
+      newCopy.logoDataUrl = cur.logoDataUrl;
+      orderDeck.push(newCopy);
+      activeCopyIdx = orderDeck.length - 1;
+      activePaneId = meta.paneId;
+      syncClipboardUI();
+      showToast(`ADDED ${meta.shortName} • DOC ${orderDeck.length}`, 'green');
+    }
+
+    function duplicateCurrentCopy() {
+      const cur = getActiveCopy();
+      const meta = getSkuMeta(cur.sku);
+      const newCopy = createCopyState(meta, cur.name, cur.company);
+      newCopy.logoDataUrl = cur.logoDataUrl;
+      orderDeck.push(newCopy);
+      activeCopyIdx = orderDeck.length - 1;
+      syncClipboardUI();
+      showToast(`+1 COPY ADDED • DOC ${orderDeck.length}`, 'green');
+    }
+
+    function removeCurrentCopy() {
+      if (orderDeck.length <= 1) { showToast('MINIMUM 1 DOCUMENT REQUIRED', 'amber'); return; }
+      const removed = orderDeck.splice(activeCopyIdx, 1)[0];
+      activeCopyIdx = Math.max(0, activeCopyIdx - 1);
+      syncClipboardUI();
+      showToast(`REMOVED ${removed.sku}`, 'amber');
+    }
+
+    function flipCopy(dir) {
+      if (orderDeck.length <= 1) return;
+      activeCopyIdx = (activeCopyIdx + dir + orderDeck.length) % orderDeck.length;
+      activePaneId = getSkuMeta(getActiveCopy().sku).paneId;
+      syncClipboardUI();
+    }
+
+    function selectCopyByIndex(idx) {
+      if (idx < 0 || idx >= orderDeck.length) return;
+      activeCopyIdx = idx;
+      activePaneId = getSkuMeta(getActiveCopy().sku).paneId;
+      syncClipboardUI();
+    }
+
+    function syncClipboardUI() {
+      const copy = getActiveCopy();
+      const meta = getSkuMeta(copy.sku);
+      document.getElementById('inputName').value = copy.name;
+      document.getElementById('inputCompany').value = copy.company;
+      document.getElementById('inputAddress').value = copy.address;
+      document.getElementById('clipName').value = copy.name;
+      document.getElementById('clipCompany').value = copy.company;
+      document.getElementById('clipAddress').value = copy.address;
+      document.getElementById('crumbPane').textContent = meta.paneLabel;
+      document.getElementById('crumbTemplate').textContent = `${meta.title} (${meta.sku})`;
+      document.getElementById('clipCopyBadge').textContent = `COPY ${activeCopyIdx + 1} OF ${orderDeck.length} — ${meta.sku}`;
+      document.getElementById('clipPricePill').textContent = `$${meta.price}${meta.billing}`;
+      document.getElementById('clipPagesPill').textContent = `STRICT ${meta.pages} LETTER`;
+
+      const eligEl = document.getElementById('clipCreditEligPill');
+      if (meta.isMonthly) {
+        eligEl.textContent = 'SUBSCRIPTION (EXCLUDED FROM CREDITS)';
+        eligEl.className = 'font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300';
+      } else {
+        eligEl.textContent = 'ONE-OFF PDF (ACADEMY CREDIT ELIGIBLE)';
+        eligEl.className = 'font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300';
+      }
+      const delivEl = document.getElementById('clipDeliveryStatus');
+      if (delivEl) {
+        if (meta.pauseAudit) {
+          delivEl.textContent = 'PAUSE DESK AUDIT — PARCEL/ROOF VERIFICATION IN UP TO 5 BUSINESS DAYS';
+        } else if (meta.isMonthly) {
+          delivEl.textContent = 'PORTAL SUBSCRIPTION ACTIVATED IMMEDIATELY AT CHECKOUT';
+        } else {
+          delivEl.textContent = 'INSTANT DOWNLOAD & PRINT READY AT CHECKOUT';
+        }
+      }
+      document.getElementById('clipDocTitle').textContent = meta.title;
+
+      const img = document.getElementById('clipLogoImg');
+      const ph = document.getElementById('clipLogoPlaceholder');
+      if (copy.logoDataUrl) {
+        img.src = copy.logoDataUrl;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        ph.classList.remove('hidden');
+      }
+
+      renderAccordion();
+      renderDynamicBody();
+      renderCopyTabsAndDock();
+      updateProgressAndMeta();
+    }
+
+    function syncFromPane1() {
+      const copy = getActiveCopy();
+      copy.name = document.getElementById('inputName').value;
+      copy.company = document.getElementById('inputCompany').value;
+      copy.address = document.getElementById('inputAddress').value;
+      document.getElementById('clipName').value = copy.name;
+      document.getElementById('clipCompany').value = copy.company;
+      document.getElementById('clipAddress').value = copy.address;
+      updateProgressAndMeta();
+    }
+
+    function syncFromClipboard() {
+      const copy = getActiveCopy();
+      copy.name = document.getElementById('clipName').value;
+      copy.company = document.getElementById('clipCompany').value;
+      copy.address = document.getElementById('clipAddress').value;
+      document.getElementById('inputName').value = copy.name;
+      document.getElementById('inputCompany').value = copy.company;
+      document.getElementById('inputAddress').value = copy.address;
+      updateProgressAndMeta();
+    }
+
+    // Lossless live recalculation helpers (never blow away input focus while typing)
+    function updateMaoLive() {
+      const d = getActiveCopy().data.mao;
+      const mao = (d.arv * (d.rule / 100)) - d.repairs - d.fee;
+      const outEl = document.getElementById('maoOutputVal');
+      const formEl = document.getElementById('maoFormulaText');
+      if (outEl) outEl.textContent = fmtUSD(mao);
+      if (formEl) formEl.textContent = `FORMULA: (${fmtUSD(d.arv)} × ${d.rule}%) − ${fmtUSD(d.repairs)} − ${fmtUSD(d.fee)}`;
+    }
+    function updateWrapLive() {
+      const d = getActiveCopy().data.wrap;
+      const principal = Math.max(0, d.price - d.down);
+      const r = (d.rate / 100) / 12;
+      const n = Math.max(1, d.term * 12);
+      const pmt = r > 0 ? principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : principal / n;
+      const k = Math.min(n, d.balloonYrs * 12);
+      const balloon = r > 0 ? principal * (Math.pow(1 + r, n) - Math.pow(1 + r, k)) / (Math.pow(1 + r, n) - 1) : Math.max(0, principal - pmt * k);
+      const pEl = document.getElementById('wrapPmtVal');
+      const bEl = document.getElementById('wrapBalloonVal');
+      const lEl = document.getElementById('wrapBalloonLabel');
+      if (pEl) pEl.textContent = `${fmtUSD(pmt)}/mo`;
+      if (bEl) bEl.textContent = fmtUSD(balloon);
+      if (lEl) lEl.textContent = `BALLOON BALANCE (YR ${d.balloonYrs})`;
+    }
+    function updateCapLive() {
+      const d = getActiveCopy().data.cap;
+      const egi = d.gsi * (d.occupancy / 100);
+      const noi = egi - d.expenses;
+      const cap = d.price > 0 ? (noi / d.price) * 100 : 0;
+      const nEl = document.getElementById('capNoiVal');
+      const cEl = document.getElementById('capRateVal');
+      if (nEl) nEl.textContent = `${fmtUSD(noi)}/yr`;
+      if (cEl) cEl.textContent = `${cap.toFixed(2)}%`;
+    }
+
+    function handleFieldPhotoNames(input) {
+      const copy = getActiveCopy();
+      copy.photos = Array.from(input.files || []).slice(0, 6).map(f => f.name);
+      const lbl = document.getElementById('fieldPhotoSummary');
+      if (lbl) lbl.textContent = copy.photos.length ? `Attached (${copy.photos.length}/6): ${copy.photos.join(', ')}` : 'No field photos attached yet (up to 6 slots).';
+    }
+
+    function renderDynamicBody() {
+      const copy = getActiveCopy();
+      const meta = getSkuMeta(copy.sku);
+      const box = document.getElementById('clipDynamicBody');
+      const label = document.getElementById('clipSection2Label');
+
+      if (meta.mode === 'mao') {
+        label.textContent = 'SECTION 2: MAO WHOLESALER CALCULATOR';
+        const d = copy.data.mao;
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">ARV ($)</label><input type="number" value="${d.arv}" step="5000" oninput="getActiveCopy().data.mao.arv=+this.value; updateMaoLive();" class="paper-input font-mono text-base mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">ARV RULE (%)</label><input type="number" value="${d.rule}" step="1" oninput="getActiveCopy().data.mao.rule=+this.value; updateMaoLive();" class="paper-input font-mono text-base mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">EST. REPAIRS ($)</label><input type="number" value="${d.repairs}" step="1000" oninput="getActiveCopy().data.mao.repairs=+this.value; updateMaoLive();" class="paper-input font-mono text-base mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">WHOLESALE FEE ($)</label><input type="number" value="${d.fee}" step="1000" oninput="getActiveCopy().data.mao.fee=+this.value; updateMaoLive();" class="paper-input font-mono text-base mt-0.5" /></div>
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-600 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-xs font-extrabold text-amber-900 uppercase">MAXIMUM ALLOWABLE OFFER (MAO)</div>
+              <div id="maoOutputVal" class="font-mono font-extrabold text-4xl sm:text-5xl text-slate-900 tabular-nums">$0</div>
+            </div>
+            <div id="maoFormulaText" class="font-mono text-xs font-bold text-slate-700 text-right"></div>
+          </div>
+        `;
+        updateMaoLive();
+      } else if (meta.mode === 'wrap') {
+        label.textContent = 'SECTION 2: SELLER FINANCING & WRAP CALCULATOR';
+        const d = copy.data.wrap;
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">PRICE ($)</label><input type="number" value="${d.price}" step="5000" oninput="getActiveCopy().data.wrap.price=+this.value; updateWrapLive();" class="paper-input font-mono mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">DOWN ($)</label><input type="number" value="${d.down}" step="1000" oninput="getActiveCopy().data.wrap.down=+this.value; updateWrapLive();" class="paper-input font-mono mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">RATE (%)</label><input type="number" value="${d.rate}" step="0.25" oninput="getActiveCopy().data.wrap.rate=+this.value; updateWrapLive();" class="paper-input font-mono mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">TERM (YRS)</label><input type="number" value="${d.term}" step="1" oninput="getActiveCopy().data.wrap.term=+this.value; updateWrapLive();" class="paper-input font-mono mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">BALLOON (YRS)</label><input type="number" value="${d.balloonYrs}" step="1" oninput="getActiveCopy().data.wrap.balloonYrs=+this.value; updateWrapLive();" class="paper-input font-mono mt-0.5" /></div>
+          </div>
+          <div class="bg-slate-100 border-2 border-slate-900 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><div class="font-mono text-xs font-bold text-amber-800 uppercase">MONTHLY P&amp;I PAYMENT</div><div id="wrapPmtVal" class="font-mono font-extrabold text-4xl text-amber-700 tabular-nums">$0/mo</div></div>
+            <div><div id="wrapBalloonLabel" class="font-mono text-xs font-bold text-slate-500 uppercase">BALLOON BALANCE</div><div id="wrapBalloonVal" class="font-mono font-extrabold text-3xl text-slate-900 tabular-nums">$0</div></div>
+          </div>
+        `;
+        updateWrapLive();
+      } else if (meta.mode === 'cap') {
+        label.textContent = 'SECTION 2: COMMERCIAL RENT ROLL & CAP RATE SIZER';
+        const d = copy.data.cap;
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">PRICE ($)</label><input type="number" value="${d.price}" step="25000" oninput="getActiveCopy().data.cap.price=+this.value; updateCapLive();" class="paper-input font-mono mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">ANNUAL GSI ($)</label><input type="number" value="${d.gsi}" step="2000" oninput="getActiveCopy().data.cap.gsi=+this.value; updateCapLive();" class="paper-input font-mono mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">EXPENSES ($)</label><input type="number" value="${d.expenses}" step="1000" oninput="getActiveCopy().data.cap.expenses=+this.value; updateCapLive();" class="paper-input font-mono mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">OCCUPANCY (%)</label><input type="number" value="${d.occupancy}" step="1" oninput="getActiveCopy().data.cap.occupancy=+this.value; updateCapLive();" class="paper-input font-mono mt-0.5" /></div>
+          </div>
+          <div class="bg-slate-100 border-2 border-slate-900 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><div class="font-mono text-xs font-bold text-slate-500 uppercase">NET OPERATING INCOME (NOI)</div><div id="capNoiVal" class="font-mono font-extrabold text-3xl text-slate-900 tabular-nums">$0/yr</div></div>
+            <div><div class="font-mono text-xs font-bold text-amber-800 uppercase">CAPITALIZATION RATE</div><div id="capRateVal" class="font-mono font-extrabold text-4xl text-emerald-700 tabular-nums">0.00%</div></div>
+          </div>
+        `;
+        updateCapLive();
+      } else if (meta.mode === 'bill') {
+        label.textContent = 'SECTION 2: CONVEYANCE & ASSIGNMENT TERMS (AS-IS)';
+        const d = copy.data.bill;
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">SELLER / ASSIGNOR</label><input type="text" value="${d.seller}" placeholder="Seller Name" oninput="getActiveCopy().data.bill.seller=this.value;" class="paper-input mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">BUYER / ASSIGNEE</label><input type="text" value="${d.buyer}" placeholder="Buyer Name" oninput="getActiveCopy().data.bill.buyer=this.value;" class="paper-input mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">AMOUNT / FEE ($)</label><input type="number" value="${d.amount}" oninput="getActiveCopy().data.bill.amount=+this.value;" class="paper-input font-mono mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">CLOSING DATE</label><input type="date" value="${d.closingDate}" oninput="getActiveCopy().data.bill.closingDate=this.value;" class="paper-input font-mono mt-0.5" /></div>
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">CONVEYED ITEMS / EQUITABLE INTEREST &amp; SERIALS</label>
+            <textarea rows="2" oninput="getActiveCopy().data.bill.items=this.value;" class="paper-input mt-0.5 text-sm">${d.items}</textarea>
+          </div>
+        `;
+      } else if (meta.mode === 'checklist') {
+        label.textContent = 'SECTION 2: FIELD ATTESTATION CHECKLIST, PHOTOS & PAUSE AUDIT';
+        const c = copy.data.checklist;
+        const rows = [
+          ['roof', 'Roofline & Shingles Verified'],
+          ['electrical', 'Electrical Panel Inspected'],
+          ['hvac', 'HVAC Tag & Age Logged'],
+          ['plumbing', 'Plumbing Stack & Shut-Offs Checked'],
+          ['accessOk', 'Property Ingress / Easement Verified'],
+          ['clearTitle', 'No Undisclosed Liens / Clear Title Promise'],
+          ['vacantReady', 'Occupancy Status Logged'],
+          ['utilitiesOn', 'Utilities Active For Inspection'],
+          ['fixturesIncluded', 'Personal Property / Fixtures Schedule Confirmed'],
+          ['pauseAudit', 'Pause Period Desk Audit (Google Maps / Street View / County GIS)']
+        ];
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+            ${rows.map(([k, txt]) => `
+              <label class="flex items-center justify-between bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 cursor-pointer">
+                <span class="font-bold text-xs sm:text-sm text-slate-800">${txt}</span>
+                <input type="checkbox" ${c[k] ? 'checked' : ''} onchange="getActiveCopy().data.checklist.${k}=this.checked;" class="w-5 h-5 accent-amber-600 cursor-pointer shrink-0 ml-2" />
+              </label>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+            <div>
+              <label class="block font-mono text-[11px] font-bold text-slate-500 uppercase mb-1">FIELD PHOTOS (UP TO 6 SLOTS)</label>
+              <input type="file" accept="image/*" multiple onchange="handleFieldPhotoNames(this)" class="block w-full text-xs text-slate-700 font-mono" />
+              <div id="fieldPhotoSummary" class="font-mono text-[11px] text-amber-800 font-bold mt-1">${copy.photos.length ? `Attached (${copy.photos.length}/6): ${copy.photos.join(', ')}` : 'Front, Electrical, HVAC, Roof, Foundation, Damage'}</div>
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] font-bold text-slate-500 uppercase mb-1">SELLER PROMISES / ESCROW NOTES</label>
+              <input type="text" value="${c.promisesNote || ''}" placeholder="e.g. Seller to leave workshop compressor..." oninput="getActiveCopy().data.checklist.promisesNote=this.value;" class="paper-input text-xs" />
+            </div>
+          </div>
+        `;
+      } else if (meta.mode === 'wl') {
+        label.textContent = 'SECTION 2: WHITE-LABEL SYNDICATE & PORTAL CONFIG (MONTHLY SUBSCRIPTION)';
+        const d = copy.data.wl;
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-2">
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">BROKERAGE NAME</label><input type="text" value="${d.brokerage}" oninput="getActiveCopy().data.wl.brokerage=this.value;" class="paper-input mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">STATE LICENSE #</label><input type="text" value="${d.license}" oninput="getActiveCopy().data.wl.license=this.value;" class="paper-input font-mono mt-0.5" /></div>
+            <div><label class="block font-mono text-[11px] font-bold text-slate-500 uppercase">BRANDED VAULT SUBDOMAIN</label><input type="text" value="${d.subdomain}" oninput="getActiveCopy().data.wl.subdomain=this.value;" class="paper-input font-mono mt-0.5" /></div>
+          </div>
+          <div class="font-mono text-[11px] text-amber-800 bg-amber-50 border border-amber-300 rounded-lg px-3 py-2 font-bold">
+            Note: Monthly Pro ($49/mo) &amp; White-Label ($199/mo) subscriptions are excluded from Academy credit discounts.
+          </div>
+        `;
+      }
+    }
+
+    // Academy Credits apply strictly to up to 5 highest-value one-off PDFs (monthly subs excluded)
+    function calcTotals() {
+      const oneOffEntries = [];
+      let monthlySubtotal = 0;
+      let monthlyCount = 0;
+
+      orderDeck.forEach((copy, idx) => {
+        const meta = getSkuMeta(copy.sku);
+        if (meta.isMonthly) {
+          monthlySubtotal += meta.price;
+          monthlyCount += 1;
+        } else {
+          oneOffEntries.push({ idx, price: meta.price });
+        }
+      });
+
+      const oneOffSubtotal = oneOffEntries.reduce((s, e) => s + e.price, 0);
+      const sortedEligible = [...oneOffEntries].sort((a, b) => b.price - a.price).slice(0, 5);
+      const eligibleIndexSet = new Set(sortedEligible.map(e => e.idx));
+      const eligibleOneOffSubtotal = sortedEligible.reduce((s, e) => s + e.price, 0);
+      const eligibleOneOffCount = sortedEligible.length;
+
+      const subtotal = oneOffSubtotal + monthlySubtotal;
+      const maxCreditOffer = 50;
+      const discountApplied = creditsApplied ? Math.min(maxCreditOffer, eligibleOneOffSubtotal) : 0;
+      const grandTotal = subtotal - discountApplied;
+
+      return {
+        qty: orderDeck.length,
+        oneOffSubtotal,
+        eligibleOneOffCount,
+        eligibleIndexSet,
+        monthlySubtotal,
+        monthlyCount,
+        subtotal,
+        discountApplied,
+        grandTotal
+      };
+    }
+
+    function renderCopyTabsAndDock() {
+      const totals = calcTotals();
+      document.getElementById('qtyDisplay').textContent = totals.qty;
+      document.getElementById('docFlipperLabel').textContent = `DOC ${activeCopyIdx + 1} OF ${totals.qty}`;
+      document.getElementById('dockSubtotalText').textContent = `${totals.qty} ${totals.qty === 1 ? 'DOC' : 'DOCS'} • $${totals.grandTotal}`;
+      document.getElementById('compactOrderSummary').textContent = `${totals.qty} ${totals.qty === 1 ? 'DOC' : 'DOCS'} • $${totals.grandTotal}`;
+
+      const hint = document.getElementById('dockCreditRuleHint');
+      if (totals.discountApplied > 0) {
+        hint.textContent = `Academy credit -$${totals.discountApplied} applied across ${totals.eligibleOneOffCount}/5 eligible one-off PDFs${totals.monthlyCount ? ' (monthly subs excluded)' : ''}.`;
+        hint.className = 'font-mono text-[10px] text-emerald-400 font-bold';
+      } else {
+        hint.textContent = `Academy credits apply up to 5 one-off PDFs per order (monthly subs excluded).`;
+        hint.className = 'font-mono text-[10px] text-slate-400';
+      }
+
+      const strip = document.getElementById('copyTabsStrip');
+      if (orderDeck.length > 1) {
+        strip.classList.remove('hidden');
+        strip.innerHTML = orderDeck.map((c, idx) => {
+          const m = getSkuMeta(c.sku);
+          const active = idx === activeCopyIdx;
+          return `
+            <button onclick="selectCopyByIndex(${idx})" class="px-3 py-1.5 rounded-lg font-mono text-xs font-extrabold uppercase cursor-pointer transition ${active ? 'bg-amberFire text-obsidian' : 'bg-gunmetal text-slate-300 border border-steelBorder hover:border-amberFire'}">
+              #${idx + 1} ${m.shortName}
+            </button>
+          `;
+        }).join('');
+      } else {
+        strip.classList.add('hidden');
+        strip.innerHTML = '';
+      }
+    }
+
+    function updateProgressAndMeta() {
+      const copy = getActiveCopy();
+      document.getElementById('clipSigLine').textContent = [copy.name.trim(), copy.company.trim()].filter(Boolean).join(' • ') || '—';
+      const now = new Date();
+      const localDate = now.toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' });
+      const localTime = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+      document.getElementById('clipUtcStamp').textContent = `${localDate} ${localTime}`;
+      document.getElementById('clipIssueDate').textContent = localDate;
+
+      let pct = 25;
+      if (copy.name.trim()) pct += 25;
+      if (copy.company.trim()) pct += 25;
+      if (copy.address.trim()) pct += 25;
+      document.getElementById('previewPctText').textContent = `${pct}%`;
+      document.getElementById('previewProgressBar').style.width = `${pct}%`;
+    }
+
+    function handleLogoUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        getActiveCopy().logoDataUrl = e.target.result;
+        syncClipboardUI();
+        showToast('LOGO STAMPED ✓', 'green');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadSampleCrest() {
+      const svg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60"><rect width="120" height="60" rx="8" fill="#111827"/><text x="60" y="37" font-family="Arial Black" font-size="22" fill="#F59E0B" text-anchor="middle">BURN-1</text></svg>`);
+      getActiveCopy().logoDataUrl = `data:image/svg+xml;utf8,${svg}`;
+      syncClipboardUI();
+      showToast('SAMPLE CREST STAMPED ✓', 'amber');
+    }
+
+    function clearLogo() {
+      getActiveCopy().logoDataUrl = '';
+      document.getElementById('logoFileInput').value = '';
+      syncClipboardUI();
+    }
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      const paper = document.getElementById('clipboardPaper');
+      const btn = document.getElementById('editModeBtn');
+      paper.classList.toggle('paper-edit-active', editMode);
+      if (editMode) {
+        btn.className = 'px-4 py-2.5 rounded-xl bg-amberFire border-2 border-amber-200 text-obsidian font-display font-extrabold text-xl tracking-wider uppercase cursor-pointer transition';
+        btn.textContent = '✎ EDITING ON';
+        document.getElementById('clipName').focus();
+      } else {
+        btn.className = 'px-4 py-2.5 rounded-xl bg-steel hover:bg-slate-700 border-2 border-slate-500 text-white font-display font-extrabold text-xl tracking-wider uppercase cursor-pointer transition';
+        btn.textContent = '✎ EDIT';
+      }
+    }
+
+    function openSignInModal() { document.getElementById('signInModal').classList.remove('hidden'); }
+    function closeSignInModal() { document.getElementById('signInModal').classList.add('hidden'); }
+    function submitSignIn() {
+      isSignedIn = true;
+      creditsApplied = document.getElementById('modalCreditsToggle').checked;
+      const totals = calcTotals();
+      document.getElementById('pane1SignBtn').textContent = 'APPLIED ✓';
+      document.getElementById('headerSignBadge').textContent = totals.discountApplied > 0 ? `CREDITS: -$${totals.discountApplied}` : 'SIGNED IN ✓';
+      closeSignInModal();
+      renderCopyTabsAndDock();
+      showToast(totals.discountApplied > 0 ? `-$${totals.discountApplied} ACADEMY CREDITS APPLIED TO ONE-OFFS` : 'OPERATOR SIGNED IN ✓', 'green');
+    }
+
+    function completeToProductReady() {
+      const activeCopy = getActiveCopy();
+      if (!activeCopy.address.trim()) {
+        showToast('ENTER PROPERTY ADDRESS / APN BEFORE CHECKOUT', 'amber');
+        document.getElementById('clipAddress').focus();
+      }
+      const s2 = document.getElementById('stage2Wrap');
+      const s3 = document.getElementById('stage3Wrap');
+      const hc = document.getElementById('heroCompactBar');
+      const hs = document.getElementById('heroStartCard');
+      const readyCard = document.getElementById('productReadyCard');
+
+      const totals = calcTotals();
+      document.getElementById('readyTotalQty').textContent = totals.qty;
+      document.getElementById('readyGrandTotal').textContent = `$${totals.grandTotal.toFixed(2)}`;
+      const creditEl = document.getElementById('readyCreditNote');
+      if (totals.discountApplied > 0) {
+        creditEl.textContent = `INCLUDES -$${totals.discountApplied} ACADEMY CREDIT (${totals.eligibleOneOffCount}/5 ONE-OFF PDFs${totals.monthlyCount ? ', MONTHLY EXCLUDED' : ''})`;
+        creditEl.classList.remove('hidden');
+      } else {
+        creditEl.classList.add('hidden');
+      }
+
+      document.getElementById('readyItemizedList').innerHTML = orderDeck.map((c, idx) => {
+        const m = getSkuMeta(c.sku);
+        const badge = m.isMonthly
+          ? '<span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-600 text-slate-300 font-mono text-[10px]">EXCLUDED (MONTHLY SUB)</span>'
+          : (totals.eligibleIndexSet.has(idx) && totals.discountApplied > 0
+              ? '<span class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-500/50 text-emerald-300 font-mono text-[10px]">CREDIT APPLIED</span>'
+              : (totals.discountApplied > 0 && !m.isMonthly
+                  ? '<span class="px-2 py-0.5 rounded bg-amber-950 border border-amber-500/50 text-amber-300 font-mono text-[10px]">OVER 5-PDF CAP</span>'
+                  : ''));
+        return `
+          <div class="bg-obsidian/90 border border-steelBorder rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-amberFire text-obsidian font-mono text-xs font-extrabold">COPY #${idx + 1}</span>
+                <span class="font-mono text-xs font-bold text-amberFire">${m.sku}</span>
+                <span class="font-display font-extrabold text-xl text-white uppercase">${m.title}</span>
+                ${badge}
+              </div>
+              <div class="font-mono text-xs text-slate-300">
+                ${c.address.trim() || 'Property / Domain Pending'} • ${c.name.trim() || 'Operator'} ${c.company.trim() ? '(' + c.company.trim() + ')' : ''}
+              </div>
+            </div>
+            <div class="font-mono font-extrabold text-2xl text-emerald-400 tabular-nums">$${m.price}${m.billing}</div>
+          </div>
+        `;
+      }).join('');
+
+      gsap.to([s2, s3, hc], {
+        opacity: 0, y: -12, duration: 0.25, ease: 'power2.in',
+        onComplete: () => {
+          s2.classList.add('hidden');
+          s3.classList.add('hidden');
+          hc.classList.add('hidden');
+          hs.classList.add('hidden');
+          readyCard.classList.remove('hidden');
+          gsap.fromTo(readyCard, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      updateStepPills(4);
+      showToast('ORDER READY ✓ CLICK PROCEED FOR STEP 7 & 8', 'green');
+    }
+
+    function teleportToStep7() {
+      const totals = calcTotals();
+      const skuList = orderDeck.map(c => c.sku).join(',');
+      const first = getActiveCopy();
+      const payload = {
+        source: 'sizzlean',
+        timestampUtc: new Date().toISOString(),
+        signedIn: isSignedIn,
+        creditsApplied: totals.discountApplied > 0,
+        discountApplied: totals.discountApplied,
+        totalQty: totals.qty,
+        subtotal: totals.subtotal,
+        grandTotal: totals.grandTotal,
+        company: first.company.trim(),
+        operatorName: first.name.trim(),
+        propertyAddress: first.address.trim(),
+        items: orderDeck
+      };
+
+      try {
+        localStorage.setItem('burn1_sizzlean_order_v11', JSON.stringify(payload));
+      } catch (e) {}
+
+      const qs = `step=7&source=sizzlean&qty=${totals.qty}&total=${totals.grandTotal}&credits=${totals.discountApplied}&company=${encodeURIComponent(first.company.trim())}&skus=${encodeURIComponent(skuList)}#step-7`;
+      const h = window.location.hostname.toLowerCase();
+      const basePath = (h.includes('leonrdarden.com') || h.startsWith('sizzlean.'))
+        ? 'https://www.burn-1.com/cinematic-onboarding'
+        : 'cinematic-onboarding.html';
+      const teleportUrl = `${basePath}?${qs}`;
+
+      const banner = document.getElementById('teleportBanner');
+      document.getElementById('teleportUrlDisplay').textContent = teleportUrl;
+      const link = document.getElementById('teleportFallbackLink');
+      link.href = teleportUrl;
+      banner.classList.remove('hidden');
+
+      window.location.href = teleportUrl;
+    }
+
+    function editInUltraBar() { startWorkflow(false); }
+
+    function printDraftPdf() {
+      const s3 = document.getElementById('stage3Wrap');
+      const wasHidden = s3.classList.contains('hidden');
+      if (wasHidden) s3.classList.remove('hidden');
+      window.print();
+      if (wasHidden) s3.classList.add('hidden');
+    }
+
+    function resetToStart() {
+      orderDeck = [createCopyState(ALL_SKUS.find(s => s.sku === 'B1-SIZ-04'))];
+      activeCopyIdx = 0;
+      activePaneId = 'realestate';
+      document.getElementById('stage2Wrap').classList.add('hidden');
+      document.getElementById('stage3Wrap').classList.add('hidden');
+      document.getElementById('heroCompactBar').classList.add('hidden');
+      document.getElementById('productReadyCard').classList.add('hidden');
+      document.getElementById('teleportBanner').classList.add('hidden');
+      const hs = document.getElementById('heroStartCard');
+      hs.classList.remove('hidden');
+      gsap.fromTo(hs, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' });
+      syncClipboardUI();
+      updateStepPills(1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncClipboardUI();
     });
   </script>
+
+  <script src="js/burn1_cosmo_sso_bridge.js"></script>
+  <script src="js/universal-bot-controller.js"></script>
 </body>
 </html>

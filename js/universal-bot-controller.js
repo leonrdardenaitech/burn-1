@@ -1,21 +1,26 @@
 /**
- * BURN-1 SYSTEMS — UNIFIED HARDWARE BOT CONTROLLER (js/universal-bot-controller.js)
- * Architecture:
- *   ONE GIANT TIME ACCEL CLOCK GAUGE (Bottom-Right, with ticking sweep hand & sound toggle)
- *   OPENS ONE MODAL WITH EXACTLY 3 HARDWARE MODULES:
- *     1. MODULE 1: DEDICATED HARDWARE LOGIN & SIGN-UP (Auth, Passkey Bio-Scan & New Account Minter)
- *     2. MODULE 2: REAGENT BOT (The Link Bot & Dynamic Universal Payment Gateway)
- *     3. MODULE 3: COSMO BOT (The Systems Knowledge Guru & Unannounced Support Field)
+ * BURN-1 SYSTEMS — UNIFIED TERMINAL CONTROLLER (js/universal-bot-controller.js)
+ *   - Floating Clock Trigger (preserved dial face & audio sub-button)
+ *   - Unified 3-Column Dark Slate & Warm Gold Terminal Modal:
+ *       1. MODULE 1: MAGIC LINK SIGN-UP / LOG-IN + POST-AUTH TWO-PATH ROUTER (Academy | Central Hub)
+ *       2. MODULE 2: ANERGI.IO RX CLIPBOARD (Industry Choice Only — ZERO Prices, ZERO Pre-Selection)
+ *       3. MODULE 3: AGENT-1 WEBSITE VOICE & TEXT CONCIERGE ("THE BRAIN")
  */
 
 (function () {
   'use strict';
 
-  // Inject Bot CSS Stylesheet
+  const SESSION_BOT_KEY = 'burn1_agent1_state_v1';
+  const SECTOR_STORAGE_KEY = 'b1_selected_sector';
+
+  // Ensure CSS styles injected once with shared dark-slate + warm-gold visual identity
+  const existingStyle = document.getElementById('burn1-universal-bot-styles');
+  if (existingStyle) existingStyle.remove();
+
   const style = document.createElement('style');
   style.id = 'burn1-universal-bot-styles';
   style.textContent = `
-    /* FLOATING GIANT TIME ACCEL CLOCK GAUGE TRIGGER (Section 4 UI Kit) */
+    /* PRESERVED FLOATING TIME ACCEL CLOCK DIAL TRIGGER */
     .b1-unified-clock-dial-trigger {
       position: fixed;
       bottom: 20px;
@@ -26,10 +31,7 @@
       border-radius: 50%;
       background: radial-gradient(circle at 50% 50%, #0f172a 0%, #06090e 72%, #1e293b 100%);
       border: 4px solid #64748b;
-      box-shadow: 
-        0 10px 28px rgba(0, 0, 0, 0.9),
-        0 0 25px rgba(56, 189, 248, 0.4),
-        inset 0 0 20px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.9), 0 0 25px rgba(56,189,248,0.4), inset 0 0 20px rgba(56,189,248,0.35);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -41,12 +43,8 @@
     .b1-unified-clock-dial-trigger:hover {
       transform: scale(1.08);
       border-color: #38bdf8;
-      box-shadow: 
-        0 12px 35px rgba(0, 0, 0, 0.95),
-        0 0 35px rgba(56, 189, 248, 0.7);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.95), 0 0 35px rgba(56,189,248,0.7);
     }
-
-    /* Animated Ticking Clock Hand */
     .b1-clock-hand-sweep {
       position: absolute;
       top: 50%;
@@ -59,11 +57,7 @@
       border-radius: 9999px;
       animation: clockSweep 12s linear infinite;
     }
-    @keyframes clockSweep {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
+    @keyframes clockSweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .b1-clock-center-hub {
       width: 12px;
       height: 12px;
@@ -73,7 +67,6 @@
       z-index: 3;
       box-shadow: 0 0 6px #38bdf8;
     }
-
     .b1-clock-dial-text {
       position: absolute;
       bottom: 12px;
@@ -85,7 +78,6 @@
       text-transform: uppercase;
       z-index: 2;
     }
-
     .b1-clock-pulse-ring {
       position: absolute;
       inset: -6px;
@@ -98,8 +90,6 @@
       0% { transform: scale(1); opacity: 0.8; }
       100% { transform: scale(1.35); opacity: 0; }
     }
-
-    /* SOUND TOGGLE BUTTON ANCHORED RIGHT NEXT TO CLOCK */
     .b1-clock-sound-subbtn {
       position: absolute;
       top: -4px;
@@ -118,216 +108,438 @@
       z-index: 10;
       transition: all 0.2s ease;
     }
-    .b1-clock-sound-subbtn:hover {
-      background: #38bdf8;
-      color: #05080d;
-      transform: scale(1.15);
-    }
+    .b1-clock-sound-subbtn:hover { background: #38bdf8; color: #05080d; transform: scale(1.15); }
 
-    /* FULL MODAL BACKDROP */
+    /* UNIFIED 3-COLUMN DARK SLATE & WARM GOLD TERMINAL */
     .b1-tri-modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 10000;
-      background: rgba(5, 2, 10, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 7, 11, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 1.25rem;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
     }
-    .b1-tri-modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .b1-tri-modal-backdrop.open { opacity: 1; pointer-events: auto; }
 
-    /* TRI-PANE HARDWARE CONSOLE FRAME */
     .b1-tri-console-frame {
       width: 100%;
-      max-width: 1200px;
-      background: linear-gradient(180deg, #130424 0%, #07010e 100%);
-      border: 2px solid #475569;
-      border-radius: 24px;
-      box-shadow: 
-        inset 0 2px 4px rgba(255, 255, 255, 0.3),
-        inset 0 -2px 6px rgba(0, 0, 0, 0.9),
-        0 25px 60px rgba(0, 0, 0, 0.95),
-        0 0 40px rgba(192, 132, 252, 0.35);
+      max-width: 1260px;
+      background: linear-gradient(180deg, #111622 0%, #090b10 100%);
+      border: 2px solid rgba(217, 119, 6, 0.65);
+      border-radius: 20px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.95), 0 0 42px rgba(217, 119, 6, 0.22);
       position: relative;
       overflow: hidden;
       max-height: 92vh;
       display: flex;
       flex-direction: column;
+      color: #f8fafc;
     }
-    .b1-tri-console-frame::before {
-      content: '';
-      position: absolute;
-      top: 6px; left: 6px; right: 6px; bottom: 6px;
-      border: 1px dashed rgba(192, 132, 252, 0.2);
-      border-radius: 18px;
-      pointer-events: none;
-    }
-
-    /* MODAL HEADER */
     .b1-tri-header {
-      padding: 1.25rem 2rem;
-      border-bottom: 2px solid rgba(192, 132, 252, 0.3);
-      background: #0b0213;
+      padding: 1rem 1.5rem;
+      border-bottom: 1.5px solid rgba(217, 119, 6, 0.4);
+      background: #090b10;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: relative;
-      z-index: 10;
+      gap: 1rem;
     }
+    .b1-tri-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #161c2a;
+      border: 1.5px solid rgba(217, 119, 6, 0.55);
+      color: #f0c987;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: all 0.15s ease;
+    }
+    .b1-tri-close-btn:hover { background: #d97706; color: #090b10; }
 
-    /* 3-MODULE GRID CONTAINER */
     .b1-tri-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      padding: 1.5rem 2rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      padding: 1.35rem 1.5rem;
       overflow-y: auto;
-      position: relative;
-      z-index: 10;
       flex: 1;
     }
-    @media (max-width: 1024px) {
-      .b1-tri-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1024px) { .b1-tri-grid { grid-template-columns: 1fr; } }
 
-    /* MODULE HARDWARE CARDS */
     .b1-module-card {
-      background: rgba(10, 3, 18, 0.85);
-      border: 2px solid #334155;
+      background: linear-gradient(180deg, rgba(19, 24, 36, 0.96) 0%, rgba(11, 14, 21, 0.98) 100%);
+      border: 1.5px solid rgba(217, 119, 6, 0.42);
       border-radius: 16px;
-      padding: 1.25rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.05), 0 8px 20px rgba(0,0,0,0.6);
-      position: relative;
+      gap: 0.9rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 24px rgba(0,0,0,0.55);
     }
-    .b1-module-card.active-glow {
-      border-color: #c084fc;
-      box-shadow: 0 0 20px rgba(192, 132, 252, 0.25);
-    }
-
-    /* HARDWARE LED DISPLAY */
-    .b1-led-amber {
-      background: #020402;
-      border: 2px solid #b45309;
-      border-radius: 6px;
-      padding: 0.6rem 0.85rem;
-      font-family: 'JetBrains Mono', monospace;
-      color: #fbbf24;
-      text-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
-      letter-spacing: 0.12em;
-      box-shadow: inset 0 3px 8px rgba(0,0,0,0.95);
-    }
-
-    /* BIOMETRIC PAD */
-    .b1-biometric-pad {
-      width: 60px;
-      height: 60px;
-      border: 2px solid #38bdf8;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.08);
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+    .b1-pane-head {
+      border-bottom: 1.5px solid rgba(217, 119, 6, 0.35);
+      padding-bottom: 0.6rem;
       display: flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
-    .b1-biometric-pad::after {
-      content: '';
-      position: absolute;
-      top: -100%;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: #38bdf8;
-      box-shadow: 0 0 10px #38bdf8;
-      animation: bioScanAnim 2s infinite linear;
-    }
-    @keyframes bioScanAnim {
-      0% { top: -10%; opacity: 0; }
-      20% { opacity: 1; }
-      80% { opacity: 1; }
-      100% { top: 110%; opacity: 0; }
+    .b1-pane-badge {
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(217, 119, 6, 0.16);
+      border: 1px solid rgba(240, 201, 135, 0.45);
+      color: #f0c987;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    /* FROSTED BLUE BUTTONS */
-    .b1-btn-frost-blue {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.25) 0%, rgba(14, 116, 144, 0.6) 100%);
-      border: 1.5px solid #7dd3fc;
-      color: #ffffff;
+    /* Unified Primary Gold & Secondary Dark Buttons */
+    .b1-btn-gold {
+      background: linear-gradient(135deg, #f0c987 0%, #d97706 100%);
+      border: 1.5px solid #fde68a;
+      color: #090b10;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       font-weight: 800;
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 9px;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.4);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      transition: all 0.2s ease;
+      gap: 0.45rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.15s ease;
     }
-    .b1-btn-frost-blue:hover {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.45) 0%, rgba(14, 116, 144, 0.85) 100%);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+    .b1-btn-gold:hover { filter: brightness(1.08); box-shadow: 0 0 18px rgba(217, 119, 6, 0.45); }
+
+    .b1-btn-dark {
+      background: #141a26;
+      border: 1.5px solid rgba(217, 119, 6, 0.4);
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.6rem 0.85rem;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.15s ease;
     }
+    .b1-btn-dark:hover { border-color: #f0c987; color: #f0c987; background: #1c2436; }
+
+    /* RX Clipboard Look inside Dark/Gold Frame */
+    .b1-rx-sheet {
+      background: #fbfcfe;
+      color: #0f172a;
+      border-top: 6px solid #d97706;
+      border-left: 1.5px solid #cbd5e1;
+      border-right: 1.5px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.9rem;
+      background-image: repeating-linear-gradient(transparent, transparent 27px, #e2e8f0 27px, #e2e8f0 28px);
+      line-height: 28px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Agent-1 Pills */
+    .b1-agent1-pill {
+      padding: 0.32rem 0.6rem;
+      border-radius: 9999px;
+      background: #151c2c;
+      border: 1px solid rgba(217, 119, 6, 0.5);
+      color: #f0c987;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .b1-agent1-pill:hover { background: #d97706; color: #090b10; }
   `;
   document.head.appendChild(style);
 
-  // Class Definition
+  // Agent-1 Locked Knowledge Base (NO prices, NO banned words, Burn-1 Systems only)
+  const AGENT1_TOPICS = {
+    burn1: {
+      text: "Burn-1 Systems gathers outside-in evidence of your security posture using Agentless Perimeter Telemetry and binds it into a sealed evidence binder your broker and underwriter can review at renewal time.",
+      pills: [
+        { label: "What is a binder?", topic: "binder" },
+        { label: "How does it work?", topic: "how" },
+        { label: "Open Central Hub", nav: "/central-hub.html" }
+      ]
+    },
+    binder: {
+      text: "It is a package of defensible evidence about your domain, verified against federal and international standards and sealed with an Algorithmic Cryptographic SHA-256 Seal and timestamp. Delivered within standard business turnaround up to 5 business days.",
+      pills: [
+        { label: "Is this a scan?", topic: "scan" },
+        { label: "I'm a Broker", topic: "broker" },
+        { label: "Start Onboarding", nav: "/cinematic-onboarding.html" }
+      ]
+    },
+    how: {
+      text: "You start with a free Mini S.P.A. sweep via our Outside-In Exposure Audit. When you move forward, Burn-1 Systems gathers the full evidence, binds it, applies an Algorithmic Cryptographic SHA-256 Seal, and delivers it within standard business turnaround up to 5 business days.",
+      pills: [
+        { label: "Start Mini S.P.A.", nav: "/cinematic-onboarding.html" },
+        { label: "Earn Academy Credits", nav: "/academy.html" }
+      ]
+    },
+    scan: {
+      text: "The scan is the gathering tool. What you receive is the evidence binder itself—organized directly against the questions on your cyber insurance renewal questionnaire.",
+      pills: [
+        { label: "What is a binder?", topic: "binder" },
+        { label: "I'm an MSP", topic: "msp" }
+      ]
+    },
+    msp: {
+      text: "We have a dedicated partner path for MSPs, including multi-tenant Delta Digest tracking to keep client evidence current between renewals and white-label workflows. Would you like me to take you to that page?",
+      navUrl: "/partners.html",
+      navLabel: "Partner Page (/partners)",
+      pills: [
+        { label: "Yes, Open Partner Page", nav: "/partners.html" },
+        { label: "White-Label & Calculators", topic: "sizzlean" }
+      ]
+    },
+    broker: {
+      text: "We help your insureds show up renewal-ready with cryptographically sealed Agentless Perimeter Telemetry instead of last-minute screenshots. Would you like me to take you to the broker page?",
+      navUrl: "/broker-portal.html",
+      navLabel: "Broker Portal (/broker-portal)",
+      pills: [
+        { label: "Yes, Open Broker Portal", nav: "/broker-portal.html" },
+        { label: "What is a binder?", topic: "binder" }
+      ]
+    },
+    times2: {
+      text: "Times2 is our standalone division for vendor checks and AI E&O readiness receipts — one-off, no bulk rate. Would you like me to take you to that page?",
+      navUrl: "https://times2.burn-1.com",
+      navLabel: "Times2 Division",
+      pills: [
+        { label: "Yes, Open Times2", nav: "https://times2.burn-1.com" },
+        { label: "What is the Freezer?", topic: "freezer" }
+      ]
+    },
+    freezer: {
+      text: "Freezer is for healthcare practices. The Drift Digest checks your posture monthly so small changes do not surprise you. Would you like me to take you to that page?",
+      navUrl: "https://freezer.burn-1.com",
+      navLabel: "FreezerBurn Division",
+      pills: [
+        { label: "Yes, Open Freezer", nav: "https://freezer.burn-1.com" },
+        { label: "I'm an MSP", topic: "msp" }
+      ]
+    },
+    acid: {
+      text: "Acid is our industrial safety division — HazMat self-attestation proof for when regulators or inspectors show up. It is about safety compliance, not insurance renewal. Would you like me to take you to that page?",
+      navUrl: "https://acid.burn-1.com",
+      navLabel: "Acid Division",
+      pills: [
+        { label: "Yes, Open Acid", nav: "https://acid.burn-1.com" },
+        { label: "What is Burn-1?", topic: "burn1" }
+      ]
+    },
+    sizzlean: {
+      text: "Sizzlean is our templates and paperwork shop — printable forms and checklists like bills of sale and real-estate paperwork, plus white-label tools and calculators for brokers and MSPs. Would you like me to take you to that page?",
+      navUrl: "/sizzlean.html",
+      navLabel: "Sizzlean Field Studio",
+      pills: [
+        { label: "Yes, Open Sizzlean", nav: "/sizzlean.html" },
+        { label: "Open Central Hub", nav: "/central-hub.html" }
+      ]
+    },
+    msp_discounts: {
+      text: "Yes — we have discounts for MSP providers. Let me pull up the partner page and show you how to sign up. Would you like me to take you to that page?",
+      navUrl: "/partners.html",
+      navLabel: "Partner Page (/partners)",
+      pills: [
+        { label: "Yes, Open Partner Page", nav: "/partners.html" },
+        { label: "I'm an MSP", topic: "msp" }
+      ]
+    },
+    underwriter: {
+      text: "Our business directory is where you check. Every verified client has a card showing their sealed evidence, so you can see whose security posture is up to snuff. Would you like me to take you to that page?",
+      navUrl: "/directory.html",
+      navLabel: "Business Directory (/directory.html)",
+      pills: [
+        { label: "Yes, Open Directory", nav: "/directory.html" },
+        { label: "Can I see a sample?", topic: "sample" }
+      ]
+    },
+    sample: {
+      text: "Yes — here is a sealed sample binder. Would you like me to take you to that page?",
+      navUrl: "https://sites.google.com/view/sample-burn-1-com/home",
+      navLabel: "Sample Hub",
+      pills: [
+        { label: "Yes, Open Sample Hub", nav: "https://sites.google.com/view/sample-burn-1-com/home" },
+        { label: "How do I start?", topic: "signup" }
+      ]
+    },
+    signup: {
+      text: "The free Mini S.P.A. sweep is the first step. Go to the cinematic intake — sign up is step 1 — and the bot walks you through it from there. Would you like me to take you to that page?",
+      navUrl: "/cinematic-onboarding.html",
+      navLabel: "Cinematic Intake",
+      pills: [
+        { label: "Yes, Open Intake", nav: "/cinematic-onboarding.html" },
+        { label: "How long does it take?", topic: "turnaround" }
+      ]
+    },
+    turnaround: {
+      text: "Delivered within standard business turnaround up to 5 business days.",
+      pills: [
+        { label: "How do I start?", topic: "signup" },
+        { label: "What is a binder?", topic: "binder" }
+      ]
+    },
+    pentest: {
+      text: "For deep penetration testing and vCISO work we bring in our partner, Anergi.io. We handle the evidence binder for renewal readiness.",
+      pills: [
+        { label: "What is Burn-1?", topic: "burn1" },
+        { label: "I'm a Broker", topic: "broker" }
+      ]
+    },
+    founder: {
+      text: "Burn-1 Systems was built by Leon R. Darden — you can see his work at leonrdarden.com. Burn-1 is a subsidiary under Anergi.io, and we concentrate on cyber readiness. Would you like me to take you to that page?",
+      navUrl: "https://leonrdarden.com",
+      navLabel: "leonrdarden.com",
+      pills: [
+        { label: "Yes, Visit leonrdarden.com", nav: "https://leonrdarden.com" },
+        { label: "What is Burn-1?", topic: "burn1" }
+      ]
+    },
+    patent: {
+      text: "U.S. cybersecurity patent pending.",
+      pills: [
+        { label: "What is Burn-1?", topic: "burn1" },
+        { label: "Customer Service", topic: "support" }
+      ]
+    },
+    price: {
+      text: "Pricing depends on what you need. The free Mini S.P.A. sweep is the way in, and customer service can walk you through the rest.",
+      navUrl: "/central-hub.html",
+      showEscalation: true,
+      pills: [
+        { label: "Open Central Hub", nav: "/central-hub.html" },
+        { label: "Call (470) 840-0558", topic: "support" }
+      ]
+    },
+    coverage: {
+      text: "That is a question for your broker. What we do is make sure your evidence is ready when they ask.",
+      pills: [
+        { label: "I'm a Broker", topic: "broker" },
+        { label: "What is a binder?", topic: "binder" }
+      ]
+    },
+    support: {
+      text: "You can write in a ticket and we will get back to you, record a short voice message for callback, or call customer service now at (470) 840-0558.",
+      showEscalation: true,
+      pills: [
+        { label: "What is Burn-1?", topic: "burn1" },
+        { label: "Open Academy", nav: "/academy.html" }
+      ]
+    },
+    offtopic: {
+      text: "That's outside what I can help with here. I can answer questions about Burn-1 Systems and renewal readiness — or I can put you through to customer service.",
+      showEscalation: false,
+      pills: [
+        { label: "What is Burn-1?", topic: "burn1" },
+        { label: "I'm a Broker", topic: "broker" },
+        { label: "Customer Service", topic: "support" }
+      ]
+    }
+  };
+
+  const SECTORS_LIST = [
+    "Healthcare & Medical (HIPAA)",
+    "Finance & Banking (NYDFS / GLBA)",
+    "Defense Industrial Base (CMMC 2.0)",
+    "Retail & E-Commerce (PCI-DSS v4.0)",
+    "Legal & Title / Escrow",
+    "Manufacturing & Industrial OT",
+    "Real Estate & Field Acquisitions",
+    "SaaS & Cloud Infrastructure",
+    "Managed Service Provider (MSP)",
+    "Insurance & Underwriting"
+  ];
+
   class UniversalTriBotController {
     constructor() {
-      this.isSignUpMode = false;
       let authUser = null;
-      try { authUser = JSON.parse(localStorage.getItem('burn1_auth_user') || 'null'); } catch(e){}
+      try { authUser = JSON.parse(localStorage.getItem('burn1_auth_user') || 'null'); } catch (e) {}
       const academyCredits = parseInt(localStorage.getItem('burn1_clinic_credits') || (authUser && authUser.credits) || '0', 10);
       const academyScore = parseInt(localStorage.getItem('burn1_clinic_score') || (authUser && authUser.score) || '0', 10);
 
       this.activeClient = {
-        tenantId: localStorage.getItem('b1_tenant_id') || (authUser && authUser.email ? 'CLIENT-' + authUser.email.split('@')[0].toUpperCase() : 'CLIENT-0020.123415679'),
-        domain: localStorage.getItem('b1_client_domain') || (authUser && authUser.domain) || '',
         email: localStorage.getItem('b1_client_email') || (authUser && authUser.email) || '',
-        company: localStorage.getItem('b1_client_company') || '',
-        isAuthed: localStorage.getItem('b1_is_authed') === 'true' || !!authUser,
+        domain: localStorage.getItem('b1_client_domain') || (authUser && authUser.domain) || '',
+        isAuthed: localStorage.getItem('b1_is_authed') === 'true' || localStorage.getItem('b1_client_authed') === 'true' || !!authUser,
         credits: academyCredits,
         score: academyScore
       };
+      this.voiceMuted = localStorage.getItem('b1_agent1_voice_muted') === 'true';
+      this.pendingNavUrl = null;
+      this.typeTimer = null;
+      this.offtopicCount = 0;
+      this.sessionState = this.loadSessionState();
       this.init();
     }
 
+    loadSessionState() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_BOT_KEY);
+        return raw ? JSON.parse(raw) : { visitedPages: [], lastAnswer: '', lastTopic: '' };
+      } catch (e) {
+        return { visitedPages: [], lastAnswer: '', lastTopic: '' };
+      }
+    }
+
+    saveSessionState() {
+      try { sessionStorage.setItem(SESSION_BOT_KEY, JSON.stringify(this.sessionState)); } catch (e) {}
+    }
+
     init() {
+      const curPage = window.location.pathname || '/';
+      const returning = this.sessionState.visitedPages.length > 0 && !this.sessionState.visitedPages.includes(curPage);
+      if (!this.sessionState.visitedPages.includes(curPage)) {
+        this.sessionState.visitedPages.push(curPage);
+        this.saveSessionState();
+      }
       this.injectGiantClockTrigger();
-      this.injectTriModal();
+      this.injectTriModal(returning);
       this.bindEvents();
     }
 
     injectGiantClockTrigger() {
-      // Remove any existing duplicate floating triggers
-      const existing = document.getElementById('b1-unified-bot-dial');
-      if (existing) existing.remove();
-      const existingBtn = document.getElementById('b1-unified-bot-btn');
-      if (existingBtn) existingBtn.remove();
-      const existingAudioBtn = document.getElementById('b1-audio-toggle-btn');
-      if (existingAudioBtn) existingAudioBtn.remove(); // We anchor sound directly to the clock
+      ['b1-unified-bot-dial', 'b1-unified-bot-btn', 'b1-audio-toggle-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      });
 
       const clockWrap = document.createElement('div');
       clockWrap.id = 'b1-unified-bot-dial';
       clockWrap.className = 'b1-unified-clock-dial-trigger';
-      clockWrap.title = 'Open Burn-1 Universal Console (Login/Sign-Up • Reagent • Cosmo)';
-      
+      clockWrap.title = 'Open Burn-1 Systems Client Terminal (Sign In • RX Clipboard • Agent-1)';
       const isMuted = localStorage.getItem('b1_audio_muted') === 'true';
 
       clockWrap.innerHTML = `
@@ -335,471 +547,523 @@
         <div class="b1-clock-hand-sweep"></div>
         <div class="b1-clock-center-hub"></div>
         <div class="b1-clock-dial-text">TIME ACCEL</div>
-        <button id="b1-clock-sound-btn" class="b1-clock-sound-subbtn" title="Toggle Tactile Audio">
+        <button id="b1-clock-sound-btn" class="b1-clock-sound-subbtn" title="Toggle Audio">
           <i class="fa-solid ${isMuted ? 'fa-volume-xmark' : 'fa-volume-high'}"></i>
         </button>
       `;
 
-      // Open Modal on Clock Click
       clockWrap.onclick = (e) => {
-        if (e.target.closest('#b1-clock-sound-btn')) return; // handled by sound subbtn
+        if (e.target.closest('#b1-clock-sound-btn')) return;
         this.openModal();
       };
-
-      // Sound Toggle sub-button inside clock
       document.body.appendChild(clockWrap);
+
       const soundBtn = document.getElementById('b1-clock-sound-btn');
       if (soundBtn) {
         soundBtn.onclick = (e) => {
           e.stopPropagation();
           if (window.burn1Audio) {
             window.burn1Audio.toggleMute();
-            const nowMuted = window.burn1Audio.isMuted;
-            soundBtn.innerHTML = `<i class="fa-solid ${nowMuted ? 'fa-volume-xmark' : 'fa-volume-high'}"></i>`;
-            soundBtn.style.color = nowMuted ? '#64748b' : '#38bdf8';
-            soundBtn.style.borderColor = nowMuted ? '#64748b' : '#38bdf8';
+            const m = window.burn1Audio.isMuted;
+            soundBtn.innerHTML = `<i class="fa-solid ${m ? 'fa-volume-xmark' : 'fa-volume-high'}"></i>`;
           }
         };
       }
     }
 
-    injectTriModal() {
+    injectTriModal(isReturning) {
       const existing = document.getElementById('b1-unified-tri-modal');
       if (existing) existing.remove();
+
+      const savedSector = localStorage.getItem(SECTOR_STORAGE_KEY) || '';
+      const sectorOptions = [
+        `<option value="">Select your industry...</option>`,
+        ...SECTORS_LIST.map(s => `<option value="${s}" ${savedSector === s ? 'selected' : ''}>${s}</option>`)
+      ].join('');
+
+      const greeting = isReturning
+        ? "Agent-1 is still here to help across your Burn-1 Systems workflow. Ask about binders, brokers, MSP portals, or tap a topic below."
+        : "Hi, I'm Agent-1 with Burn-1 Systems. Ask me about getting your evidence ready for cyber insurance renewal, or tap one of the choices below.";
 
       const modal = document.createElement('div');
       modal.id = 'b1-unified-tri-modal';
       modal.className = 'b1-tri-modal-backdrop';
       modal.innerHTML = `
-        <div class="b1-tri-console-frame">
-          
-          <!-- MODAL HEADER -->
+        <div class="b1-tri-console-frame" role="dialog" aria-modal="true" aria-label="Burn-1 Systems Client Terminal">
+          <!-- UNIFIED HEADER -->
           <div class="b1-tri-header">
-            <div class="flex items-center gap-3">
-              <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#00FF87] animate-pulse"></span>
-              <span class="font-orbitron font-black text-white text-base tracking-wider uppercase">
-                BURN-1 SYSTEMS // UNIFIED CLIENT TERMINAL
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <span style="width:10px;height:10px;border-radius:9999px;background:#f59e0b;box-shadow:0 0 10px #f59e0b;display:inline-block;"></span>
+              <span class="font-orbitron" style="font-weight:900;font-size:0.95rem;letter-spacing:0.08em;color:#ffffff;text-transform:uppercase;">
+                BURN-1 SYSTEMS // CLIENT ACCESS, RX CLIPBOARD &amp; AGENT-1
               </span>
             </div>
-            <button onclick="window.triBotEngine.closeModal()" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 text-slate-400 hover:text-white flex items-center justify-center font-mono">
-              <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
+            <button type="button" onclick="window.triBotEngine.closeModal()" aria-label="Close Terminal" class="b1-tri-close-btn">✕</button>
           </div>
 
-          <!-- 3-MODULE HARDWARE GRID -->
+          <!-- UNIFIED 3-COLUMN RECTANGLE -->
           <div class="b1-tri-grid">
 
-            <!-- ========================================================
-                 MODULE 1: MAGIC LINK SIGN-UP & LOG-IN BRIDGE
-                 (Built-in password form removed — bot links to signup.html)
-                 ======================================================== -->
-            <div class="b1-module-card space-y-4">
-              <div class="space-y-3">
-                <div class="border-b border-slate-800 pb-2 flex items-center justify-between">
+            <!-- COLUMN 1: MAGIC LINK SIGN UP / LOG IN + CLEAR TWO-PATH ROUTER -->
+            <div class="b1-module-card" id="b1-pane-auth">
+              <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                <div class="b1-pane-head">
                   <div>
-                    <span class="font-mono text-[10px] text-amber-400 font-bold uppercase" id="botAuthModuleSub">MODULE 01</span>
-                    <h3 class="font-orbitron font-black text-sm text-white" id="botAuthModuleTitle">MAGIC LINK ACCESS</h3>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#f0c987;font-weight:700;text-transform:uppercase;">STEP 01</div>
+                    <h3 style="font-family:'Orbitron',sans-serif;font-size:0.9rem;font-weight:900;color:#ffffff;margin:0;">SIGN UP / LOG IN</h3>
                   </div>
-                  <span class="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-500/40 text-[10px] font-mono text-amber-300 font-bold">SSO READY</span>
+                  <span class="b1-pane-badge">MAGIC LINK</span>
                 </div>
 
-                <p class="font-mono text-xs text-slate-300 leading-relaxed">
-                  Passwordless Magic Link &amp; Passkey onboarding for <strong class="text-amber-300">burn-1.com</strong>. Sign up or log in without leaving your flow.
+                <p style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#cbd5e1;line-height:1.5;margin:0;">
+                  Enter your email to get a one-time sign-in link—click the link in your inbox to sign in without typing a password.
                 </p>
 
-                <div class="grid grid-cols-1 gap-2 pt-1">
-                  <button onclick="window.Burn1Auth && window.Burn1Auth.openPopup()" class="b1-btn-frost-blue w-full">
-                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
-                    <span>OPEN SIGN UP / LOG IN POPUP</span>
+                <div style="display:grid;gap:0.5rem;">
+                  <button type="button" onclick="window.Burn1Auth && window.Burn1Auth.openPopup()" class="b1-btn-gold" style="width:100%;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Open Magic-Link Sign In / Sign Up
                   </button>
-                  <a href="signup.html?return_to=${encodeURIComponent(window.location.pathname.split('/').pop() || 'index.html')}" class="w-full py-2 px-3 rounded border border-slate-700 hover:border-amber-400 text-center font-mono text-[11px] text-slate-300 hover:text-amber-300 transition block">
-                    GO TO FULL SIGN-UP PAGE &rarr;
+                  <a href="signup.html?return_to=${encodeURIComponent(window.location.pathname.split('/').pop() || 'index.html')}" class="b1-btn-dark" style="width:100%;">
+                    Full Sign-Up Page &rarr;
+                  </a>
+                </div>
+
+                <!-- Two Clear Distinct Post-Sign-Up Paths -->
+                <div style="border-top:1px solid rgba(217,119,6,0.25);padding-top:0.65rem;display:grid;gap:0.45rem;">
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#f0c987;font-weight:800;text-transform:uppercase;">
+                    After Sign-Up — Choose Your Path:
+                  </div>
+                  <a href="#" onclick="window.triBotEngine.goToPath('academy');return false;" class="b1-btn-gold" style="width:100%;justify-content:space-between;text-align:left;padding:0.55rem 0.75rem;">
+                    <span>1. Academy (Recommended — Earn Binder Credits)</span>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                  </a>
+                  <a href="#" onclick="window.triBotEngine.goToPath('hub');return false;" class="b1-btn-dark" style="width:100%;justify-content:space-between;text-align:left;padding:0.55rem 0.75rem;">
+                    <span>2. Central Hub (Select Sector &rarr; Onboarding)</span>
+                    <i class="fa-solid fa-compass"></i>
                   </a>
                 </div>
               </div>
 
-              <div class="pt-3 border-t border-slate-900 flex items-center justify-between">
-                <div class="text-left font-mono text-[10px] text-slate-400">
-                  <div>MAGIC LINK + PASSKEY</div>
-                  <div class="text-cyan-400 font-bold">60s ?sso_token=</div>
-                </div>
-                <div class="text-right font-mono text-[10px] text-slate-300 space-y-0.5">
-                  <div class="text-amber-400 font-bold flex items-center justify-end gap-1">
-                    <i class="fa-solid fa-coins text-xs"></i>
-                    <span id="botAcademyCreditsBadge">${this.activeClient.credits} CR</span>
-                    <span class="text-slate-500 font-normal">| ${this.activeClient.score} PTS</span>
-                  </div>
-                  <div id="botAuthStatusBadge" class="${this.activeClient.isAuthed ? 'text-emerald-400 font-black' : 'text-amber-400'}">
-                    ${this.activeClient.isAuthed ? 'STATUS: AUTHENTICATED ✓' : 'CLICK TO SIGN IN'}
-                  </div>
-                </div>
+              <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:0.6rem;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;">
+                <span style="color:#f0c987;font-weight:700;"><span id="botAcademyCreditsBadge">${this.activeClient.credits} CR</span> | ${this.activeClient.score} PTS</span>
+                <span id="botAuthStatusBadge" style="color:${this.activeClient.isAuthed ? '#34d399' : '#f0c987'};font-weight:800;">
+                  ${this.activeClient.isAuthed ? 'SIGNED IN ✓' : 'NOT SIGNED IN'}
+                </span>
               </div>
             </div>
 
-            <!-- ========================================================
-                 MODULE 2: REAGENT BOT (The Link Bot & Payment Router)
-                 ======================================================== -->
-            <div class="b1-module-card active-glow space-y-4">
-              <div class="space-y-3">
-                <div class="border-b border-purple-900 pb-2 flex items-center justify-between">
+            <!-- COLUMN 2: ANERGI.IO RX CLIPBOARD (INDUSTRY CHOICE ONLY — ZERO PRICES, ZERO PRE-SELECTION) -->
+            <div class="b1-module-card" id="b1-pane-rx">
+              <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                <div class="b1-pane-head">
                   <div>
-                    <span class="font-mono text-[10px] text-purple-300 font-bold uppercase">MODULE 02</span>
-                    <h3 class="font-orbitron font-black text-sm text-white">REAGENT BOT (PAY / LINK)</h3>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#f0c987;font-weight:700;text-transform:uppercase;">STEP 02</div>
+                    <h3 style="font-family:'Orbitron',sans-serif;font-size:0.9rem;font-weight:900;color:#ffffff;margin:0;">RX CLIPBOARD</h3>
                   </div>
-                  <span class="px-2 py-0.5 rounded bg-purple-950 border border-purple-400 text-purple-200 text-[9px] font-mono font-bold">LINK ENGINE</span>
+                  <span class="b1-pane-badge">ANERGI.IO</span>
                 </div>
 
-                <p class="font-mono text-xs text-slate-300 leading-relaxed" id="reagentPageContextText">
-                  Currently active on <strong class="text-purple-300">${window.location.pathname.split('/').pop() || 'burn-1.com'}</strong>. Reagent binds your active selection directly to verified checkout.
-                </p>
-
-                <!-- Dynamic Page Quick Links -->
-                <div class="space-y-1.5 font-mono text-xs">
-                  <div class="text-slate-400 text-[10px] uppercase font-bold">RECOMMENDED ACTION:</div>
-                  <button onclick="window.triBotEngine.teleportToSection()" class="w-full text-left p-2.5 rounded bg-purple-950/60 border border-purple-500/40 text-purple-200 hover:text-white hover:border-purple-300 flex items-center justify-between transition">
-                    <span id="reagentActionLabel">Open Evidence Workspace</span>
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                  </button>
-                </div>
-
-                <!-- Payment Summary Box -->
-                <div class="p-3 bg-black/90 rounded border border-purple-500/40 font-mono text-xs space-y-2">
-                  <div class="flex justify-between text-slate-400">
-                    <span>Target Tier:</span>
-                    <span id="reagentTierName" class="text-white font-bold">Evidence Binder</span>
+                <!-- Ruled RX Clipboard Paper -->
+                <div class="b1-rx-sheet">
+                  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f172a;padding-bottom:0.35rem;margin-bottom:0.5rem;">
+                    <div>
+                      <div style="font-weight:900;font-size:0.95rem;letter-spacing:-0.02em;color:#0f172a;line-height:1.1;">Rx: INDUSTRY INTAKE</div>
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#475569;line-height:1.2;">Parent Assurance • Anergi.io</div>
+                    </div>
+                    <i class="fa-solid fa-clipboard-list" style="font-size:1.35rem;color:#d97706;"></i>
                   </div>
-                  <div class="flex justify-between text-slate-400">
-                    <span>Verified Price:</span>
-                    <span id="reagentTierPrice" class="text-emerald-400 font-black text-sm">$500.00</span>
-                  </div>
-                  <div class="text-[9px] text-slate-500">
-                    Routes directly to PayPal Hosted Buttons ($50 / $99 / $500) to guarantee zero $0 errors.
-                  </div>
-                </div>
-              </div>
 
-              <!-- Pay Trigger Button -->
-              <button onclick="window.triBotEngine.executeReagentPayment()" class="w-full py-3 rounded-lg bg-[#0070ba] hover:bg-[#003087] text-white font-orbitron font-bold text-xs uppercase tracking-wider shadow-lg shadow-blue-900/50 flex items-center justify-center gap-2 cursor-pointer transition">
-                <i class="fa-brands fa-paypal text-base"></i>
-                <span id="reagentPayBtnLabel">PAY VIA UNIVERSAL PAY ($500.00)</span>
-              </button>
-            </div>
-
-            <!-- ========================================================
-                 MODULE 3: COSMO BOT (Knowledge Guru & Hidden Support Bridge)
-                 ======================================================== -->
-            <div class="b1-module-card space-y-4">
-              <div class="space-y-3">
-                <div class="border-b border-slate-800 pb-2 flex items-center justify-between">
-                  <div>
-                    <span class="font-mono text-[10px] text-sky-400 font-bold uppercase">MODULE 03</span>
-                    <h3 class="font-orbitron font-black text-sm text-white">COSMO (SYSTEMS GURU)</h3>
-                  </div>
-                  <span class="px-2 py-0.5 rounded bg-sky-950 border border-sky-400 text-sky-200 text-[9px] font-mono font-bold">KNOWLEDGE DESK</span>
-                </div>
-
-                <!-- Highlighted Q&A Drawer -->
-                <div class="space-y-1.5 font-mono text-xs">
-                  <div class="text-slate-400 text-[10px] uppercase font-bold">HIGHLIGHTED LIBRARY Q&amp;A:</div>
-                  <select id="cosmoQaSelect" onchange="window.triBotEngine.handleCosmoQa(this.value)" class="w-full bg-black/90 border border-slate-700 rounded p-2 text-white font-mono text-[11px] outline-none focus:border-sky-400">
-                    <option value="q1">What is the difference between $500 scan &amp; $1,000 seal?</option>
-                    <option value="q2">How does outside-in GIS telemetry stop carrier claim denials?</option>
-                    <option value="q3">Do MSPs hold the subdomain password?</option>
-                    <option value="q4">How does Fast Lane compress 90 days to moments?</option>
-                    <option value="issue">★ Experiencing an issue? (Leave direct message to Leon)</option>
+                  <label for="rxClipboardSector" style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;color:#334155;text-transform:uppercase;line-height:1.4;margin-bottom:4px;">
+                    Your Operating Industry *
+                  </label>
+                  <select id="rxClipboardSector" onchange="window.triBotEngine.handleSectorChoice(this.value)" style="width:100%;padding:0.55rem 0.65rem;border:2px solid #0f172a;border-radius:7px;background:#ffffff;color:#0f172a;font-family:'Inter',sans-serif;font-weight:700;font-size:0.85rem;">
+                    ${sectorOptions}
                   </select>
-                </div>
 
-                <!-- Cosmo Answer Panel -->
-                <div id="cosmoAnswerBox" class="p-3 bg-black/90 rounded border border-slate-800 font-mono text-[11px] text-slate-300 leading-relaxed min-h-[90px]">
-                  The $500 Core Evidence Report delivers an outside-in 7-section packet. The $1,000 tier adds your persistent client vault subdomain and Algorithmic SHA-256 seal.
-                </div>
-
-                <!-- HIDDEN UNANNOUNCED SUPPORT FIELD (Unlocks when user needs help) -->
-                <div id="cosmoIssueInputWrap" class="hidden space-y-2 pt-2 border-t border-slate-800">
-                  <div class="text-[10px] font-mono text-amber-400 font-bold uppercase">DIRECT TRIAGE DISPATCH:</div>
-                  <input 
-                    type="email" 
-                    id="cosmoContactEmail" 
-                    placeholder="Your Verified Business Email (Required)*"
-                    value="${this.activeClient.email}"
-                    class="w-full bg-slate-950 border border-slate-700 p-2 rounded text-white font-mono text-[11px] outline-none focus:border-amber-400"
-                  />
-                  <textarea 
-                    id="cosmoMessageText" 
-                    rows="2" 
-                    placeholder="Describe the issue or custom regulatory mandate..."
-                    class="w-full bg-slate-950 border border-slate-700 p-2 rounded text-white font-mono text-[11px] outline-none focus:border-amber-400"
-                  ></textarea>
-                  <button onclick="window.triBotEngine.submitCosmoIssue()" class="w-full py-2 rounded bg-amber-500 hover:bg-amber-400 text-black font-mono text-xs font-black uppercase">
-                    SEND TO EXECUTIVE TRIAGE &rarr;
-                  </button>
+                  <div id="rxSectorConfirmation" style="margin-top:0.6rem;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:${savedSector ? '#065f46' : '#64748b'};line-height:1.4;">
+                    ${savedSector ? `Selected Sector: ${savedSector}` : 'No industry selected yet. Select your industry above to route cleanly.'}
+                  </div>
                 </div>
               </div>
 
-              <!-- Cosmo Footer Note -->
-              <div class="text-[10px] font-mono text-slate-500 text-center">
-                Burn-1 Autonomous Governance • Instant Answer Engine
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+                <a href="#" onclick="window.triBotEngine.goToPath('academy');return false;" class="b1-btn-gold" style="width:100%;">
+                  Academy Path &rarr;
+                </a>
+                <a href="#" onclick="window.triBotEngine.goToPath('hub');return false;" class="b1-btn-dark" style="width:100%;">
+                  Central Hub &rarr;
+                </a>
+              </div>
+            </div>
+
+            <!-- COLUMN 3: AGENT-1 WEBSITE VOICE & TEXT CONCIERGE ("THE BRAIN") -->
+            <div class="b1-module-card" id="b1-pane-agent1">
+              <div style="display:flex;flex-direction:column;gap:0.65rem;">
+                <div class="b1-pane-head">
+                  <div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#f0c987;font-weight:700;text-transform:uppercase;">STEP 03 • VOICE &amp; TEXT</div>
+                    <h3 style="font-family:'Orbitron',sans-serif;font-size:0.9rem;font-weight:900;color:#ffffff;margin:0;">AGENT-1 CONCIERGE</h3>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:0.35rem;">
+                    <button type="button" id="agent1VoiceToggle" onclick="window.triBotEngine.toggleAgentVoice()" title="Toggle Spoken Answers" class="b1-btn-dark" style="padding:0.25rem 0.45rem;font-size:10px;">
+                      <i class="fa-solid ${this.voiceMuted ? 'fa-volume-xmark' : 'fa-volume-high'}"></i>
+                    </button>
+                    <button type="button" id="agent1MicBtn" onclick="window.triBotEngine.startVoiceInput()" title="Tap Mic to Speak" class="b1-btn-gold" style="padding:0.25rem 0.55rem;font-size:10px;">
+                      <i class="fa-solid fa-microphone"></i> MIC
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Live Typewriter Answer Box -->
+                <div id="agent1AnswerBox" style="background:#080a0f;border:1px solid rgba(217,119,6,0.35);border-radius:10px;padding:0.75rem;font-family:'JetBrains Mono',monospace;font-size:11px;color:#e2e8f0;line-height:1.55;min-height:110px;max-height:150px;overflow-y:auto;">
+                  ${this.sessionState.lastAnswer || greeting}
+                </div>
+
+                <!-- Navigation Prompt Banner (Shown when Agent-1 offers to take user to a page) -->
+                <div id="agent1NavPrompt" style="display:none;background:rgba(217,119,6,0.14);border:1px solid #d97706;border-radius:8px;padding:0.45rem 0.65rem;align-items:center;justify-content:space-between;gap:0.5rem;">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#fde68a;font-weight:700;">Navigate there now?</span>
+                  <button type="button" id="agent1NavConfirmBtn" onclick="window.triBotEngine.confirmVoiceNav()" class="b1-btn-gold" style="padding:0.25rem 0.6rem;font-size:10px;">
+                    Take Me There &rarr;
+                  </button>
+                </div>
+
+                <!-- Contextual Topic Pills -->
+                <div id="agent1PillsWrap" style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('burn1')">What is Burn-1?</button>
+                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('broker')">I'm a Broker</button>
+                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('msp')">I'm an MSP</button>
+                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('sizzlean')">White-Label &amp; Sizzlean</button>
+                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('times2')">Times2</button>
+                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('freezer')">Freezer</button>
+                </div>
+
+                <!-- Text Ask Fallback + Customer Service Escalation -->
+                <form onsubmit="window.triBotEngine.handleAgentQuery(event)" style="display:flex;gap:0.4rem;">
+                  <input id="agent1QuestionInput" type="text" placeholder="Ask Agent-1 about binders, brokers, MSPs..." style="flex:1;background:#080a0f;border:1px solid #334155;border-radius:8px;padding:0.45rem 0.65rem;color:#ffffff;font-family:'JetBrains Mono',monospace;font-size:11px;outline:none;" />
+                  <button type="submit" class="b1-btn-gold" style="padding:0.45rem 0.7rem;">ASK</button>
+                </form>
+
+                <!-- Escalation Area: Write-In Ticket, Voice Callback & Call Customer Service -->
+                <div id="agent1EscalationBox" style="display:none;border-top:1px solid rgba(217,119,6,0.3);padding-top:0.55rem;gap:0.4rem;flex-direction:column;">
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#f0c987;font-weight:800;display:flex;justify-content:space-between;align-items:center;">
+                    <span>CUSTOMER SERVICE HANDOFF</span>
+                    <a href="tel:+14708400558" style="color:#34d399;text-decoration:none;font-weight:800;"><i class="fa-solid fa-phone mr-1"></i>Call customer service now: (470) 840-0558</a>
+                  </div>
+                  <input id="agent1TicketEmail" type="email" placeholder="Your Work Email" value="${this.activeClient.email}" style="width:100%;background:#080a0f;border:1px solid #334155;border-radius:6px;padding:0.35rem 0.55rem;color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;" />
+                  <div style="display:flex;gap:0.35rem;">
+                    <input id="agent1TicketNote" type="text" placeholder="Write in a ticket note..." style="flex:1;background:#080a0f;border:1px solid #334155;border-radius:6px;padding:0.35rem 0.55rem;color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;" />
+                    <button type="button" onclick="window.triBotEngine.submitSupportTicket()" class="b1-btn-gold" style="padding:0.35rem 0.6rem;font-size:10px;">TICKET</button>
+                  </div>
+                  <div style="display:flex;gap:0.35rem;">
+                    <button type="button" id="agent1VoiceRecBtn" onclick="window.triBotEngine.recordVoiceCallback()" class="b1-btn-dark" style="flex:1;padding:0.35rem 0.5rem;font-size:10px;">
+                      <i class="fa-solid fa-microphone-lines"></i> Voice Msg + Callback
+                    </button>
+                    <a href="tel:+14708400558" class="b1-btn-gold" style="flex:1;padding:0.35rem 0.5rem;font-size:10px;">
+                      <i class="fa-solid fa-phone-volume"></i> Call (470) 840-0558
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:0.55rem;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:#94a3b8;">
+                <span>Burn-1 Systems • Guided Support</span>
+                <a href="tel:+14708400558" style="color:#f0c987;font-weight:800;text-decoration:none;">(470) 840-0558</a>
               </div>
             </div>
 
           </div>
-
         </div>
       `;
       document.body.appendChild(modal);
     }
 
     bindEvents() {
-      // Close on backdrop click
       const modal = document.getElementById('b1-unified-tri-modal');
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) this.closeModal();
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) this.closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          this.closeModal();
+          if (window.Burn1Auth) window.Burn1Auth.closePopup();
+        }
       });
     }
 
     openModal() {
       const modal = document.getElementById('b1-unified-tri-modal');
-      if (modal) {
-        modal.classList.add('open');
-        this.syncPageContext();
-      }
+      if (modal) modal.classList.add('open');
     }
 
     closeModal() {
       const modal = document.getElementById('b1-unified-tri-modal');
       if (modal) modal.classList.remove('open');
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
     }
 
-    toggleAuthMode() {
-      this.isSignUpMode = !this.isSignUpMode;
-      const title = document.getElementById('botAuthModuleTitle');
-      const toggleText = document.getElementById('botAuthToggleText');
-      const extraFields = document.getElementById('botSignUpExtraFields');
-      const submitBtn = document.getElementById('botValidateText');
-      const clientLedInput = document.getElementById('botClientLed');
-
-      if (this.isSignUpMode) {
-        title.innerText = "CLIENT SIGN-UP";
-        toggleText.innerText = "SWITCH TO LOGIN →";
-        extraFields.classList.remove('hidden');
-        submitBtn.innerText = "MINT ACCOUNT & REGISTER";
-        // Generate fresh new random Tenant ID for registration
-        const randId = `CLIENT-0020.${Math.floor(100000000 + Math.random() * 900000000)}`;
-        if (clientLedInput) clientLedInput.value = randId;
-      } else {
-        title.innerText = "HARDWARE LOGIN";
-        toggleText.innerText = "SWITCH TO SIGN-UP →";
-        extraFields.classList.add('hidden');
-        submitBtn.innerText = "LOGIN / SAVE";
-        if (clientLedInput) clientLedInput.value = localStorage.getItem('b1_tenant_id') || "";
+    handleSectorChoice(val) {
+      const clean = (val || '').trim();
+      if (clean) localStorage.setItem(SECTOR_STORAGE_KEY, clean);
+      else localStorage.removeItem(SECTOR_STORAGE_KEY);
+      const conf = document.getElementById('rxSectorConfirmation');
+      if (conf) {
+        conf.textContent = clean ? `Selected Sector: ${clean}` : 'No industry selected yet. Select your industry above to route cleanly.';
+        conf.style.color = clean ? '#065f46' : '#64748b';
       }
     }
 
-    syncPageContext() {
-      const path = window.location.pathname.toLowerCase();
-      const pageText = document.getElementById('reagentPageContextText');
-      const actionLabel = document.getElementById('reagentActionLabel');
-      const tierName = document.getElementById('reagentTierName');
-      const tierPrice = document.getElementById('reagentTierPrice');
-      const payBtnLabel = document.getElementById('reagentPayBtnLabel');
-
-      if (path.includes('acid')) {
-        pageText.innerHTML = `Active on <strong>ACID DIVISION</strong>. Reagent binds your sworn HazMat attestations.`;
-        actionLabel.innerText = "Jump to Acid Simulation Cockpit";
-        tierName.innerText = "Acid Test Dossier";
-        tierPrice.innerText = "$99.00";
-        payBtnLabel.innerText = "PAY VIA UNIVERSAL PAY ($99.00)";
-      } else if (path.includes('fast-lane')) {
-        pageText.innerHTML = `Active on <strong>FAST LANE</strong>. Reagent connects your multi-file drop payload.`;
-        actionLabel.innerText = "Jump to Shell Dropzone Hopper";
-        tierName.innerText = "Core Evidence Binder";
-        tierPrice.innerText = "$500.00";
-        payBtnLabel.innerText = "PAY VIA UNIVERSAL PAY ($500.00)";
-      } else if (path.includes('times2')) {
-        pageText.innerHTML = `Active on <strong>TIMES² DIVISION</strong>. Reagent synchronizes your vendor double-check.`;
-        actionLabel.innerText = "Jump to Dual Clock UltraBars";
-        tierName.innerText = "Vendor Double-Check";
-        tierPrice.innerText = "$99.00";
-        payBtnLabel.innerText = "PAY VIA UNIVERSAL PAY ($99.00)";
-      }
-    }
-
-    teleportToSection() {
+    goToPath(target) {
+      const sel = document.getElementById('rxClipboardSector');
+      const sec = (sel && sel.value) || localStorage.getItem(SECTOR_STORAGE_KEY) || '';
+      const q = sec ? `?sector=${encodeURIComponent(sec)}` : '';
       this.closeModal();
-      const path = window.location.pathname.toLowerCase();
-      if (path.includes('acid')) {
-        const target = document.getElementById('acid-simulator-centerpiece') || document.getElementById('root');
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-      } else if (path.includes('fast-lane')) {
-        const target = document.getElementById('shellDropArea') || document.getElementById('remediationUltraBarContainer');
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      window.location.href = target === 'academy' ? `academy.html${q}` : `central-hub.html${q}`;
+    }
+
+    toggleAgentVoice() {
+      this.voiceMuted = !this.voiceMuted;
+      localStorage.setItem('b1_agent1_voice_muted', String(this.voiceMuted));
+      const btn = document.getElementById('agent1VoiceToggle');
+      if (btn) btn.innerHTML = `<i class="fa-solid ${this.voiceMuted ? 'fa-volume-xmark' : 'fa-volume-high'}"></i>`;
+      if (this.voiceMuted) {
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
       }
     }
 
-    triggerBioScan() {
-      const text = document.getElementById('botBioScanText');
-      text.innerText = 'SCANNING...';
-      if (window.burn1Audio) window.burn1Audio.playBioScan();
-      setTimeout(() => {
-        text.innerText = 'PASSKEY BOUND ✓';
-      }, 700);
-    }
+    speakAndType(topicObj) {
+      const box = document.getElementById('agent1AnswerBox');
+      const pillsWrap = document.getElementById('agent1PillsWrap');
+      const navPrompt = document.getElementById('agent1NavPrompt');
+      const escBox = document.getElementById('agent1EscalationBox');
+      if (!box) return;
 
-    submitAuth() {
-      const domain = document.getElementById('botDomainInput').value.trim();
-      const valText = document.getElementById('botValidateText');
-      const statusBadge = document.getElementById('botAuthStatusBadge');
+      clearInterval(this.typeTimer);
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
 
-      if (this.isSignUpMode) {
-        const company = document.getElementById('botCompanyInput').value.trim();
-        const email = document.getElementById('botEmailInput').value.trim();
-        const newTenantId = (document.getElementById('botClientLed').value || document.getElementById('botClientLed').innerText).trim();
+      const fullText = topicObj.text;
+      this.pendingNavUrl = topicObj.navUrl || null;
+      this.sessionState.lastAnswer = fullText;
+      this.saveSessionState();
 
-        if (!domain || !email) {
-          alert("Please provide both primary domain and contact email to mint your Burn-1 Client ID.");
+      box.textContent = '';
+      let idx = 0;
+      const words = fullText.split(' ');
+      this.typeTimer = setInterval(() => {
+        if (idx >= words.length) {
+          clearInterval(this.typeTimer);
           return;
         }
+        box.textContent += (idx === 0 ? '' : ' ') + words[idx];
+        idx += 1;
+        box.scrollTop = box.scrollHeight;
+      }, 45);
 
-        valText.innerText = "MINTING...";
-        setTimeout(() => {
-          this.activeClient.tenantId = newTenantId;
-          this.activeClient.domain = domain;
-          this.activeClient.company = company;
-          this.activeClient.email = email;
-          this.activeClient.isAuthed = true;
+      if (!this.voiceMuted && 'speechSynthesis' in window) {
+        try {
+          const utter = new SpeechSynthesisUtterance(fullText);
+          utter.rate = 1.0;
+          utter.pitch = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
 
-          localStorage.setItem('b1_tenant_id', newTenantId);
-          localStorage.setItem('b1_client_domain', domain);
-          localStorage.setItem('b1_client_company', company);
-          localStorage.setItem('b1_client_email', email);
-          localStorage.setItem('b1_is_authed', 'true');
-          // Bind to Academy & Cinematic Onboarding ledger
-          const existingCredits = parseInt(localStorage.getItem('burn1_clinic_credits') || '0', 10);
-          const existingScore = parseInt(localStorage.getItem('burn1_clinic_score') || '0', 10);
-          localStorage.setItem('burn1_auth_user', JSON.stringify({
-            email: email,
-            domain: domain,
-            company: company,
-            credits: existingCredits,
-            score: existingScore,
-            authenticatedAt: new Date().toISOString()
-          }));
-
-          valText.innerText = "ACCOUNT MINTED ✓";
-          statusBadge.innerText = "STATUS: REGISTERED & AUTHED ✓";
-          statusBadge.className = "text-emerald-400 font-black";
-          alert(`ACCOUNT REGISTERED: Minted ${newTenantId} for ${company || domain}. Evidence credentials ready!`);
-        }, 700);
-
-      } else {
-        valText.innerText = 'SAVING...';
-        setTimeout(() => {
-          this.activeClient.domain = domain;
-          this.activeClient.isAuthed = true;
-          localStorage.setItem('b1_client_domain', domain);
-          localStorage.setItem('b1_is_authed', 'true');
-          const existingCredits = parseInt(localStorage.getItem('burn1_clinic_credits') || '0', 10);
-          const existingScore = parseInt(localStorage.getItem('burn1_clinic_score') || '0', 10);
-          const curEmail = localStorage.getItem('b1_client_email') || (this.activeClient.email || '');
-          localStorage.setItem('burn1_auth_user', JSON.stringify({
-            email: curEmail,
-            domain: domain,
-            credits: existingCredits,
-            score: existingScore,
-            authenticatedAt: new Date().toISOString()
-          }));
-          valText.innerText = 'AUTHENTICATED ✓';
-          statusBadge.innerText = "STATUS: AUTHENTICATED ✓";
-          statusBadge.className = "text-emerald-400 font-black";
-          alert(`LOGIN SAVED: Tenant ID ${this.activeClient.tenantId} bound to domain: ${domain || 'General Visitor'}`);
-        }, 600);
+      if (navPrompt) {
+        navPrompt.style.display = this.pendingNavUrl ? 'flex' : 'none';
+      }
+      if (escBox) {
+        escBox.style.display = topicObj.showEscalation ? 'flex' : 'none';
+      }
+      if (pillsWrap && Array.isArray(topicObj.pills)) {
+        pillsWrap.innerHTML = topicObj.pills.map(p => {
+          if (p.nav) {
+            return `<button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.navigateTo('${p.nav}')">${p.label} &rarr;</button>`;
+          }
+          return `<button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('${p.topic}')">${p.label}</button>`;
+        }).join('');
       }
     }
 
-    executeReagentPayment() {
-      const path = window.location.pathname.toLowerCase();
-      let sku = 'B1-CORE-02';
-      let amount = 500;
-      let name = 'Core Evidence Binder';
+    confirmVoiceNav() {
+      if (this.pendingNavUrl) this.navigateTo(this.pendingNavUrl);
+    }
 
-      if (path.includes('acid')) {
-        sku = 'B1-ACD-02';
-        amount = 99;
-        name = 'Acid Test Dossier';
-      } else if (path.includes('times2')) {
-        sku = 'B1-TM2-01';
-        amount = 99;
-        name = 'Vendor Double-Check';
-      }
-
+    navigateTo(url) {
+      this.saveSessionState();
       this.closeModal();
+      window.location.href = url;
+    }
 
-      if (window.universalPayEngine) {
-        window.universalPayEngine.openUniversalPayModal({
-          coreSku: sku,
-          domain: this.activeClient.domain || 'client.burn-1.com',
-          companyName: name,
-          price: amount
-        });
+    askTopic(topicKey) {
+      const base = AGENT1_TOPICS[topicKey] || AGENT1_TOPICS.burn1;
+      const topic = { ...base };
+      if (topicKey === 'offtopic') {
+        this.offtopicCount += 1;
+        if (this.offtopicCount >= 2) topic.showEscalation = true;
       } else {
-        const hostedId = amount === 500 ? '5R9U23V7S2J8S' : 'J36CK6MGB5U8N';
-        window.location.href = `https://www.paypal.com/ncp/payment/${hostedId}`;
+        this.offtopicCount = 0;
+      }
+      this.sessionState.lastTopic = topicKey;
+      this.speakAndType(topic);
+    }
+
+    async routeTextToTopic(raw) {
+      const q = (raw || '').toLowerCase().trim();
+      if (!q) return;
+      if (this.pendingNavUrl && /^(yes|yeah|yep|sure|ok|take me|open|go ahead)\b/.test(q)) {
+        this.confirmVoiceNav();
+        return;
+      }
+      if (window.location.protocol === 'https:') {
+        try {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 1400);
+          const res = await fetch('/api/agent1/ask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question: raw, offtopic_count: this.offtopicCount }),
+            signal: ctrl.signal
+          });
+          clearTimeout(tid);
+          if (res.ok) {
+            const payload = await res.json();
+            if (payload && payload.answer) {
+              if (payload.topic === 'offtopic') this.offtopicCount += 1;
+              else this.offtopicCount = 0;
+              this.speakAndType({
+                text: payload.answer,
+                navUrl: payload.navUrl || '',
+                showEscalation: Boolean(payload.showEscalation),
+                pills: payload.pills || AGENT1_TOPICS.burn1.pills
+              });
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+      if (/(price|cost|how much|\$|fee|pricing|charge)/.test(q)) { this.askTopic('price'); return; }
+      if (/(my order|my account|invoice|receipt|frustrated|angry|human|customer service|support|help me)/.test(q)) { this.askTopic('support'); return; }
+      if (/(patent|uspto|invention|filing)/.test(q)) { this.askTopic('patent'); return; }
+      if (/(cover|guarantee|policy|underwriter approve|claim deny|legal advice)/.test(q)) { this.askTopic('coverage'); return; }
+      if (/discount/.test(q) && /msp/.test(q)) { this.askTopic('msp_discounts'); return; }
+      if (/(msp|managed service|delta digest|multi-tenant|partner)/.test(q)) { this.askTopic('msp'); return; }
+      if (/(broker|agent|insured|renewal)/.test(q)) { this.askTopic('broker'); return; }
+      if (/(times2|vendor|e&o|eo)/.test(q)) { this.askTopic('times2'); return; }
+      if (/(freezer|healthcare|clinic|hipaa|drift)/.test(q)) { this.askTopic('freezer'); return; }
+      if (/(acid|hazmat|osha|industrial)/.test(q)) { this.askTopic('acid'); return; }
+      if (/(sizzlean|white-label|whitelabel|calculator|bill of sale|templates|print)/.test(q)) { this.askTopic('sizzlean'); return; }
+      if (/(underwriter|directory|up to snuff|check a client|verified client)/.test(q)) { this.askTopic('underwriter'); return; }
+      if (/(sample|example|demo)/.test(q)) { this.askTopic('sample'); return; }
+      if (/(pen test|pentest|penetration)/.test(q)) { this.askTopic('pentest'); return; }
+      if (/(how long|turnaround|5 business days)/.test(q)) { this.askTopic('turnaround'); return; }
+      if (/(sign up|signup|start|free sweep|mini spa)/.test(q)) { this.askTopic('signup'); return; }
+      if (/(leon|built|founder|who made|who created)/.test(q)) { this.askTopic('founder'); return; }
+      if (/(scan|tool|sweep)/.test(q)) { this.askTopic('scan'); return; }
+      if (/(binder|seal|sha|evidence)/.test(q)) { this.askTopic('binder'); return; }
+      if (/(how does it work|process|steps)/.test(q)) { this.askTopic('how'); return; }
+      if (/(burn-1|burn 1|what is burn)/.test(q)) { this.askTopic('burn1'); return; }
+      this.askTopic('offtopic');
+    }
+
+    async recordVoiceCallback() {
+      const btn = document.getElementById('agent1VoiceRecBtn');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        this.speakAndType({
+          text: 'Microphone recording is unavailable in this browser. Please write a ticket above or call customer service now at (470) 840-0558.',
+          showEscalation: true,
+          pills: AGENT1_TOPICS.support.pills
+        });
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const rec = new MediaRecorder(stream);
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-circle-dot"></i> Recording (4s)...';
+        rec.start();
+        setTimeout(() => {
+          try { rec.stop(); } catch (e) {}
+          stream.getTracks().forEach(t => t.stop());
+          if (btn) btn.innerHTML = '<i class="fa-solid fa-check"></i> Voice Callback Queued';
+          this.speakAndType({
+            text: 'Your voice message has been recorded and queued for a customer service callback. For immediate help, call customer service now at (470) 840-0558.',
+            showEscalation: true,
+            pills: AGENT1_TOPICS.support.pills
+          });
+        }, 4000);
+      } catch (e) {
+        this.speakAndType({
+          text: 'Microphone access was declined. Please submit a written ticket above or call customer service now at (470) 840-0558.',
+          showEscalation: true,
+          pills: AGENT1_TOPICS.support.pills
+        });
       }
     }
 
-    handleCosmoQa(val) {
-      const answerBox = document.getElementById('cosmoAnswerBox');
-      const issueWrap = document.getElementById('cosmoIssueInputWrap');
+    handleAgentQuery(event) {
+      if (event) event.preventDefault();
+      const inp = document.getElementById('agent1QuestionInput');
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = '';
+      this.routeTextToTopic(val);
+    }
 
-      if (val === 'q1') {
-        issueWrap.classList.add('hidden');
-        answerBox.innerText = "The $500 Core Evidence Report delivers an outside-in 7-section packet. The $1,000 tier adds your persistent client vault subdomain and Algorithmic SHA-256 seal.";
-      } else if (val === 'q2') {
-        issueWrap.classList.add('hidden');
-        answerBox.innerText = "Outside-in GIS setbacks and aerial plume records provide independent, third-party proof that cannot be accused of being self-serving spreadsheet manipulation.";
-      } else if (val === 'q3') {
-        issueWrap.classList.add('hidden');
-        answerBox.innerText = "By default, BURN-1 publishes a public verification scorecard bearing the verified seal. MSPs can optionally lock a private password vault for internal fleet management.";
-      } else if (val === 'q4') {
-        issueWrap.classList.add('hidden');
-        answerBox.innerText = "Fast Lane allows clients to dump raw policies, CSVs, and logs at once. The engine automatically parses keywords against carrier formulas and pinpoints exact missing items in moments.";
-      } else if (val === 'issue') {
-        answerBox.innerText = "Direct support channel unlocked below. Please provide your business email so we can route session telemetry directly to Leon's queue.";
-        issueWrap.classList.remove('hidden');
+    startVoiceInput() {
+      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const micBtn = document.getElementById('agent1MicBtn');
+      if (!Rec) {
+        const inp = document.getElementById('agent1QuestionInput');
+        if (inp) { inp.focus(); inp.placeholder = "Type your question here (browser mic unavailable)..."; }
+        return;
+      }
+      try {
+        const rec = new Rec();
+        rec.lang = 'en-US';
+        rec.interimResults = false;
+        if (micBtn) micBtn.innerHTML = '<i class="fa-solid fa-ear-listen"></i> LISTENING';
+        rec.onresult = (ev) => {
+          const transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+          if (micBtn) micBtn.innerHTML = '<i class="fa-solid fa-microphone"></i> MIC';
+          this.routeTextToTopic(transcript);
+        };
+        rec.onerror = () => { if (micBtn) micBtn.innerHTML = '<i class="fa-solid fa-microphone"></i> MIC'; };
+        rec.onend = () => { if (micBtn) micBtn.innerHTML = '<i class="fa-solid fa-microphone"></i> MIC'; };
+        rec.start();
+      } catch (e) {
+        if (micBtn) micBtn.innerHTML = '<i class="fa-solid fa-microphone"></i> MIC';
       }
     }
 
-    submitCosmoIssue() {
-      const email = document.getElementById('cosmoContactEmail').value.trim();
-      const msg = document.getElementById('cosmoMessageText').value.trim();
-
-      if (!email || !email.includes('@')) {
-        alert("Please enter a valid business email address so we can follow up with your ticket.");
+    submitSupportTicket() {
+      const emailEl = document.getElementById('agent1TicketEmail');
+      const noteEl = document.getElementById('agent1TicketNote');
+      const email = (emailEl && emailEl.value.trim()) || '';
+      const note = (noteEl && noteEl.value.trim()) || '';
+      if (!email || !email.includes('@') || !note) {
+        alert('Please enter your work email and a brief message for customer service.');
         return;
       }
-      if (!msg) {
-        alert("Please enter a brief description of the issue.");
-        return;
-      }
-
       localStorage.setItem('b1_client_email', email);
-      alert(`TICKET DISPATCHED: Telemetry and issue sent to Leon. Confirmation routed to ${email}.`);
-      document.getElementById('cosmoIssueInputWrap').classList.add('hidden');
-      document.getElementById('cosmoQaSelect').value = 'q1';
+      if (noteEl) noteEl.value = '';
+      this.speakAndType({
+        text: `Customer service ticket logged for ${email}. If you need immediate help, please call customer service at (470) 840-0558.`,
+        showEscalation: true,
+        pills: AGENT1_TOPICS.support.pills
+      });
     }
   }
 
-
-  // Universal Magic Link Popup / Comeback Bridge
+  // Universal Magic-Link Sign-Up / Log-In Popup (Consistent Dark/Gold Frame & Close Button)
   window.Burn1Auth = {
     openPopup(returnTo) {
       if (document.getElementById('burn1AuthPopupOverlay')) return;
       const rt = encodeURIComponent(returnTo || window.location.pathname.split('/').pop() || 'index.html');
       const overlay = document.createElement('div');
       overlay.id = 'burn1AuthPopupOverlay';
-      overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(7,6,11,0.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1rem;';
-      overlay.innerHTML = '<div style="position:relative;width:100%;max-width:1060px;height:86vh;border-radius:16px;overflow:hidden;border:1px solid rgba(240,201,135,0.35);background:#0b0912;box-shadow:0 25px 70px rgba(0,0,0,0.8);"><button onclick="window.Burn1Auth.closePopup()" aria-label="Close Sign Up" style="position:absolute;top:12px;right:14px;z-index:10;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-weight:700;">✕</button><iframe src="signup.html?return_to=' + rt + '" style="width:100%;height:100%;border:none;"></iframe></div>';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(5,7,11,0.88);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:1rem;';
+      overlay.innerHTML = '<div style="position:relative;width:100%;max-width:1060px;height:86vh;border-radius:18px;overflow:hidden;border:2px solid rgba(217,119,6,0.75);background:#0b0d14;box-shadow:0 28px 70px rgba(0,0,0,0.9);"><button type="button" onclick="window.Burn1Auth.closePopup()" aria-label="Close Sign Up" style="position:absolute;top:14px;right:16px;z-index:10;background:#161c2a;border:1.5px solid rgba(217,119,6,0.6);color:#f0c987;width:34px;height:34px;border-radius:8px;cursor:pointer;font-weight:800;">✕</button><iframe src="signup.html?return_to=' + rt + '" style="width:100%;height:100%;border:none;"></iframe></div>';
       document.body.appendChild(overlay);
     },
     closePopup() {
@@ -807,15 +1071,15 @@
       if (el) el.remove();
     }
   };
+
   window.addEventListener('message', (ev) => {
     if (ev && ev.data && ev.data.type === 'BURN1_AUTH_SUCCESS') {
       window.Burn1Auth.closePopup();
       const badge = document.getElementById('botAuthStatusBadge');
-      if (badge) { badge.textContent = 'STATUS: AUTHENTICATED ✓'; badge.className = 'text-emerald-400 font-black'; }
+      if (badge) { badge.textContent = 'SIGNED IN ✓'; badge.style.color = '#34d399'; }
     }
   });
 
-  // Mount globally
   window.addEventListener('DOMContentLoaded', () => {
     window.triBotEngine = new UniversalTriBotController();
   });

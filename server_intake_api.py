@@ -599,6 +599,232 @@ def divisions_sync():
         return jsonify({"status": "ERROR", "message": str(e)}), 500
 
 
+@app.route("/webhook/payment", methods=["POST"])
+def payment_webhook_receipt():
+    """Handles post-checkout confirmation, records Sizzlean/Core SKUs, and dispatches receipt email."""
+    try:
+        client_ip = request.headers.get("X-Forwarded-For", request.remote_addr or "127.0.0.1").split(",")[0].strip()
+        if is_rate_limited(client_ip, max_requests=10, window_seconds=300):
+            return jsonify({"status": "ERROR", "message": "Rate limit exceeded. Please wait."}), 429
+
+        data = request.get_json(force=True) or {}
+        order_number = str(data.get("order_number") or f"ORD-{int(datetime.datetime.now(datetime.timezone.utc).timestamp())}").strip()
+        email = str(data.get("email") or data.get("contact_email") or "").strip()
+        product_id = str(data.get("product_id") or data.get("sku") or "B1-SIZ-04").strip()
+        skus = data.get("skus") or [product_id]
+        amount = str(data.get("amount") or "0.00").strip()
+        sector = str(data.get("sector") or "real_estate").strip()
+        audit_token = str(data.get("client_key") or f"TOK-{order_number[-6:]}").strip()
+
+        receipt_record = {
+            "id": order_number,
+            "client_domain": str(data.get("domain") or "field.sizzlean.burn-1.com"),
+            "company_name": str(data.get("company_name") or "Sizzlean Field Client"),
+            "contact_email": email,
+            "product_id": product_id,
+            "skus": skus,
+            "amount": amount,
+            "sector": sector,
+            "lifecycle_state": "PAYMENT_CONFIRMED_RECEIPT_SENT",
+            "sha256_seal": generate_sha256_seal(order_number, datetime.datetime.now(datetime.timezone.utc).isoformat()),
+            "vault_subdomain": "sizzlean.burn-1.com",
+            "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        }
+
+        dispatched, dispatch_status = dispatch_resend_email(email, receipt_record) if email else (False, "NO_EMAIL_PROVIDED")
+        with open(LOGS_DIR / "payment_webhooks.jsonl", "a", encoding="utf-8") as wf:
+            wf.write(json.dumps({**receipt_record, "receipt_dispatched": dispatched, "dispatch_status": dispatch_status}) + "\n")
+
+        return jsonify({
+            "status": "SUCCESS",
+            "receipt_confirmed": True,
+            "order_number": order_number,
+            "audit_token": audit_token,
+            "skus": skus,
+            "amount": amount,
+            "receipt_dispatched": dispatched,
+            "dispatch_status": dispatch_status,
+            "message": f"Payment webhook confirmed for order {order_number} and receipt logged.",
+        }), 200
+    except Exception as e:
+        return jsonify({"status": "ERROR", "message": str(e)}), 500
+
+
+AGENT1_BRAIN_RESPONSES = {
+    "burn1": {
+        "answer": "Burn-1 Systems gathers outside-in evidence of your security posture and binds it into a sealed evidence binder your broker and underwriter can review at renewal time.",
+        "navUrl": "",
+        "pills": [{"label": "What is a binder?", "topic": "binder"}, {"label": "How does it work?", "topic": "how"}],
+    },
+    "binder": {
+        "answer": "It is a package of defensible evidence about your domain, gathered from public sources and cited against federal and international standards, sealed with an Algorithmic Cryptographic SHA-256 Seal and a timestamp.",
+        "navUrl": "",
+        "pills": [{"label": "Is this a scan?", "topic": "scan"}, {"label": "How long does it take?", "topic": "turnaround"}],
+    },
+    "how": {
+        "answer": "You start with a free Mini S.P.A. sweep. If you go further, we gather the full evidence, bind it, seal it, and deliver it within standard business turnaround up to 5 business days.",
+        "navUrl": "/cinematic-onboarding",
+        "pills": [{"label": "Start Intake", "nav": "/cinematic-onboarding"}, {"label": "Can I see a sample?", "topic": "sample"}],
+    },
+    "scan": {
+        "answer": "The scan is the gathering tool. What you get is the binder — the evidence itself, organized against the questions on your renewal questionnaire.",
+        "navUrl": "",
+        "pills": [{"label": "What is a binder?", "topic": "binder"}, {"label": "I'm a broker", "topic": "broker"}],
+    },
+    "msp": {
+        "answer": "We have a partner path for MSPs, including the Delta Digest for keeping client evidence current between renewals. Let me pull up the partner page. Would you like me to take you to that page?",
+        "navUrl": "/partners",
+        "pills": [{"label": "Yes, Open Partners", "nav": "/partners"}, {"label": "Do you have MSP discounts?", "topic": "msp_discounts"}],
+    },
+    "msp_discounts": {
+        "answer": "Yes — we have discounts for MSP providers. Let me pull up the partner page and show you how to sign up. Would you like me to take you to that page?",
+        "navUrl": "/partners",
+        "pills": [{"label": "Yes, Open Partners", "nav": "/partners"}, {"label": "I'm an MSP", "topic": "msp"}],
+    },
+    "broker": {
+        "answer": "We help your clients show up renewal-ready, with sealed evidence instead of last-minute screenshots. Let me pull up the broker page. Would you like me to take you to that page?",
+        "navUrl": "/broker-portal",
+        "pills": [{"label": "Yes, Open Broker Portal", "nav": "/broker-portal"}, {"label": "White-label & calculators", "topic": "sizzlean"}],
+    },
+    "times2": {
+        "answer": "Times2 is our standalone division for vendor checks and AI E&O readiness receipts — one-off, no bulk rate. Would you like me to take you to that page?",
+        "navUrl": "https://times2.burn-1.com",
+        "pills": [{"label": "Yes, Open Times2", "nav": "https://times2.burn-1.com"}],
+    },
+    "freezer": {
+        "answer": "Freezer is for healthcare practices. The Drift Digest checks your posture monthly so small changes don't surprise you. Would you like me to take you to that page?",
+        "navUrl": "https://freezer.burn-1.com",
+        "pills": [{"label": "Yes, Open Freezer", "nav": "https://freezer.burn-1.com"}],
+    },
+    "acid": {
+        "answer": "Acid is our industrial safety division — HazMat self-attestation proof for when regulators or inspectors show up. It's about safety compliance, not insurance renewal. Would you like me to take you to that page?",
+        "navUrl": "https://acid.burn-1.com",
+        "pills": [{"label": "Yes, Open Acid", "nav": "https://acid.burn-1.com"}],
+    },
+    "sizzlean": {
+        "answer": "Sizzlean is our templates and paperwork shop — printable forms and checklists like bills of sale and real-estate paperwork, plus white-label tools and calculators for brokers and MSPs. Would you like me to take you to that page?",
+        "navUrl": "/sizzlean.html",
+        "pills": [{"label": "Yes, Open Sizzlean", "nav": "/sizzlean.html"}, {"label": "Open Central Hub", "nav": "/central-hub"}],
+    },
+    "founder": {
+        "answer": "Burn-1 Systems was built by Leon R. Darden — you can see his work at leonrdarden.com. Burn-1 is a subsidiary under Anergi.io, and we concentrate on cyber readiness. Would you like me to take you to that page?",
+        "navUrl": "https://leonrdarden.com",
+        "pills": [{"label": "Yes, Visit leonrdarden.com", "nav": "https://leonrdarden.com"}],
+    },
+    "underwriter": {
+        "answer": "Our business directory is where you check. Every verified client has a card showing their sealed evidence, so you can see whose security posture is up to snuff. Would you like me to take you to that page?",
+        "navUrl": "/directory.html",
+        "pills": [{"label": "Yes, Open Directory", "nav": "/directory.html"}],
+    },
+    "sample": {
+        "answer": "Yes — here's a sealed sample binder. Would you like me to take you to that page?",
+        "navUrl": "https://sites.google.com/view/sample-burn-1-com/home",
+        "pills": [{"label": "Yes, Open Sample Hub", "nav": "https://sites.google.com/view/sample-burn-1-com/home"}],
+    },
+    "signup": {
+        "answer": "Go to the cinematic intake — sign up is step 1 — and the bot walks you through it from there. Would you like me to take you to that page?",
+        "navUrl": "/cinematic-onboarding",
+        "pills": [{"label": "Yes, Open Intake", "nav": "/cinematic-onboarding"}],
+    },
+    "turnaround": {
+        "answer": "Delivered within standard business turnaround up to 5 business days.",
+        "navUrl": "",
+        "pills": [{"label": "How do I start?", "topic": "signup"}],
+    },
+    "pentest": {
+        "answer": "For deep penetration testing and vCISO work we bring in our partner, Anergi.io. We handle the evidence binder for renewal readiness.",
+        "navUrl": "",
+        "pills": [{"label": "What is Burn-1?", "topic": "burn1"}],
+    },
+    "patent": {
+        "answer": "U.S. cybersecurity patent pending.",
+        "navUrl": "",
+        "pills": [{"label": "What is Burn-1?", "topic": "burn1"}],
+    },
+    "coverage": {
+        "answer": "That's a question for your broker. What we do is make sure your evidence is ready when they ask.",
+        "navUrl": "",
+        "pills": [{"label": "I'm a broker", "topic": "broker"}],
+    },
+    "price": {
+        "answer": "Pricing depends on what you need. The free Mini S.P.A. sweep is the way in, and customer service can walk you through the rest.",
+        "navUrl": "/central-hub",
+        "showEscalation": True,
+        "pills": [{"label": "Open Central Hub", "nav": "/central-hub"}, {"label": "Call (470) 840-0558", "topic": "support"}],
+    },
+    "support": {
+        "answer": "You can write in a ticket and we'll get back to you, leave a short voice recording, or call customer service now at (470) 840-0558.",
+        "navUrl": "",
+        "showEscalation": True,
+        "pills": [{"label": "What is Burn-1?", "topic": "burn1"}],
+    },
+    "offtopic": {
+        "answer": "That's outside what I can help with here. I can answer questions about Burn-1 Systems and renewal readiness — or I can put you through to customer service.",
+        "navUrl": "",
+        "showEscalation": False,
+        "pills": [{"label": "What is Burn-1?", "topic": "burn1"}, {"label": "Customer Service", "topic": "support"}],
+    },
+}
+
+
+@app.route("/api/agent1/ask", methods=["POST"])
+def api_agent1_ask():
+    """Locked rule-based brain matcher for Agent-1 website voice & text concierge."""
+    data = request.get_json(silent=True) or {}
+    q = str(data.get("question") or "").lower().strip()
+    offtopic_count = int(data.get("offtopic_count") or 0)
+
+    if any(k in q for k in ("price", "cost", "how much", "$", "fee", "pricing", "charge")):
+        key = "price"
+    elif any(k in q for k in ("account", "order", "my invoice", "receipt", "status of my", "human", "customer service", "support", "frustrated")):
+        key = "support"
+    elif any(k in q for k in ("patent", "uspto")):
+        key = "patent"
+    elif any(k in q for k in ("cover", "guarantee", "approved", "insurance advice", "claim")):
+        key = "coverage"
+    elif "discount" in q and "msp" in q:
+        key = "msp_discounts"
+    elif any(k in q for k in ("msp", "managed service", "delta digest", "multi-tenant", "partner")):
+        key = "msp"
+    elif any(k in q for k in ("broker", "insured", "renewal")):
+        key = "broker"
+    elif any(k in q for k in ("times2", "vendor check", "e&o", "eo")):
+        key = "times2"
+    elif any(k in q for k in ("freezer", "healthcare", "drift")):
+        key = "freezer"
+    elif any(k in q for k in ("acid", "hazmat", "osha", "industrial")):
+        key = "acid"
+    elif any(k in q for k in ("sizzlean", "white-label", "whitelabel", "calculator", "bill of sale", "templates", "print")):
+        key = "sizzlean"
+    elif any(k in q for k in ("who built", "leon", "founder", "created")):
+        key = "founder"
+    elif any(k in q for k in ("underwriter", "directory", "up to snuff", "check a client", "verified client")):
+        key = "underwriter"
+    elif any(k in q for k in ("sample", "example", "demo")):
+        key = "sample"
+    elif any(k in q for k in ("pen test", "pentest", "penetration")):
+        key = "pentest"
+    elif any(k in q for k in ("how long", "turnaround", "5 business days")):
+        key = "turnaround"
+    elif any(k in q for k in ("sign up", "signup", "start", "free sweep", "mini spa", "mini s.p.a")):
+        key = "signup"
+    elif any(k in q for k in ("is this a scan", "scan")):
+        key = "scan"
+    elif any(k in q for k in ("binder", "seal", "sha")):
+        key = "binder"
+    elif any(k in q for k in ("how does it work", "process")):
+        key = "how"
+    elif any(k in q for k in ("burn-1", "burn 1", "what is burn")):
+        key = "burn1"
+    else:
+        key = "offtopic"
+
+    entry = dict(AGENT1_BRAIN_RESPONSES[key])
+    if key == "offtopic" and offtopic_count >= 1:
+        entry["showEscalation"] = True
+    return jsonify({"status": "SUCCESS", "topic": key, **entry}), 200
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     print(f"🚀 BURN-1 Central Intake API Server running on port {port}...")

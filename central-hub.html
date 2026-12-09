@@ -742,6 +742,16 @@
   <script src="js/burn1-audio-fx.js"></script>
 
   <script>
+    const hubParams = new URLSearchParams(window.location.search);
+    const rxSector = hubParams.get('sector') || localStorage.getItem('b1_selected_sector') || '';
+    if (rxSector) {
+      localStorage.setItem('b1_selected_sector', rxSector);
+      const qSec = `?sector=${encodeURIComponent(rxSector)}`;
+      document.querySelectorAll('a[href="intake.html"], a[href="cinematic-onboarding.html"]').forEach((a) => {
+        a.setAttribute('href', `cinematic-onboarding.html${qSec}`);
+      });
+    }
+
     document.getElementById('central-hub-signup-form').addEventListener('submit', function (e) {
       e.preventDefault();
       const org = document.getElementById('hub-signup-org').value.trim();
@@ -755,13 +765,14 @@
       fb.textContent =
         'Account registered for ' + org + ' (' + domain + '). Redirecting to your assigned vault...';
 
+      const sectorQuery = rxSector ? `?sector=${encodeURIComponent(rxSector)}` : '';
       setTimeout(function () {
         if (roleVal === 'msp') {
-          window.location.href = 'msp-intake.html';
+          window.location.href = 'msp-intake.html' + sectorQuery;
         } else if (roleVal === 'broker') {
-          window.location.href = 'broker-portal.html';
+          window.location.href = 'broker-portal.html' + sectorQuery;
         } else {
-          window.location.href = 'intake.html';
+          window.location.href = 'cinematic-onboarding.html' + sectorQuery;
         }
       }, 800);
     });

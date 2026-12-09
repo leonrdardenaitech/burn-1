@@ -561,6 +561,15 @@
                 <div class="absolute inset-0 bg-[#2A081C]/40 mix-blend-multiply pointer-events-none z-0"></div>
 
                 <div class="relative z-10 w-full flex flex-col items-center justify-center py-10 px-4 sm:px-8">
+                    <div id="step7-sizzlean-banner" class="hidden w-full max-w-4xl mb-6 p-5 rounded-2xl bg-amber-950/90 border-2 border-amber-400 text-white shadow-xl flex flex-wrap items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="font-mono text-xs font-extrabold uppercase tracking-wider text-amber-300">SIZZLEAN FIELD PDF ORDER PRE-SELECTED</div>
+                            <div id="step7-sizzlean-summary" class="font-black text-xl text-white">Ready for Step 8 RX Clipboard &amp; Checkout</div>
+                        </div>
+                        <button type="button" onclick="collapseAndNext(7, 8)" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black uppercase text-sm tracking-wider cursor-pointer transition">
+                            Confirm &amp; View Step 8 RX Clipboard &rarr;
+                        </button>
+                    </div>
                     <div class="w-full max-w-7xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mt-auto mb-6">
 
                         <!-- Tier 1: Evidence Binder ($750 / $500 academy) -->
@@ -1003,6 +1012,11 @@
             else if (orderState.planTier === 'single') { total = 1000; planName = "Verified Binder — 1 Domain (1 Yr)"; }
             else if (orderState.planTier === 'multi') { total = 2500; planName = "Multi-Domain (1 Yr)"; }
             else if (orderState.planTier === 'enterprise') { total = 5000; planName = "Enterprise Footprint (1 Yr)"; }
+            else if (orderState.planTier === 'sizzlean') {
+                const sz = orderState.sizzleanOrder || {};
+                total = Number(sz.grandTotal || 0);
+                planName = `Sizzlean Field PDFs (${sz.totalQty || 1} Docs: ${(sz.skuList || orderState.sku || 'B1-SIZ-04')})`;
+            }
 
             document.getElementById('rx-plan-name').textContent = planName;
             document.getElementById('rx-plan-cost').textContent = `$${total.toFixed(2)}`;
@@ -1107,7 +1121,8 @@
                 return;
             }
             if (!frame.getAttribute('src')) {
-                const qUrl = window.location.protocol === 'file:' ? 'questionnaire-module.html?embed=1' : '/questionnaire-module?embed=1';
+                const isLocalStatic = (window.location.protocol === 'file:' || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost');
+                const qUrl = isLocalStatic ? 'questionnaire-module.html?embed=1' : '/questionnaire-module?embed=1';
                 frame.addEventListener('load', () => {
                     frame.dataset.loaded = '1';
                     if (loader) loader.classList.add('hidden');
@@ -1211,6 +1226,57 @@
                 v1.addEventListener('ended', () => { if (icon) icon.classList.remove('hidden'); });
             }
             const params = new URLSearchParams(window.location.search);
+            const sectorParam = params.get('sector') || localStorage.getItem('b1_selected_sector') || '';
+            if (sectorParam) {
+                const s1 = document.getElementById('form-sector');
+                const s5 = document.getElementById('step5-industry-select');
+                if (s1) s1.value = sectorParam;
+                if (s5) s5.value = sectorParam;
+                updateLiveOrder();
+            }
+
+            if (params.get('source') === 'sizzlean' || params.get('step') === '7') {
+                let szPayload = null;
+                try {
+                    const rawSz = localStorage.getItem('burn1_sizzlean_order_v11');
+                    if (rawSz) szPayload = JSON.parse(rawSz);
+                } catch (e) {}
+                const qtyParam = parseInt(params.get('qty') || (szPayload && szPayload.totalQty) || '1', 10);
+                const totalParam = parseFloat(params.get('total') || (szPayload && szPayload.grandTotal) || '0');
+                const skusParam = params.get('skus') || (szPayload && Array.isArray(szPayload.items) ? szPayload.items.map(i => i.sku).join(',') : '');
+                if (szPayload || totalParam > 0 || skusParam) {
+                    const firstSku = (skusParam || 'B1-SIZ-04').split(',')[0].trim();
+                    orderState.planTier = 'sizzlean';
+                    orderState.sku = firstSku;
+                    orderState.sizzleanOrder = {
+                        totalQty: qtyParam,
+                        grandTotal: totalParam,
+                        skuList: skusParam || firstSku,
+                        payload: szPayload
+                    };
+                    if (szPayload && szPayload.company && document.getElementById('form-company') && !document.getElementById('form-company').value.trim()) {
+                        document.getElementById('form-company').value = szPayload.company;
+                    } else if (params.get('company') && document.getElementById('form-company') && !document.getElementById('form-company').value.trim()) {
+                        document.getElementById('form-company').value = params.get('company');
+                    }
+                    window.Burn1OnboardingSelection = {
+                        planTier: 'sizzlean',
+                        sku: firstSku,
+                        pkgId: 'sizzlean-' + firstSku.toLowerCase(),
+                        amount: totalParam
+                    };
+                    const szBanner = document.getElementById('step7-sizzlean-banner');
+                    const szSum = document.getElementById('step7-sizzlean-summary');
+                    if (szBanner && szSum) {
+                        szSum.textContent = `${qtyParam} Sizzlean Doc(s) (${skusParam || firstSku}) — $${totalParam.toFixed(2)} Pre-Selected on RX Clipboard`;
+                        szBanner.classList.remove('hidden');
+                    }
+                    markStepComplete(7, true);
+                    updateLiveOrder();
+                    collapseAndNext(1, 7);
+                }
+            }
+
             const tok = params.get('token');
             if (tok) {
                 orderState.paymentToken = tok;
