@@ -232,10 +232,63 @@
 
   let activeLifecycleTimer = null;
 
+  function ensureLifecycleModal(payloadSummary) {
+    let modal = document.getElementById('b1-lifecycle-preview-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'b1-lifecycle-preview-modal';
+      modal.className = 'fixed inset-0 z-[9998] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm';
+      modal.innerHTML = `
+        <div role="dialog" aria-modal="true" aria-label="Telemetry Lifecycle Preview" class="w-full max-w-lg rounded-2xl bg-[#FAF7F0] border-2 border-[#14452F] shadow-2xl overflow-hidden text-[#111814]">
+          <div class="px-5 py-3.5 bg-[#14452F] text-[#FAF7F0] flex items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-amber-300 font-bold">Burn-1 Systems • Telemetry Lifecycle Preview</div>
+              <div id="b1-lifecycle-modal-title" class="font-serif text-sm font-black tracking-wide"></div>
+            </div>
+            <button type="button" id="b1-lifecycle-modal-close" aria-label="Close Preview" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white font-mono text-xs font-bold cursor-pointer">✕</button>
+          </div>
+          <div class="p-5 space-y-4">
+            <div id="b1-lifecycle-modal-steps" class="grid grid-cols-1 gap-1.5 font-mono text-[11px]"></div>
+            <div class="p-3 rounded-xl bg-white border border-[#C4B693] max-h-40 overflow-y-auto">
+              <div class="font-mono text-[10px] font-extrabold uppercase text-[#1B365D] mb-1.5">Live State Progression Log</div>
+              <div id="b1-lifecycle-modal-log" class="space-y-1"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.addEventListener('click', (ev) => {
+        if (ev.target === modal) modal.classList.add('hidden');
+      });
+      const closeBtn = document.getElementById('b1-lifecycle-modal-close');
+      if (closeBtn) {
+        closeBtn.onclick = () => modal.classList.add('hidden');
+      }
+    }
+    modal.classList.remove('hidden');
+    const titleEl = document.getElementById('b1-lifecycle-modal-title');
+    if (titleEl) titleEl.textContent = payloadSummary || 'Telemetry Lifecycle Verification';
+    const stepsWrap = document.getElementById('b1-lifecycle-modal-steps');
+    if (stepsWrap) {
+      stepsWrap.innerHTML = LIFECYCLE_STATES.map((st, idx) => `
+        <div data-modal-lifecycle-step="${idx}" class="px-3 py-1.5 rounded border border-[#C4B693] bg-white/80 flex items-center justify-between">
+          <span class="font-bold text-[#1B365D]">${st.label}</span>
+          <span class="text-[10px] text-[#4A554E]">Pending</span>
+        </div>
+      `).join('');
+    }
+    const modalLog = document.getElementById('b1-lifecycle-modal-log');
+    if (modalLog) modalLog.innerHTML = '';
+    return modal;
+  }
+
   function triggerLifecycleProgression(payloadSummary) {
     const statusBadge = document.getElementById('rc-current-state-badge');
     const logContainer = document.getElementById('rc-telemetry-log');
     const nodes = document.querySelectorAll('[data-lifecycle-step]');
+    ensureLifecycleModal(payloadSummary);
+    const modalNodes = document.querySelectorAll('[data-modal-lifecycle-step]');
+    const modalLog = document.getElementById('b1-lifecycle-modal-log');
 
     if (activeLifecycleTimer) {
       clearInterval(activeLifecycleTimer);
@@ -260,6 +313,17 @@
         }
       });
 
+      modalNodes.forEach((mNode, idx) => {
+        const stSpan = mNode.querySelector('span:last-child');
+        if (idx < stepIndex) {
+          mNode.className = 'px-3 py-1.5 rounded border border-[#14452F] bg-[#14452F]/10 flex items-center justify-between';
+          if (stSpan) { stSpan.textContent = 'DONE'; stSpan.className = 'text-[10px] font-bold text-[#14452F]'; }
+        } else if (idx === stepIndex) {
+          mNode.className = 'px-3 py-1.5 rounded border-2 border-[#1B365D] bg-[#1B365D]/10 flex items-center justify-between';
+          if (stSpan) { stSpan.textContent = 'ACTIVE'; stSpan.className = 'text-[10px] font-extrabold text-[#1B365D]'; }
+        }
+      });
+
       if (statusBadge) {
         statusBadge.textContent = current.code;
         statusBadge.style.backgroundColor = stepIndex === 4 ? '#14452F' : '#1B365D';
@@ -278,27 +342,48 @@
         }
       });
 
+      const ts = new Date().toLocaleTimeString('en-US', { hour12: false });
+      const logMarkup = `<span class="font-extrabold text-[#1B365D]">[${ts}]</span> <span class="font-bold text-[#14452F]">${current.code}</span>: ${current.note}`;
       if (logContainer) {
-        const ts = new Date().toLocaleTimeString('en-US', { hour12: false });
         const entry = document.createElement('div');
         entry.className = 'py-1 border-b border-[#C4B693]/60 text-[10px] font-mono leading-tight';
-        entry.innerHTML = `<span class="font-extrabold text-[#1B365D]">[${ts}]</span> <span class="font-bold text-[#14452F]">${current.code}</span>: ${current.note}`;
+        entry.innerHTML = logMarkup;
         logContainer.prepend(entry);
+      }
+      if (modalLog) {
+        const mEntry = document.createElement('div');
+        mEntry.className = 'py-1 border-b border-[#C4B693]/60 text-[10px] font-mono leading-tight';
+        mEntry.innerHTML = logMarkup;
+        modalLog.prepend(mEntry);
       }
 
       stepIndex++;
       if (stepIndex < LIFECYCLE_STATES.length) {
-        activeLifecycleTimer = setTimeout(executeStep, 1500);
+        activeLifecycleTimer = setTimeout(executeStep, 750);
       } else {
         // Mark final step completed + active highlight
         if (nodes[4]) {
           nodes[4].classList.add('completed-step');
         }
-        if (logContainer && payloadSummary) {
-          const doneEntry = document.createElement('div');
-          doneEntry.className = 'py-1.5 px-2 mt-1 bg-[#14452F]/15 border border-[#14452F] rounded text-[10px] font-mono text-[#0B291B] font-bold';
-          doneEntry.innerHTML = `✓ LEDGER SYNCED: ${payloadSummary} • Delivered within standard business turnaround up to 5 business days.`;
-          logContainer.prepend(doneEntry);
+        if (modalNodes[4]) {
+          modalNodes[4].className = 'px-3 py-1.5 rounded border border-[#14452F] bg-[#14452F]/15 flex items-center justify-between';
+          const lastSpan = modalNodes[4].querySelector('span:last-child');
+          if (lastSpan) { lastSpan.textContent = 'SEALED ✓'; lastSpan.className = 'text-[10px] font-black text-[#14452F]'; }
+        }
+        if (payloadSummary) {
+          const doneHtml = `✓ LEDGER SYNCED: ${payloadSummary} • Delivered within standard business turnaround up to 5 business days.`;
+          if (logContainer) {
+            const doneEntry = document.createElement('div');
+            doneEntry.className = 'py-1.5 px-2 mt-1 bg-[#14452F]/15 border border-[#14452F] rounded text-[10px] font-mono text-[#0B291B] font-bold';
+            doneEntry.innerHTML = doneHtml;
+            logContainer.prepend(doneEntry);
+          }
+          if (modalLog) {
+            const mDone = document.createElement('div');
+            mDone.className = 'py-1.5 px-2 mt-1 bg-[#14452F]/15 border border-[#14452F] rounded text-[10px] font-mono text-[#0B291B] font-bold';
+            mDone.innerHTML = doneHtml;
+            modalLog.prepend(mDone);
+          }
         }
       }
     }

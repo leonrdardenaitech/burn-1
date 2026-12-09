@@ -177,6 +177,19 @@
       flex: 1;
     }
     @media (max-width: 1024px) { .b1-tri-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .b1-unified-clock-dial-trigger {
+        width: 66px;
+        height: 66px;
+        bottom: 12px;
+        right: 12px;
+        border-width: 3px;
+      }
+      .b1-clock-hand-sweep { width: 22px; }
+      .b1-clock-center-hub { width: 9px; height: 9px; }
+      .b1-clock-dial-text { font-size: 7px; bottom: 8px; letter-spacing: 0.05em; }
+      .b1-clock-sound-subbtn { width: 24px; height: 24px; font-size: 10px; top: -4px; right: -4px; }
+    }
 
     .b1-module-card {
       background: linear-gradient(180deg, rgba(19, 24, 36, 0.96) 0%, rgba(11, 14, 21, 0.98) 100%);
@@ -309,7 +322,7 @@
       ]
     },
     scan: {
-      text: "The scan is the gathering tool. What you receive is the evidence binder itself—organized directly against the questions on your cyber insurance renewal questionnaire.",
+      text: "The outside-in exposure audit is the gathering tool. What you receive is the evidence binder itself—organized directly against the questions on your cyber insurance renewal questionnaire.",
       pills: [
         { label: "What is a binder?", topic: "binder" },
         { label: "I'm an MSP", topic: "msp" }
@@ -389,10 +402,10 @@
     },
     sample: {
       text: "Yes — here is a sealed sample binder. Would you like me to take you to that page?",
-      navUrl: "https://sites.google.com/view/sample-burn-1-com/home",
-      navLabel: "Sample Hub",
+      navUrl: "samples.html",
+      navLabel: "Samples & CIS Vault",
       pills: [
-        { label: "Yes, Open Sample Hub", nav: "https://sites.google.com/view/sample-burn-1-com/home" },
+        { label: "Yes, Open Samples Vault", nav: "samples.html" },
         { label: "How do I start?", topic: "signup" }
       ]
     },
@@ -539,15 +552,18 @@
       const clockWrap = document.createElement('div');
       clockWrap.id = 'b1-unified-bot-dial';
       clockWrap.className = 'b1-unified-clock-dial-trigger';
-      clockWrap.title = 'Open Burn-1 Systems Client Terminal (Sign In • RX Clipboard • Agent-1)';
+      clockWrap.setAttribute('role', 'button');
+      clockWrap.setAttribute('tabindex', '0');
+      clockWrap.setAttribute('aria-label', 'Open Burn-1 Systems Login, RX Clipboard and Help');
+      clockWrap.title = 'Open Burn-1 Systems Login, RX Clipboard & Agent-1 Help';
       const isMuted = localStorage.getItem('b1_audio_muted') === 'true';
 
       clockWrap.innerHTML = `
         <span class="b1-clock-pulse-ring"></span>
         <div class="b1-clock-hand-sweep"></div>
         <div class="b1-clock-center-hub"></div>
-        <div class="b1-clock-dial-text">TIME ACCEL</div>
-        <button id="b1-clock-sound-btn" class="b1-clock-sound-subbtn" title="Toggle Audio">
+        <div class="b1-clock-dial-text">LOGIN • HELP</div>
+        <button id="b1-clock-sound-btn" class="b1-clock-sound-subbtn" title="Toggle Audio" aria-label="Toggle Audio">
           <i class="fa-solid ${isMuted ? 'fa-volume-xmark' : 'fa-volume-high'}"></i>
         </button>
       `;
@@ -555,6 +571,12 @@
       clockWrap.onclick = (e) => {
         if (e.target.closest('#b1-clock-sound-btn')) return;
         this.openModal();
+      };
+      clockWrap.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          this.openModal();
+        }
       };
       document.body.appendChild(clockWrap);
 
@@ -616,7 +638,7 @@
                 </div>
 
                 <p style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#cbd5e1;line-height:1.5;margin:0;">
-                  Enter your email to get a one-time sign-in link—click the link in your inbox to sign in without typing a password.
+                  Click below to enter your email and receive a one-time sign-in link—then click the link in your inbox to sign in without a password.
                 </p>
 
                 <div style="display:grid;gap:0.5rem;">
@@ -628,11 +650,14 @@
                   </a>
                 </div>
 
-                <!-- Two Clear Distinct Post-Sign-Up Paths -->
+                <!-- Two Clear Distinct Paths -->
                 <div style="border-top:1px solid rgba(217,119,6,0.25);padding-top:0.65rem;display:grid;gap:0.45rem;">
                   <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#f0c987;font-weight:800;text-transform:uppercase;">
-                    After Sign-Up — Choose Your Path:
+                    Browse Now or Sign In First:
                   </div>
+                  <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#94a3b8;line-height:1.45;margin:0 0 0.25rem 0;">
+                    Browse Central Hub, Samples, and Academy Stage 1 freely now. Sign in via Magic Link to save credits, unlock Stage 2, and seal binders.
+                  </p>
                   <a href="#" onclick="window.triBotEngine.goToPath('academy');return false;" class="b1-btn-gold" style="width:100%;justify-content:space-between;text-align:left;padding:0.55rem 0.75rem;">
                     <span>1. Academy (Recommended — Earn Binder Credits)</span>
                     <i class="fa-solid fa-graduation-cap"></i>
@@ -732,9 +757,9 @@
                   <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('burn1')">What is Burn-1?</button>
                   <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('broker')">I'm a Broker</button>
                   <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('msp')">I'm an MSP</button>
-                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('sizzlean')">White-Label &amp; Sizzlean</button>
-                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('times2')">Times2</button>
-                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('freezer')">Freezer</button>
+                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('sizzlean')">Field PDFs &amp; White-Label (Sizzlean)</button>
+                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('times2')">Vendor &amp; AI E&amp;O Checks (Times2)</button>
+                  <button type="button" class="b1-agent1-pill" onclick="window.triBotEngine.askTopic('freezer')">Healthcare Drift Watch (Freezer)</button>
                 </div>
 
                 <!-- Text Ask Fallback + Customer Service Escalation -->

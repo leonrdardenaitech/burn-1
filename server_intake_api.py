@@ -718,8 +718,8 @@ AGENT1_BRAIN_RESPONSES = {
     },
     "sample": {
         "answer": "Yes — here's a sealed sample binder. Would you like me to take you to that page?",
-        "navUrl": "https://sites.google.com/view/sample-burn-1-com/home",
-        "pills": [{"label": "Yes, Open Sample Hub", "nav": "https://sites.google.com/view/sample-burn-1-com/home"}],
+        "navUrl": "https://www.burn-1.com/samples",
+        "pills": [{"label": "Yes, Open Sample Vault", "nav": "https://www.burn-1.com/samples"}],
     },
     "signup": {
         "answer": "Go to the cinematic intake — sign up is step 1 — and the bot walks you through it from there. Would you like me to take you to that page?",

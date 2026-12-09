@@ -165,16 +165,16 @@
     <div class="mt-8 mb-6 w-full max-w-5xl mx-auto relative px-2 drop-shadow-[0_0_30px_rgba(0,240,255,0.3)]">
       <img src="image.png_20261027024343.jpg" alt="Omni Bar HUD" class="w-full h-auto block rounded-2xl">
       
-      <!-- Invisible Input layered over "type domain |" -->
+      <!-- Clean Opaque Domain Input layered over raster field -->
       <input type="text" id="target-domain" 
-        class="absolute bg-transparent text-white font-mono font-bold outline-none z-10" 
-        style="top: 40%; left: 35.5%; width: 42%; height: 20%; font-size: clamp(1rem, 2.5vw, 2rem);" 
-        placeholder="burn-1.com" onkeypress="handleEnter(event)">
+        class="absolute text-white font-mono font-bold outline-none z-10 rounded-lg px-3 border border-cyan-400/50 focus:border-cyan-300 shadow-inner" 
+        style="top: 37%; left: 34.5%; width: 44%; height: 26%; background: #080d1a; font-size: clamp(0.85rem, 2.2vw, 1.75rem);" 
+        placeholder="Enter domain (e.g. burn-1.com)" onkeypress="handleEnter(event)">
       
-      <!-- Invisible Button layered over Arrow/Search Icons -->
-      <button class="absolute bg-cyan-500/10 hover:bg-cyan-400/30 cursor-pointer z-10 rounded-xl transition-colors" 
+      <!-- Action Button layered over Arrow/Search Icons -->
+      <button type="button" class="absolute bg-cyan-500/10 hover:bg-cyan-400/30 cursor-pointer z-10 rounded-xl transition-colors" 
         style="top: 36%; right: 9%; width: 10%; height: 28%;" 
-        onclick="runAllMicroScans()" title="Execute Omni Scan"></button>
+        onclick="runAllMicroScans()" title="Run Outside-In Exposure Audit (Mini S.P.A.)" aria-label="Run Outside-In Exposure Audit (Mini S.P.A.)"></button>
     </div>
 
   </header>
@@ -362,7 +362,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
           <div>
             <div class="mb-4">
-              <h3 class="text-2xl font-black text-white font-hud">BURN-1 SYSTEMS CORP.</h3>
+              <h3 class="text-2xl font-black text-white font-hud">Burn-1 Systems</h3>
               <p class="text-amber-500 text-sm tracking-widest mt-1 font-mono">ENGINEERING & ARCHITECTURE DIVISION</p>
             </div>
             <p class="text-slate-400 text-sm mb-6 leading-relaxed">
@@ -414,8 +414,12 @@
       </div>
     </div>
     <div class="bg-black py-6 text-center text-xs text-slate-600 tracking-widest border-t border-cyan-900">
-      &copy; 2026 BURN-1 SYSTEMS CORP. ALL RIGHTS RESERVED. <br>
-      UNAUTHORIZED ACCESS TO TELEMETRY PIPELINES IS STRICTLY PROHIBITED.
+      &copy; 2026 Leon R. Darden &bull; Burn-1 Systems (burn-1.com). All rights reserved. <br>
+      <span class="inline-block mt-1 space-x-3">
+        <a href="terms.html" class="underline hover:text-cyan-400">Terms</a>
+        <a href="terms.html#privacy" class="underline hover:text-cyan-400">Privacy</a>
+        <a href="samples.html" class="underline hover:text-cyan-400">Samples &amp; CIS</a>
+      </span>
     </div>
   </footer>
 

@@ -185,7 +185,7 @@
       width: 100%;
       max-width: 1200px;
       margin: 48px auto 48px;
-      min-height: 640px;
+      min-height: 680px;
       border-radius: 28px;
       overflow: hidden;
       background:
@@ -304,8 +304,7 @@
     /* Industry chips — static, no hover popups */
     .b1-chips {
       position: absolute;
-      left: 50%; top: 42%;
-      transform: translate(-50%, -50%);
+      inset: 0;
       width: 100%; height: 100%;
       z-index: 4;
       pointer-events: none;
@@ -330,15 +329,15 @@
       background: #06b6d4; box-shadow: 0 0 8px #06b6d4;
       animation: b1Blink 3s ease-in-out infinite;
     }
-    .b1-chip.pos-1 { left: 50%;  top: 8%; }
-    .b1-chip.pos-2 { left: 84%;  top: 50%; }
-    .b1-chip.pos-3 { left: 50%;  top: 78%; }
-    .b1-chip.pos-4 { left: 16%;  top: 50%; }
+    .b1-chip.pos-1 { left: 50%;  top: 12%; }
+    .b1-chip.pos-2 { left: 82%;  top: 37%; }
+    .b1-chip.pos-3 { left: 50%;  top: 64%; }
+    .b1-chip.pos-4 { left: 18%;  top: 37%; }
 
     /* Instruments row — Star-Trek-ish gauges */
     .b1-instruments {
       position: absolute;
-      left: 0; right: 0; bottom: 96px;
+      left: 0; right: 0; bottom: 78px;
       display: flex; justify-content: center; gap: 20px;
       padding: 0 24px;
       z-index: 7;
@@ -379,21 +378,32 @@
     .b1-gauge-val .muted { color: #64748b; font-weight: 600; }
 
     @media (max-width: 960px) {
-      .b1-instruments { flex-wrap: wrap; bottom: 88px; }
+      .b1-console { min-height: 760px; }
+      .b1-instruments { flex-wrap: wrap; bottom: 72px; }
       .b1-gauge { flex: 1 1 45%; }
       .b1-orbit.r3 { display: none; }
-      .b1-core { width: 140px; height: 140px; }
+      .b1-core { width: 140px; height: 140px; top: 34%; }
+      .b1-chip.pos-1 { top: 10%; }
+      .b1-chip.pos-2 { left: 80%; top: 34%; }
+      .b1-chip.pos-3 { top: 52%; }
+      .b1-chip.pos-4 { left: 20%; top: 34%; }
     }
     @media (max-width: 640px) {
-      .b1-console { min-height: 720px; }
+      .b1-console { min-height: 820px; }
+      .b1-core { top: 27%; }
       .b1-orbit.r2 { width: 420px; height: 420px; }
       .b1-orbit.r1 { width: 280px; height: 280px; }
-      .b1-instruments { flex-direction: column; gap: 8px; bottom: 84px; }
+      .b1-chips {
+        position: relative; inset: auto; height: auto;
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+        padding: 18px 14px 0;
+      }
+      .b1-chip { position: static; transform: none; font-size: 9px; padding: 6px 10px; letter-spacing: 1.5px; }
+      .b1-instruments { flex-direction: column; gap: 8px; bottom: 68px; }
       .b1-gauge { flex: 1 1 100%; }
-      .b1-chip { font-size: 9px; padding: 6px 10px; letter-spacing: 1.5px; }
+      .b1-ribbon { padding: 10px 16px; bottom: 16px; }
       .b1-ribbon .b1-word { font-size: 11px; letter-spacing: 5px; }
       .b1-ribbon .b1-tag { display: none; }
-      .b1-ribbon { padding: 10px 16px; }
     }
 
     /* Telemetry widget */
@@ -532,9 +542,12 @@
     <div class="grey-unibar-sub">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 overflow-x-auto">
         <a href="index.html" class="nav-pill-active px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0">Home</a>
+        <a href="samples.html" class="nav-pill-idle px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 text-amber-300">Samples &amp; CIS</a>
         <a href="central-hub.html" class="nav-pill-idle px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0">Central Hub</a>
         <a href="directory.html" class="nav-pill-idle px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0">Directory</a>
         <a href="partners.html" class="nav-pill-idle px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0">Partners</a>
+        <a href="https://tools.burn-1.com/tools" class="nav-pill-idle px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0">Tools</a>
+        <a href="sizzlean.html" class="nav-pill-idle px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0">Templates</a>
         <a href="healthcare.html" class="nav-pill-idle px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0">Healthcare</a>
         <a href="finance.html" class="nav-pill-idle px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0">Finance</a>
         <a href="retail.html" class="nav-pill-idle px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0">Retail</a>
@@ -568,7 +581,7 @@
               Run Free Mini S.P.A.
             </button>
           </div>
-          <p class="text-[11px] text-slate-400 mt-2 font-mono">Anergi Mini S.P.A. — non-intrusive surface scan. No install. No credit card.</p>
+          <p class="text-[11px] text-slate-400 mt-2 font-mono">Anergi Mini S.P.A. — Outside-In Exposure Audit. No install. No credit card.</p>
         </form>
       </div>
     </section>
@@ -577,12 +590,12 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
       <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-300 shadow-md">
         <h2 class="text-xl font-bold text-slate-900 mb-2">Seamless 3-Step Enterprise Onboarding</h2>
-        <p class="text-sm text-slate-600 mb-4">Start with the <strong>Anergi Mini S.P.A. ($0)</strong>, unlock <strong>Credit Scans (5–10 CR)</strong> in the Academy, or run the full <strong>Automated Posture Exposure Assessment (APEA)</strong>.</p>
+        <p class="text-sm text-slate-600 mb-4">Start with the <strong>Anergi Mini S.P.A. ($0)</strong>, earn <strong>Academy Credits (5–10 CR)</strong> in the Operator Academy, or run the full <strong>Security Posture Assessment (APEA)</strong>.</p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
             <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center mb-2">1</div>
-            <h3 class="font-bold text-slate-900 text-sm">Anergi Mini S.P.A. &amp; Credit Scans</h3>
-            <p class="text-xs text-slate-600 mt-1">Select your industry module and run the non-intrusive surface scan.</p>
+            <h3 class="font-bold text-slate-900 text-sm">Anergi Mini S.P.A. &amp; Posture Assessments</h3>
+            <p class="text-xs text-slate-600 mt-1">Select your industry module and run the Outside-In Exposure Audit.</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
             <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center mb-2">2</div>
@@ -603,7 +616,7 @@
           <h3 class="text-lg font-bold mb-4">Ready for Continuous Oversight</h3>
           <div class="space-y-2.5 text-xs font-mono">
             <div class="bg-slate-950/90 p-3 rounded-xl flex justify-between border border-slate-800"><span class="text-slate-400">Real-Time API Webhooks</span><span class="text-emerald-400 font-bold">● ACTIVE</span></div>
-            <div class="bg-slate-950/90 p-3 rounded-xl flex justify-between border border-slate-800"><span class="text-slate-400">Automated Posture Scans</span><span class="text-emerald-400 font-bold">● ACTIVE</span></div>
+            <div class="bg-slate-950/90 p-3 rounded-xl flex justify-between border border-slate-800"><span class="text-slate-400">Security Posture Assessments</span><span class="text-emerald-400 font-bold">● ACTIVE</span></div>
             <div class="bg-slate-950/90 p-3 rounded-xl flex justify-between border border-slate-800"><span class="text-slate-400">Anergi.io Deep Escalation</span><span class="text-cyan-400 font-bold">● READY (2–4 wks)</span></div>
           </div>
         </div>
@@ -639,12 +652,12 @@
                 <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Beginner · Free Mini S.P.A.</h3>
                 <div class="text-3xl font-black text-white my-2">$0</div>
                 <ul class="text-[11px] text-slate-300 space-y-1.5 mt-3">
-                  <li>✓ Non-intrusive surface scan</li>
+                  <li>✓ Outside-In Exposure Audit</li>
                   <li>✓ Gaps shown, remediation greyed out</li>
                   <li>✓ No install, no credit card</li>
                 </ul>
               </div>
-              <a href="cinematic-onboarding.html?source=index&tier=free" onclick="event.stopPropagation()" class="w-full text-center py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-lg text-xs font-black uppercase tracking-widest mt-4">Run free scan</a>
+              <a href="cinematic-onboarding.html?source=index&tier=free" onclick="event.stopPropagation()" class="w-full text-center py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-lg text-xs font-black uppercase tracking-widest mt-4">Run Free Mini S.P.A.</a>
             </div>
           </div>
         </div>
@@ -698,7 +711,7 @@
                 <ul class="text-[11px] text-cyan-950 font-bold space-y-1.5 mt-3">
                   <li>✓ 1 domain, Agentless Perimeter Telemetry binder</li>
                   <li>✓ Algorithmic Cryptographic SHA-256 Seal</li>
-                  <li>✓ Quarterly rescans</li>
+                  <li>✓ Quarterly posture audits</li>
                   <li>✓ Delivered within standard business turnaround up to 5 business days</li>
                 </ul>
               </div>
@@ -726,7 +739,7 @@
                 <ul class="text-[11px] text-emerald-50 space-y-1.5 mt-3">
                   <li>✓ Up to 5 domains</li>
                   <li>✓ Consolidated eBinder</li>
-                  <li>✓ Unlimited SLM rescans</li>
+                  <li>✓ Unlimited posture audits</li>
                   <li>✓ Sealed on every domain</li>
                 </ul>
               </div>
@@ -879,10 +892,15 @@
   <footer class="footer-legal max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 border-t border-slate-700/60 text-xs font-mono text-slate-400">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div>
-        <p class="text-slate-400 font-medium">© 2026 Leon R. Darden. All rights reserved.</p>
-        <p class="text-[11px] text-slate-500 mt-1">BURN-1 Systems • Renewal-Grade Cyber Insurance Evidence Automation</p>
+        <p class="text-slate-400 font-medium">© 2026 Leon R. Darden • Burn-1 Systems. All rights reserved.</p>
+        <p class="text-[11px] text-slate-500 mt-1">Burn-1 Systems • Renewal-Grade Cyber Insurance Evidence Automation</p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="terms.html" class="text-slate-300 hover:text-white underline">Terms</a>
+        <a href="terms.html#privacy" class="text-slate-300 hover:text-white underline">Privacy</a>
+        <a href="samples.html" class="text-slate-300 hover:text-white underline">Samples &amp; CIS</a>
+        <a href="tel:+14708400558" class="text-slate-300 hover:text-white">Customer Service: (470) 840-0558</a>
+        <a href="mailto:hello@burn-1.com" class="text-slate-300 hover:text-white">hello@burn-1.com</a>
         <a href="https://tools.burn-1.com#helpdesk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 border border-cyan-500/40 text-cyan-400 hover:text-cyan-300 hover:border-cyan-400 transition-all shadow-sm group">
           <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 group-hover:scale-125 transition-transform shadow-[0_0_8px_rgba(6,182,212,0.8)]"></span>
           <span>Help Desk &amp; Ticket Portal: <strong class="text-white underline decoration-cyan-500">tools.burn-1.com</strong></span>

@@ -174,6 +174,36 @@
             "destination": "/sizzlean"
         },
         {
+            "source": "/",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "^samples\\.burn-1\\.com$"
+                }
+            ],
+            "destination": "/samples.html"
+        },
+        {
+            "source": "/samples",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "^samples\\.burn-1\\.com$"
+                }
+            ],
+            "destination": "/samples.html"
+        },
+        {
+            "source": "/(.*)",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "^samples\\.burn-1\\.com$"
+                }
+            ],
+            "destination": "/samples.html"
+        },
+        {
             "source": "/sizzlean",
             "has": [
                 {
@@ -328,7 +358,7 @@
             "has": [
                 {
                     "type": "host",
-                    "value": "^(?!(www|directory|phase25|tool|tools|inklife|freezer|acid|times2|sizzlean)\\.)(?<subdomain>[a-zA-Z0-9-]+)\\.burn-1\\.com$"
+                    "value": "^(?!(www|directory|phase25|tool|tools|inklife|freezer|acid|times2|sizzlean|samples)\\.)(?<subdomain>[a-zA-Z0-9-]+)\\.burn-1\\.com$"
                 }
             ],
             "destination": "/cards/:subdomain.html"
@@ -338,7 +368,7 @@
             "has": [
                 {
                     "type": "host",
-                    "value": "^(?!(www|directory|phase25|tool|tools|inklife|freezer|acid|times2|sizzlean)\\.)(?<subdomain>[a-zA-Z0-9-]+)\\.burn-1\\.com$"
+                    "value": "^(?!(www|directory|phase25|tool|tools|inklife|freezer|acid|times2|sizzlean|samples)\\.)(?<subdomain>[a-zA-Z0-9-]+)\\.burn-1\\.com$"
                 }
             ],
             "destination": "/cards/:subdomain.html"
@@ -532,6 +562,10 @@
         {
             "source": "/sizzlean",
             "destination": "/sizzlean.html"
+        },
+        {
+            "source": "/samples",
+            "destination": "/samples.html"
         }
     ],
     "redirects": [
@@ -628,7 +662,7 @@
             "has": [
                 {
                     "type": "host",
-                    "value": "^(?!(www|directory|phase25|tool|tools|inklife|freezer|acid|times2|sizzlean)\\.)(?<subdomain>[a-zA-Z0-9-]+)\\.burn-1\\.com$"
+                    "value": "^(?!(www|directory|phase25|tool|tools|inklife|freezer|acid|times2|sizzlean|samples)\\.)(?<subdomain>[a-zA-Z0-9-]+)\\.burn-1\\.com$"
                 }
             ],
             "destination": "/cards/:subdomain",

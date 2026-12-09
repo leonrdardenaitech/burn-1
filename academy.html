@@ -171,7 +171,7 @@
             <div class="flex items-center gap-3">
                 <img src="burn1logopurplesilver.jpg" alt="Burn-1 Logo" class="w-12 h-12 rounded-xl object-cover border-2 border-slate-500 shadow-md">
                 <div>
-                    <div class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-none uppercase" style="font-family:'Inter',sans-serif;">Cyber Readiness Clinic</div>
+                    <div class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-none uppercase" style="font-family:'Inter',sans-serif;">Burn-1 Systems</div>
                     <div class="text-[11px] font-mono text-slate-700 font-semibold mt-0.5 uppercase tracking-widest">Accelerating Systems • <span class="text-[#D92B8A] font-bold">Operator Academy</span></div>
                 </div>
             </div>
@@ -209,7 +209,7 @@
                     </div>
                     <h2 class="text-3xl font-black text-[#2A081C] uppercase tracking-tighter mb-4">Earn credits toward your Evidence Binder</h2>
                     <p class="text-base sm:text-lg text-slate-600 font-bold mb-6 leading-relaxed">
-                        Complete the 8 free hygiene protocols (40 CR) and sign in to unlock the 7 advanced Operator Simulators (80 CR). Credits bind to your account at Intake and sync to the Evidence Binder at checkout. Earn the <strong>Cyber Hygiene</strong>, <strong>MFA-2</strong>, and <strong>Anti-Phishing</strong> badges along the way — the manager view your compliance file wants.
+                        Complete the 8 free hygiene protocols (40 CR = $83.33 credit value) and sign in to unlock the 7 advanced Operator Simulators (80 CR = $166.67 credit value; <strong>120 CR max = $250.00 off your binder, ~$2.08 per CR</strong>). Earn the <strong>Cyber Hygiene</strong>, <strong>MFA-2</strong>, and <strong>Anti-Phishing</strong> badges along the way.
                     </p>
                     <div class="flex flex-wrap items-center gap-3">
                         <div class="inline-block px-4 py-2 bg-amber-100 border border-amber-400 rounded-lg text-amber-700 font-black text-xs uppercase tracking-widest">
@@ -369,7 +369,7 @@
                                     </div>
                                     <div>
                                         <label class="block font-mono text-[10px] font-bold uppercase text-slate-500 mb-1">Target Corporate Domain</label>
-                                        <input type="text" id="input-scan-domain" placeholder="e.g. portal.acmelogistics.com" class="w-full px-3.5 py-2.5 border-2 border-slate-300 bg-slate-50 text-[#0f172a] placeholder-slate-400 rounded-xl font-mono text-xs font-bold focus:border-amber-500 focus:outline-none">
+                                        <input type="text" id="input-scan-domain" placeholder="Enter your corporate domain (e.g. yourcompany.com)" class="w-full px-3.5 py-2.5 border-2 border-slate-300 bg-slate-50 text-[#0f172a] placeholder-slate-400 rounded-xl font-mono text-xs font-bold focus:border-amber-500 focus:outline-none">
                                     </div>
                                 </div>
 
@@ -601,7 +601,7 @@
                                     <i class="fa-solid fa-download"></i> Download Free POAM Markdown
                                 </button>
                                 <button type="button" onclick="teleportToOnboarding()" class="flex-1 py-3.5 px-6 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-widest rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-file-shield"></i> Lock Discount &amp; Open Evidence Binder (<span class="font-mono">cinematic-onboarding.html</span>) →
+                                    <i class="fa-solid fa-file-shield"></i> Lock Discount &amp; Continue to Cinematic Onboarding →
                                 </button>
                             </div>
                         </div>
@@ -664,7 +664,7 @@
                             <i class="fa-solid fa-user-shield text-2xl text-[#522d8a]"></i>
                             <div>
                                 <h2 class="text-lg font-black tracking-tight text-[#2A081C] uppercase leading-none">Intake Credentials</h2>
-                                <span class="font-mono text-[10px] text-slate-400 font-bold">Syncs with cinematic-onboarding.html</span>
+                                <span class="font-mono text-[10px] text-slate-400 font-bold">Syncs with Cinematic Onboarding</span>
                             </div>
                         </div>
                         <span id="auth-status-badge" class="px-2.5 py-1 bg-amber-100 text-amber-800 font-mono font-bold text-[10px] uppercase rounded">Free Session</span>
@@ -673,7 +673,7 @@
                     <div class="bg-[#2A081C] text-white rounded-2xl p-3.5 mb-4 border border-[#522d8a]">
                         <div class="flex items-center justify-between text-[10px] font-mono uppercase text-slate-300 mb-1.5">
                             <span id="intake-ledger-status">Unclaimed Free Session Credits</span>
-                            <span id="intake-binder-offset" class="text-emerald-400 font-bold">-$0.00 Binder Offset</span>
+                            <span id="intake-binder-offset" class="text-emerald-400 font-bold">$0.00 earned (120 CR = $250 max)</span>
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-center bg-white/5 rounded-xl p-2 font-mono">
                             <div>
@@ -927,7 +927,7 @@
                     { text: "Require live video verification with government/hospital photo ID and manager co-sign before issuing a Time-Bound Access Pass.", correct: true },
                     { text: "Disable MFA on the entire ER department group for 24 hours.", correct: false }
                 ]},
-                { prompt: "During your Cyber Readiness Clinic pre-underwriting scan, you discover legacy IMAP and SMTP Basic Authentication are still enabled on the mail tenant. Why does this fail underwriting?", hint: "Legacy protocols do not support modern MFA challenges, allowing attackers to spray passwords directly.", options: [
+                { prompt: "During your Burn-1 Systems pre-underwriting exposure audit, you discover legacy IMAP and SMTP Basic Authentication are still enabled on the mail tenant. Why does this fail underwriting?", hint: "Legacy protocols do not support modern MFA challenges, allowing attackers to spray passwords directly.", options: [
                     { text: "Legacy protocols bypass MFA enforcement entirely — disable Basic Auth tenant-wide and require modern OAuth2/OIDC.", correct: true },
                     { text: "IMAP only affects outbound printer scans and poses zero risk to user mailboxes.", correct: false },
                     { text: "Underwriters prefer Basic Auth because it uses less bandwidth.", correct: false }
@@ -1099,7 +1099,7 @@
         };
 
         const PACKAGES = [
-            { id: "pkg-binder-500", name: "Cryptographic Evidence Binder v2", tag: "MOST POPULAR // 50% CREDIT CAP", basePrice: 750.00, maxDiscount: 250.00,
+            { id: "pkg-binder-500", name: "Cryptographic Evidence Binder v2", tag: "MOST POPULAR // UP TO $250 CREDIT CAP", basePrice: 750.00, maxDiscount: 250.00,
               desc: "Machine-signed ALCOA+ underwriting evidence binder, 7-domain SAQ attestation, and carrier submission seal." },
             { id: "pkg-spa-500", name: "Automated S.P.A. & Perimeter Audit", tag: "OUTSIDE-IN RECON", basePrice: 500.00, maxDiscount: 250.00,
               desc: "Full Security Posture Assessment (S.P.A.), shadow subdomain enumeration, and 72-hour Day-Three CVE delta." },
@@ -1288,7 +1288,7 @@
             if (s1El) s1El.innerText = `${academyState.stage1Credits} / 40 CR`;
             if (s2El) s2El.innerText = `${academyState.stage2Credits} / 80 CR`;
             if (netEl) netEl.innerText = `${academyState.credits} CR`;
-            if (offsetEl) offsetEl.innerText = `-$${pricing.discount.toFixed(2)} Binder Offset`;
+            if (offsetEl) offsetEl.innerText = pricing.discount > 0 ? `-$${pricing.discount.toFixed(2)} Binder Credit` : `$0.00 earned (120 CR = $250 max)`;
             if (gateUnclaimed) gateUnclaimed.innerText = `${academyState.stage1Credits} CR`;
             if (roadAvail) roadAvail.innerText = `${academyState.credits} CR`;
             if (ledgerStatus) ledgerStatus.innerText = academyState.isAuthenticated ? `Bound to: ${academyState.operatorEmail}` : `Unclaimed Free Session Credits`;
@@ -1371,6 +1371,7 @@
             }
             const gateBanner = document.getElementById('stage2-gate-banner');
             if (gateBanner) gateBanner.classList.add('hidden');
+            buildSimulators();
             if (academyState.operatorDomain) {
                 const scanInput = document.getElementById('input-scan-domain');
                 if (scanInput && !scanInput.value) scanInput.value = academyState.operatorDomain;
@@ -1429,7 +1430,7 @@
         function teleportToOnboarding() {
             saveClinicState();
             const targetUrl = `cinematic-onboarding.html?email=${encodeURIComponent(academyState.operatorEmail || 'guest')}&credits=${academyState.credits}&score=${academyState.score}#step-5`;
-            showToast(`Syncing ${academyState.credits} CR & Sign-In state to cinematic-onboarding.html...`, "success");
+            showToast(`Syncing ${academyState.credits} CR & Sign-In state to Cinematic Onboarding...`, "success");
             setTimeout(() => { window.location.href = targetUrl; }, 900);
         }
 
@@ -1488,6 +1489,23 @@
         function buildSimulators() {
             const container = document.getElementById('simulators-container');
             container.innerHTML = "";
+            if (!academyState.isAuthenticated) {
+                container.innerHTML = `
+                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-900 border-2 border-rose-500/40 text-center space-y-3">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/40">
+                            <i class="fa-solid fa-lock text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-black text-white uppercase tracking-tight">Stage 2 Operator Simulators Locked</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
+                            Complete Stage 1 freely or sign in above with your Operator Email &amp; Target Domain to unlock all 7 Stage 2 modules and earn up to 80 CR ($166.67 binder credit value).
+                        </p>
+                        <button type="button" onclick="promptIntakeLogin('Sign in above to unlock Stage 2 Operator Simulators (80 CR).')" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider transition-all">
+                            Sign In to Unlock Stage 2 &rarr;
+                        </button>
+                    </div>
+                `;
+                return;
+            }
             ADVANCED_MODULES.forEach(mod => {
                 const totalScens = mod.scenarios.length;
                 const isPassed = !!academyState.modulesPassed[mod.code];
@@ -1687,10 +1705,9 @@
 
         function handlePainPointChange() {
             const key = document.getElementById('select-pain-point').value;
-            const profile = PAIN_POINT_PROFILES[key] || PAIN_POINT_PROFILES.bec_wire;
             const domInput = document.getElementById('input-scan-domain');
-            if (domInput && (!domInput.value || Object.values(PAIN_POINT_PROFILES).some(p => p.defaultDomain === domInput.value))) {
-                domInput.value = academyState.operatorDomain || profile.defaultDomain;
+            if (domInput && !domInput.value && academyState.operatorDomain) {
+                domInput.value = academyState.operatorDomain;
             }
             renderPart1Drill();
         }
@@ -1906,7 +1923,7 @@
             const profile = PAIN_POINT_PROFILES[key] || PAIN_POINT_PROFILES.bec_wire;
             const target = document.getElementById('input-scan-domain')?.value.trim() || academyState.operatorDomain || profile.defaultDomain;
             const pricing = calculatePricing();
-            const content = `# BURN-1 REMEDIATION PLAN OF ACTION & MILESTONES (POAM)\nStandard: ${profile.standard}\nTarget Domain: ${target}\nOperator Account: ${academyState.operatorEmail || 'Unverified Free Session'}\nEarned Credits: ${academyState.credits} CR (Commercial Offset: -$${pricing.discount.toFixed(2)})\nGenerated: ${new Date().toISOString().split('T')[0]}\n\n## Phase 1: Individualized Outer Recon Scan\n- Status: ${academyState.roadParts.part1ScanDone ? 'COMPLETE' : 'PENDING'}\n- Focus Profile: ${key.toUpperCase()}\n\n## Phase 2: Evidence Binder v2 Assembly (ALCOA+)\n- Status: ${academyState.roadParts.part2Sealed ? 'CRYPTOGRAPHICALLY SEALED' : 'READY TO SEAL'}\n\n## Phase 3: Zero-Cost MFA & Immutable Backups\n- Enforced Controls: ${Object.keys(academyState.roadParts.part3Drills).join(', ').toUpperCase() || 'Pending Enforcement'}\n- 1. Zero-Cost FIDO2 / Number-Matching MFA across all remote access portals.\n- 2. Immutable 3-2-1-1-0 WORM / S3 Object-Lock backup rotation airgap.\n- 3. DMARC p=reject enforcement & dangling CNAME elimination.\n\n## Phase 4: Carrier Policy Binding\n- Selected Package: ${pricing.pkg.name} ($${pricing.finalPrice.toFixed(2)} USD after credit offset)\n- Next Step: Open cinematic-onboarding.html to finalize binder checkout.\n`;
+            const content = `# BURN-1 REMEDIATION PLAN OF ACTION & MILESTONES (POAM)\nStandard: ${profile.standard}\nTarget Domain: ${target}\nOperator Account: ${academyState.operatorEmail || 'Unverified Free Session'}\nEarned Credits: ${academyState.credits} CR (Commercial Offset: -$${pricing.discount.toFixed(2)})\nGenerated: ${new Date().toISOString().split('T')[0]}\n\n## Phase 1: Individualized Outer Recon Scan\n- Status: ${academyState.roadParts.part1ScanDone ? 'COMPLETE' : 'PENDING'}\n- Focus Profile: ${key.toUpperCase()}\n\n## Phase 2: Evidence Binder v2 Assembly (ALCOA+)\n- Status: ${academyState.roadParts.part2Sealed ? 'CRYPTOGRAPHICALLY SEALED' : 'READY TO SEAL'}\n\n## Phase 3: Zero-Cost MFA & Immutable Backups\n- Enforced Controls: ${Object.keys(academyState.roadParts.part3Drills).join(', ').toUpperCase() || 'Pending Enforcement'}\n- 1. Zero-Cost FIDO2 / Number-Matching MFA across all remote access portals.\n- 2. Immutable 3-2-1-1-0 WORM / S3 Object-Lock backup rotation airgap.\n- 3. DMARC p=reject enforcement & dangling CNAME elimination.\n\n## Phase 4: Carrier Policy Binding\n- Selected Package: ${pricing.pkg.name} ($${pricing.finalPrice.toFixed(2)} USD after credit offset)\n- Next Step: Open Burn-1 Systems Cinematic Onboarding to finalize binder checkout.\n`;
             const blob = new Blob([content], { type: 'text/markdown' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1968,7 +1985,7 @@
         });
     </script>
   <footer class="footer-legal max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 border-t border-slate-400/40 text-center text-xs font-mono text-slate-600">
-    <p>© 2026 Leon R. Darden. All rights reserved.</p>
+    <p>© 2026 Leon R. Darden • Burn-1 Systems. All rights reserved.</p>
   </footer>
   <script src="cosmo-widget.js"></script>
 </body>
