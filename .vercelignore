@@ -7,6 +7,7 @@
 *.GIF
 *.webm
 *.wav
+assets/sizzlean/
 
 # Non-web folders and backend scripts (not served by Vercel)
 downloads/
